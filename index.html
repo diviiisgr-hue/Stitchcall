@@ -58,7 +58,7 @@
     </div>
   </header>
 
-  <main class="max-w-4xl mx-auto px-4 py-5 space-y-6 w-full">
+  <main class="max-w-4xl mx-auto px-4 py-5 space-y-6 w-full flex-1">
 
     <!-- Join as a Tailor Banner -->
     <section class="vivid-banner text-white p-5 rounded-3xl shadow-lg flex flex-col sm:flex-row items-center justify-between gap-3 border-2 border-pink-300/40">
@@ -248,12 +248,16 @@
           <div class="bg-gradient-to-r from-yellow-100 to-pink-100 border-2 border-pink-400 rounded-2xl p-3 flex justify-between items-center">
             <div>
               <p class="text-[11px] font-bold text-gray-600">Estimated Stitching Charge</p>
-              <p class="text-[10px] text-gray-500">Delivery charge separate (if Rapido/Porter)</p>
+              <p class="text-[10px] text-gray-500">Pay directly to Tailor (Cash/UPI)</p>
             </div>
             <div id="liveEstPrice" class="text-xl font-black text-pink-700">₹0</div>
           </div>
 
           <textarea id="sbNotes" rows="2" placeholder="✍️ Design notes / Sample dress details (Optional)" class="border-2 border-purple-200 rounded-xl px-3 py-2 text-sm w-full bg-white"></textarea>
+
+          <p class="text-[10px] text-center text-gray-600 font-semibold">
+            By booking, you agree to StitchCall's <button type="button" onclick="openLegalModal('terms')" class="text-pink-700 underline font-bold">Terms & Conditions</button> (Direct payment to Tailor).
+          </p>
 
           <button type="submit" id="sbBtn" class="w-full vivid-btn text-white font-black py-3.5 rounded-2xl shadow-lg text-sm">
             ✅ Confirm & Book Now
@@ -358,6 +362,17 @@
     </div>
   </div>
 
+  <!-- LEGAL MODAL (TERMS & CONDITIONS / PRIVACY POLICY) -->
+  <div id="legalModal" class="hidden fixed inset-0 bg-indigo-950/85 backdrop-blur-sm z-[60] flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden border-2 border-pink-400 my-auto max-h-[85vh] flex flex-col">
+      <div class="vivid-header text-white px-5 py-3.5 flex justify-between items-center">
+        <h3 id="legalModalTitle" class="font-black text-sm sm:text-base">📜 Legal Information</h3>
+        <button type="button" onclick="closeLegalModal()" class="bg-white/25 hover:bg-white/40 px-3 py-1 rounded-xl font-black text-xs">✕ Close</button>
+      </div>
+      <div id="legalModalContent" class="p-5 overflow-y-auto text-xs sm:text-sm text-indigo-950 space-y-3 leading-relaxed"></div>
+    </div>
+  </div>
+
   <datalist id="areas">
     <option value="Ramanathapuram"><option value="RS Puram"><option value="Gandhipuram">
     <option value="Peelamedu"><option value="Saibaba Colony"><option value="Singanallur">
@@ -371,16 +386,63 @@
     <option value="Kovaipudur"><option value="Eachanari"><option value="Pollachi">
   </datalist>
 
-  <footer class="vivid-header text-white text-center py-6 px-4 mt-8">
-    <p class="font-black">🪡 StitchCall — Coimbatore</p>
-    <p class="text-xs text-yellow-200 mt-1 font-semibold">1-Hr & 3-Hrs Express Delivery • ₹0 Tailor Registration</p>
-    <a href="https://wa.me/917373969064" target="_blank" class="inline-block mt-3 bg-emerald-400 text-indigo-950 text-xs font-black px-4 py-2 rounded-full shadow">💬 GPay & Support: +91 73739 69064</a>
+  <footer class="vivid-header text-white text-center py-6 px-4 mt-8 space-y-2.5">
+    <p class="font-black text-base">🪡 StitchCall — Coimbatore</p>
+    <p class="text-xs text-yellow-200 font-semibold">1-Hr & 3-Hrs Express Delivery • ₹0 Tailor Registration</p>
+    <div>
+      <a href="https://wa.me/917373969064" target="_blank" class="inline-block bg-emerald-400 hover:bg-emerald-500 text-indigo-950 text-xs font-black px-4 py-2 rounded-full shadow">💬 GPay & Support: +91 73739 69064</a>
+    </div>
+    <div class="pt-2 flex justify-center items-center gap-3 text-xs font-bold text-pink-200">
+      <button type="button" onclick="openLegalModal('terms')" class="underline hover:text-yellow-300">Terms & Conditions</button>
+      <span>•</span>
+      <button type="button" onclick="openLegalModal('privacy')" class="underline hover:text-yellow-300">Privacy Policy</button>
+    </div>
+    <p class="text-[10px] text-pink-100/80 max-w-md mx-auto leading-normal">
+      © 2026 StitchCall. StitchCall is a booking discovery platform only; payments & stitching quality are handled directly between Customer & Tailor.
+    </p>
   </footer>
 
   <script>
     const APP_URL = 'https://diviiisgr-hue.github.io/Stitchcall/';
     const ADMIN_PH = '7373969064';
     const GPAY_UPI = '7373969064@okicici';
+
+    // LEGAL POPUP MODAL LOGIC
+    const LEGAL_DATA = {
+      terms: {
+        title: '📜 Terms & Conditions — StitchCall',
+        body: `
+          <p class="text-[11px] text-gray-500 font-bold">Last Updated: December 2026</p>
+          <p><strong>1. Role of StitchCall (Booking Platform):</strong> StitchCall is an online discovery and booking platform connecting customers with independent local tailoring shops and home tailors ("Tailors") in Coimbatore. StitchCall does not own or employ any tailoring shops.</p>
+          <p><strong>2. Direct Payments & Pricing:</strong> StitchCall does not collect stitching payments from customers. Customers must pay the full stitching amount directly to the respective Tailor via Cash or the Tailor's UPI. Rapido/Porter pickup & drop charges (if opted) are paid directly by the customer.</p>
+          <p><strong>3. Quality, Fabric & Delivery Liability:</strong> The respective Tailor is solely responsible for garment measurements, fabric safety, stitching quality, alterations, and delivery timelines. StitchCall is not liable for fabric damage, fitting issues, or delays.</p>
+          <p><strong>4. Tailor Partner Commission:</strong> Partner registration is ₹0 free. Tailors agree to pay a 10% platform commission per completed order via GPay/UPI to continue receiving new customer bookings.</p>
+          <p><strong>5. Governing Law:</strong> Governed by the laws of India, subject to the jurisdiction of courts in Coimbatore, Tamil Nadu.</p>
+        `
+      },
+      privacy: {
+        title: '🔒 Privacy Policy — StitchCall',
+        body: `
+          <p class="text-[11px] text-gray-500 font-bold">Last Updated: December 2026</p>
+          <p><strong>1. Information We Collect:</strong> For Customers: Name, WhatsApp phone number, area, and garment booking details. For Tailors: Shop name, owner name, phone number, address, and stitching rate card.</p>
+          <p><strong>2. How We Use Information:</strong> Your details are used strictly to connect customers with their chosen Tailor, confirm bookings, and provide order support via call or WhatsApp.</p>
+          <p><strong>3. Data Sharing & Security:</strong> We do not sell, rent, or share your personal information with third-party marketers. Customer contact details are shared only with the specific Tailor shop you book.</p>
+          <p><strong>4. Contact & Data Removal:</strong> To update or delete your listing or booking data, contact StitchCall Support on WhatsApp at <strong>+91 73739 69064</strong>.</p>
+        `
+      }
+    };
+
+    function openLegalModal(type) {
+      const item = LEGAL_DATA[type];
+      if (!item) return;
+      document.getElementById('legalModalTitle').innerText = item.title;
+      document.getElementById('legalModalContent').innerHTML = item.body;
+      document.getElementById('legalModal').classList.remove('hidden');
+    }
+
+    function closeLegalModal() {
+      document.getElementById('legalModal').classList.add('hidden');
+    }
 
     // 1. GENERATE CUSTOM STITCHCALL APP ICON & SCANNABLE QR CODE
     (function initBrandingAndQR() {
