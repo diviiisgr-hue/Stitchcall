@@ -17,7 +17,6 @@
     * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; margin: 0; padding: 0; }
     body { background: var(--bg); color: var(--text); line-height: 1.5; }
 
-    /* Header */
     header {
       background: linear-gradient(135deg, var(--primary), var(--secondary));
       color: white; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center;
@@ -26,25 +25,24 @@
     .brand { display: flex; align-items: center; gap: 10px; }
     .logo-badge {
       background: var(--accent); color: #111; font-weight: 900; padding: 8px 11px;
-      border-radius: 12px; font-size: 15px; box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      border-radius: 12px; font-size: 15px;
     }
     .brand h1 { font-size: 19px; font-weight: 800; }
     .brand p { font-size: 11px; opacity: 0.92; }
     .login-btn {
-      background: var(--accent); color: #111; border: none; padding: 8px 15px;
+      background: var(--accent); color: #111; border: none; padding: 8px 14px;
       border-radius: 20px; font-weight: 700; font-size: 13px; cursor: pointer;
     }
 
-    .container { max-width: 540px; margin: 16px auto; padding: 0 14px; }
+    .container { max-width: 560px; margin: 16px auto; padding: 0 14px; }
 
-    /* Speed Express Hero Banner */
+    /* Speed Express Banner */
     .express-banner {
       background: linear-gradient(135deg, #facc15, #f59e0b);
       color: #111827; padding: 18px; border-radius: 16px; margin-bottom: 16px;
       box-shadow: 0 6px 16px rgba(245, 158, 11, 0.25); cursor: pointer;
-      border: 2px solid #fef08a; transition: transform 0.15s;
+      border: 2px solid #fef08a;
     }
-    .express-banner:active { transform: scale(0.98); }
     .express-tag {
       background: #111827; color: #facc15; font-size: 11px; font-weight: 800;
       padding: 4px 10px; border-radius: 20px; display: inline-block; margin-bottom: 8px;
@@ -71,20 +69,19 @@
     }
     .card h3 { font-size: 17px; color: var(--primary); margin-bottom: 12px; }
     .form-group { margin-bottom: 12px; }
-    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; color: #374151; }
-    input, select, textarea {
+    label { display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 4px; color: #374151; }
+    input, select {
       width: 100%; padding: 10px 12px; border: 1.5px solid #e5e7eb; border-radius: 10px;
       font-size: 14px; outline: none;
     }
     input:focus, select:focus { border-color: var(--primary); }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
 
-    /* Fixed Label Inputs for Aari & Alteration */
     .fixed-rate-input {
       background: #f3e8ff; color: #5b21b6; font-weight: 700; border: 1px dashed #c084fc;
     }
 
-    /* Referral Box */
     .referral-box {
       background: #fdf2f8; border: 1.5px solid #fbcfe8; padding: 12px;
       border-radius: 12px; margin-bottom: 12px;
@@ -121,13 +118,27 @@
       background: #dcfce7; color: #166534; font-size: 11px; font-weight: 700;
       padding: 3px 8px; border-radius: 6px; display: inline-block; margin-bottom: 8px;
     }
-    .rate-summary { font-size: 13px; color: #4b5563; line-height: 1.6; margin-bottom: 10px; }
+    .rate-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 12.5px;
+      background: #fafafa; padding: 10px; border-radius: 10px; margin-bottom: 10px; color: #374151;
+    }
     .book-btn {
       width: 100%; background: var(--primary); color: white; border: none;
       padding: 10px; border-radius: 10px; font-weight: 700; font-size: 13px; cursor: pointer;
     }
 
-    /* QR & Promo Poster Section */
+    /* Order Tracking Card inside Dashboard */
+    .order-item {
+      border: 1px solid #e5e7eb; border-radius: 12px; padding: 12px; margin-bottom: 10px; background: #f9fafb;
+    }
+    .rate-update-row { display: flex; gap: 8px; margin-top: 8px; }
+    .rate-update-row input { padding: 8px; font-size: 13px; }
+    .rate-update-row button {
+      background: #10b981; color: white; border: none; padding: 8px 12px;
+      border-radius: 8px; font-weight: 700; font-size: 12px; cursor: pointer; white-space: nowrap;
+    }
+
+    /* Promo Poster */
     .promo-card {
       text-align: center; border: 2px solid #e9d5ff; background: linear-gradient(to bottom, #ffffff, #faf5ff);
     }
@@ -136,8 +147,8 @@
       padding: 4px 10px; border-radius: 6px; display: inline-block; margin-bottom: 8px;
     }
     .qr-preview {
-      margin: 12px auto; width: 160px; height: 160px; background: white; padding: 10px;
-      border-radius: 12px; border: 2px solid var(--primary); display: flex; align-items: center; justify-content: center;
+      margin: 12px auto; width: 150px; height: 150px; background: white; padding: 8px;
+      border-radius: 12px; border: 2px solid var(--primary);
     }
     .qr-preview img { width: 100%; height: 100%; }
     .copy-btn {
@@ -145,7 +156,6 @@
       border-radius: 12px; font-weight: 700; font-size: 14px; cursor: pointer; margin-top: 8px;
     }
 
-    /* Dashboard Stats */
     .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
     .stat-box {
       background: #f5f3ff; padding: 12px; border-radius: 12px; text-align: center; border: 1px solid #ddd6fe;
@@ -153,14 +163,12 @@
     .stat-box h4 { font-size: 22px; color: var(--primary); }
     .stat-box p { font-size: 12px; color: #4b5563; font-weight: 600; }
 
-    /* Footer / Terms & Copyright */
     footer {
-      max-width: 540px; margin: 20px auto 30px; padding: 16px; text-align: center;
+      max-width: 560px; margin: 20px auto 30px; padding: 16px; text-align: center;
       font-size: 12px; color: #6b7280; border-top: 1px solid #e5e7eb;
     }
     footer a { color: var(--primary); text-decoration: none; font-weight: 600; cursor: pointer; }
 
-    /* Modal */
     .modal-overlay {
       position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: none;
       align-items: center; justify-content: center; padding: 20px; z-index: 999;
@@ -171,7 +179,7 @@
       max-height: 85vh; overflow-y: auto;
     }
     .modal-box h4 { font-size: 18px; color: var(--primary); margin-bottom: 8px; }
-    .modal-box p { font-size: 14px; color: #4b5563; margin-bottom: 14px; }
+    .modal-box p { font-size: 13.5px; color: #4b5563; margin-bottom: 14px; }
     .modal-close {
       background: var(--primary); color: white; border: none; padding: 10px 24px;
       border-radius: 10px; font-weight: 700; cursor: pointer; width: 100%; margin-top: 8px;
@@ -190,7 +198,7 @@
         <p>📍 Coimbatore Tailoring Network</p>
       </div>
     </div>
-    <button class="login-btn" onclick="openLoginModal()">🔒 Tailor Login</button>
+    <button class="login-btn" onclick="openLoginModal()">🔒 Login</button>
   </header>
 
   <div class="container">
@@ -224,13 +232,13 @@
       <div id="all-tailors-list">Loading tailors...</div>
     </div>
 
-    <!-- SECTION 3: Tailor Registration Form -->
+    <!-- SECTION 3: Tailor Registration Form (ALL SERVICES INCLUDED) -->
     <div id="section-join" class="card hidden">
       <h3>✂️ Register Your Tailoring Shop</h3>
       <form id="tailorForm" onsubmit="registerTailor(event)">
         <div class="form-group">
           <label>Shop / Tailor Name</label>
-          <input type="text" id="shop_name" placeholder="e.g., Lakshmi Ladies Tailor" required />
+          <input type="text" id="shop_name" placeholder="e.g., Lakshmi Ladies & Gents Tailor" required />
         </div>
         <div class="grid-2">
           <div class="form-group">
@@ -239,22 +247,38 @@
           </div>
           <div class="form-group">
             <label>Area in Coimbatore</label>
-            <input type="text" id="area" placeholder="e.g., RS Puram, Gandhipuram" required />
+            <input type="text" id="area" placeholder="e.g., RS Puram, Peelamedu" required />
           </div>
         </div>
 
+        <label style="color:var(--primary); margin-top:6px;">💰 Enter Starting Stitching Rates (₹)</label>
         <div class="grid-2">
           <div class="form-group">
-            <label>Blouse Stitching (₹)</label>
+            <label>Saree Blouse (₹)</label>
             <input type="number" id="blouse_price" placeholder="e.g., 350" required />
           </div>
           <div class="form-group">
-            <label>Chudithar / Kurti (₹)</label>
+            <label>Chudithar Set (₹)</label>
             <input type="number" id="chudithar_price" placeholder="e.g., 450" required />
           </div>
         </div>
 
-        <!-- Separate Fixed Labels for Aari Work & Alterations -->
+        <div class="grid-3">
+          <div class="form-group">
+            <label>Kurti (₹)</label>
+            <input type="number" id="kurti_price" placeholder="e.g., 300" required />
+          </div>
+          <div class="form-group">
+            <label>Shirt (₹)</label>
+            <input type="number" id="shirt_price" placeholder="e.g., 400" required />
+          </div>
+          <div class="form-group">
+            <label>Pant (₹)</label>
+            <input type="number" id="pant_price" placeholder="e.g., 450" required />
+          </div>
+        </div>
+
+        <!-- Fixed Labels for Aari & Alterations -->
         <div class="grid-2">
           <div class="form-group">
             <label>✨ Aari Work</label>
@@ -266,13 +290,13 @@
           </div>
         </div>
 
-        <!-- Tailor-to-Tailor Referral Box -->
+        <!-- Referral Box -->
         <div class="referral-box">
           <span class="referral-badge">🎁 REFER & EARN (1 ORDER FREE)</span>
           <label>Referred by Tailor Mobile Number (Optional)</label>
           <input type="tel" id="referred_by" placeholder="Enter referring tailor's mobile number" />
           <p style="font-size:11px; color:#831843; margin-top:4px;">
-            Referring tailor gets <b>1 Commission-Free Order</b> immediately after your registration!
+            Referring tailor gets <b>1 Commission-Free Order</b> immediately after your signup!
           </p>
         </div>
 
@@ -284,11 +308,11 @@
           </label>
         </div>
 
-        <button type="submit" class="submit-btn">Complete Registration</button>
+        <button type="submit" id="regSubmitBtn" class="submit-btn">Complete Registration</button>
       </form>
     </div>
 
-    <!-- SECTION 4: Tailor Dashboard (Visible after Login) -->
+    <!-- SECTION 4: Tailor Dashboard (Orders, Rate Fixing & Referrals) -->
     <div id="section-dashboard" class="card hidden">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
         <h3 id="dash-shop-name">Tailor Dashboard</h3>
@@ -297,18 +321,34 @@
       <div class="stat-grid">
         <div class="stat-box">
           <h4 id="dash-free-orders">0</h4>
-          <p>🎁 Free Commission Orders Left</p>
+          <p>🎁 Free Commission Orders</p>
         </div>
         <div class="stat-box">
           <h4 id="dash-referrals">0</h4>
           <p>🤝 Tailors Referred</p>
         </div>
       </div>
-      <div style="background:#fdf2f8; padding:12px; border-radius:12px; font-size:13px; color:#831843; margin-bottom:12px;">
-        <b>Your Referral Code:</b> <span id="dash-ref-code" style="font-weight:800;"></span><br/>
-        Ask fellow tailors to enter your mobile number during registration. You earn <b>1 Commission-Free Order</b> for every successful signup!
+
+      <div style="background:#fdf2f8; padding:10px; border-radius:10px; font-size:12.5px; color:#831843; margin-bottom:14px;">
+        <b>Your Referral Code:</b> <span id="dash-ref-code" style="font-weight:800;"></span> — Share your number with fellow tailors to earn <b>1 Commission-Free Order</b> per signup!
       </div>
-      <div id="dash-referred-list" style="font-size:13px; color:#4b5563;"></div>
+
+      <h4 style="font-size:15px; color:#111827; margin-bottom:8px;">📦 Customer Orders & Final Rate Entry</h4>
+      <p style="font-size:12px; color:#6b7280; margin-bottom:10px;">
+        Enter the final agreed stitching amount for each customer order below:
+      </p>
+      <div id="dash-orders-list">Loading orders...</div>
+
+      <div id="dash-referred-list" style="font-size:12.5px; color:#4b5563; margin-top:14px; padding-top:10px; border-top:1px solid #e5e7eb;"></div>
+    </div>
+
+    <!-- SECTION 5: Founder / Admin Live Order & Commission Monitor -->
+    <div id="section-admin" class="card hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3>👑 StitchCall Admin — All Orders & Rates</h3>
+        <button onclick="showSection('all')" style="background:#fee2e2; color:#991b1b; border:none; padding:6px 12px; border-radius:8px; font-weight:700; cursor:pointer;">Close</button>
+      </div>
+      <div id="admin-orders-list">Loading all orders...</div>
     </div>
 
     <!-- QR & Promo Poster Section -->
@@ -327,17 +367,16 @@
 
   </div>
 
-  <!-- Footer with Terms & Conditions and Copyright -->
   <footer>
     <p style="margin-bottom:6px;">
       <a onclick="openTermsModal()">Terms & Conditions</a> • 
-      <a onclick="openPrivacyModal()">Commission & Delivery Policy</a>
+      <a onclick="openPrivacyModal()">Commission & Delivery Policy</a> • 
+      <a onclick="openAdminMonitor()">Admin Monitor</a>
     </p>
     <p>© 2026 <b>StitchCall Coimbatore</b>. All Rights Reserved.</p>
-    <p style="font-size:11px; margin-top:4px;">Connecting Local Tailors & Customers Across Coimbatore</p>
   </footer>
 
-  <!-- General Info / Booking Modal -->
+  <!-- General Info Modal -->
   <div id="customModal" class="modal-overlay">
     <div class="modal-box">
       <h4 id="modalTitle">Notice</h4>
@@ -350,21 +389,22 @@
   <div id="loginModal" class="modal-overlay">
     <div class="modal-box">
       <h4>🔒 Tailor Login</h4>
-      <p>Enter your registered 10-digit mobile number to view your dashboard & referral rewards.</p>
+      <p>Enter your registered 10-digit mobile number to manage orders, fix final rates & check referral rewards.</p>
       <input type="tel" id="login_phone" placeholder="Enter mobile number" style="margin-bottom:12px;" />
       <button class="submit-btn" onclick="loginTailor()">Login to Dashboard</button>
       <button class="modal-close" style="background:#e5e7eb; color:#374151;" onclick="closeModal('loginModal')">Cancel</button>
     </div>
   </div>
 
-  <!-- Booking Request Modal -->
+  <!-- Customer Booking Modal -->
   <div id="bookingModal" class="modal-overlay">
     <div class="modal-box">
       <h4 id="bookShopTitle">Book Stitching</h4>
-      <p style="font-size:12px;">Doorstep Pickup & Drop available via Rapido / Porter.</p>
+      <p style="font-size:12px;">Your booking is logged on StitchCall & sent directly to the tailor on WhatsApp.</p>
       <form onsubmit="submitBooking(event)">
         <input type="hidden" id="book_tailor_phone" />
         <input type="hidden" id="book_tailor_name" />
+        <input type="hidden" id="book_is_express" />
         <div class="form-group" style="text-align:left;">
           <label>Your Name</label>
           <input type="text" id="cust_name" placeholder="Enter your name" required />
@@ -374,23 +414,26 @@
           <input type="tel" id="cust_phone" placeholder="10-digit mobile number" required />
         </div>
         <div class="form-group" style="text-align:left;">
-          <label>Service Needed</label>
+          <label>Select Service</label>
           <select id="cust_service">
             <option value="Saree Blouse">Saree Blouse</option>
-            <option value="Chudithar / Kurti">Chudithar / Kurti</option>
+            <option value="Chudithar Set">Chudithar Set</option>
+            <option value="Kurti">Kurti</option>
+            <option value="Shirt">Shirt</option>
+            <option value="Pant">Pant</option>
             <option value="Aari Work (Based on design)">Aari Work (Based on design)</option>
             <option value="Alterations / Falls (Based on work)">Alterations / Falls (Based on work)</option>
             <option value="1-Hr / 3-Hrs Express Stitching">⚡ 1-Hr / 3-Hrs Express Stitching</option>
           </select>
         </div>
-        <button type="submit" class="submit-btn">Confirm Booking via WhatsApp</button>
+        <button type="submit" id="bookSubmitBtn" class="submit-btn">Confirm & Send on WhatsApp</button>
         <button type="button" class="modal-close" style="background:#e5e7eb; color:#374151;" onclick="closeModal('bookingModal')">Cancel</button>
       </form>
     </div>
   </div>
 
   <script>
-    // REPLACE THESE TWO VALUES WITH YOUR SUPABASE PROJECT URL & ANON KEY
+    // PASTE YOUR SUPABASE URL AND ANON KEY BELOW
     const SUPABASE_URL = 'YOUR_SUPABASE_URL';
     const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
     const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
@@ -410,7 +453,7 @@
     }
 
     function showSection(section) {
-      ['section-all', 'section-express', 'section-join', 'section-dashboard'].forEach(id => {
+      ['section-all', 'section-express', 'section-join', 'section-dashboard', 'section-admin'].forEach(id => {
         document.getElementById(id).classList.add('hidden');
       });
       document.getElementById('tab-customers').classList.remove('active');
@@ -429,12 +472,23 @@
         document.getElementById('tab-join').classList.add('active');
       } else if (section === 'dashboard') {
         document.getElementById('section-dashboard').classList.remove('hidden');
+      } else if (section === 'admin') {
+        document.getElementById('section-admin').classList.remove('hidden');
       }
     }
 
-    // Register Tailor & Credit Referral Bonus
+    // 1. Register Tailor
     async function registerTailor(e) {
       e.preventDefault();
+      if (SUPABASE_URL.includes('YOUR_SUPABASE_URL')) {
+        showModal('⚠️ Setup Required', 'Please paste your Supabase URL & Anon Key in the code first.');
+        return;
+      }
+
+      const btn = document.getElementById('regSubmitBtn');
+      btn.innerText = 'Registering...';
+      btn.disabled = true;
+
       const phone = document.getElementById('phone').value.trim();
       const referredBy = document.getElementById('referred_by').value.trim();
 
@@ -444,6 +498,9 @@
         area: document.getElementById('area').value.trim(),
         blouse_price: document.getElementById('blouse_price').value,
         chudithar_price: document.getElementById('chudithar_price').value,
+        kurti_price: document.getElementById('kurti_price').value,
+        shirt_price: document.getElementById('shirt_price').value,
+        pant_price: document.getElementById('pant_price').value,
         aari_price: 'Based on design',
         alteration_price: 'Based on work',
         express_delivery: document.getElementById('express_delivery').checked,
@@ -454,6 +511,9 @@
       };
 
       const { error } = await supabaseClient.from('tailors').insert([newTailor]);
+
+      btn.innerText = 'Complete Registration';
+      btn.disabled = false;
 
       if (error) {
         showModal('⚠️ Registration Error', error.message);
@@ -481,31 +541,29 @@
 
       showModal(
         '🎉 Registration Successful!',
-        `Welcome to StitchCall! Click <b>Tailor Login</b> and enter <b>${phone}</b> to view your orders and referral rewards.`
+        `Welcome to StitchCall! Click <b>Login</b> at the top right and enter <b>${phone}</b> to view your dashboard.`
       );
       document.getElementById('tailorForm').reset();
       showSection('all');
     }
 
-    // Load Tailors List
+    // 2. Load Tailors List
     async function loadTailors(onlyExpress) {
       const containerId = onlyExpress ? 'express-tailors-list' : 'all-tailors-list';
       const container = document.getElementById(containerId);
       container.innerHTML = 'Loading tailors...';
 
-      let query = supabaseClient.from('tailors').select('*');
-      if (onlyExpress) {
-        query = query.eq('express_delivery', true);
-      }
-
-      const { data, error } = await query;
-
-      if (error) {
-        container.innerHTML = '<p style="font-size:13px; color:#dc2626;">Connect your Supabase URL & Key in code to load tailors.</p>';
+      if (SUPABASE_URL.includes('YOUR_SUPABASE_URL')) {
+        container.innerHTML = '<p style="font-size:13px; color:#dc2626;">Paste your Supabase URL & Key in the code to load tailors.</p>';
         return;
       }
 
-      if (!data || data.length === 0) {
+      let query = supabaseClient.from('tailors').select('*');
+      if (onlyExpress) query = query.eq('express_delivery', true);
+
+      const { data, error } = await query;
+
+      if (error || !data || data.length === 0) {
         container.innerHTML = '<p style="font-size:13px; color:#6b7280;">No tailors listed here yet. Be the first to join!</p>';
         return;
       }
@@ -520,19 +578,59 @@
             <span class="rating-pill">⭐ ${t.rating || '4.9'}</span>
           </div>
           ${t.express_delivery ? '<span class="express-pill">⚡ 1-Hr / 3-Hrs Express Delivery</span>' : ''}
-          <div class="rate-summary">
-            👗 Blouse: <b>₹${t.blouse_price}</b> • Chudithar: <b>₹${t.chudithar_price}</b><br/>
-            ✨ Aari Work: <b>${t.aari_price || 'Based on design'}</b><br/>
-            ✂️ Alterations / Falls: <b>${t.alteration_price || 'Based on work'}</b>
+          <div class="rate-grid">
+            <div>👗 Blouse: <b>₹${t.blouse_price || '-'}</b></div>
+            <div>👘 Chudithar: <b>₹${t.chudithar_price || '-'}</b></div>
+            <div>👚 Kurti: <b>₹${t.kurti_price || '-'}</b></div>
+            <div>👔 Shirt: <b>₹${t.shirt_price || '-'}</b></div>
+            <div>👖 Pant: <b>₹${t.pant_price || '-'}</b></div>
+            <div>✨ Aari: <b>Based on design</b></div>
+            <div style="grid-column: span 2;">✂️ Alterations / Falls: <b>Based on work</b></div>
           </div>
-          <button class="book-btn" onclick="openBookingModal('${t.shop_name}', '${t.phone}')">
+          <button class="book-btn" onclick="openBookingModal('${t.shop_name}', '${t.phone}', ${onlyExpress})">
             ${onlyExpress ? '⚡ Book Express Stitching' : 'Book Stitching Now'}
           </button>
         </div>
       `).join('');
     }
 
-    // Tailor Login & Referral Tracking Dashboard
+    // 3. Customer Booking (Logs order in Supabase + Opens WhatsApp)
+    function openBookingModal(shopName, phone, isExpress) {
+      document.getElementById('bookShopTitle').innerText = `Book: ${shopName}`;
+      document.getElementById('book_tailor_name').value = shopName;
+      document.getElementById('book_tailor_phone').value = phone;
+      document.getElementById('book_is_express').value = isExpress ? 'true' : 'false';
+      document.getElementById('bookingModal').style.display = 'flex';
+    }
+
+    async function submitBooking(e) {
+      e.preventDefault();
+      const shopName = document.getElementById('book_tailor_name').value;
+      const tailorPhone = document.getElementById('book_tailor_phone').value;
+      const isExpress = document.getElementById('book_is_express').value === 'true';
+      const custName = document.getElementById('cust_name').value.trim();
+      const custPhone = document.getElementById('cust_phone').value.trim();
+      const service = document.getElementById('cust_service').value;
+
+      // Save order in database so founder & tailor can track final rate & commission
+      await supabaseClient.from('orders').insert([{
+        customer_name: custName,
+        customer_phone: custPhone,
+        tailor_name: shopName,
+        tailor_phone: tailorPhone,
+        service_type: service,
+        is_express: isExpress,
+        status: 'Pending Quote'
+      }]);
+
+      const msg = encodeURIComponent(
+        `Hello ${shopName}! I booked via StitchCall Coimbatore.\n\n*Customer:* ${custName} (${custPhone})\n*Service:* ${service}\n*Delivery:* ${isExpress ? '⚡ Express (1-3 Hrs)' : 'Standard'}\n\nPlease confirm final rate & pickup.`
+      );
+      closeModal('bookingModal');
+      window.open(`https://wa.me/91${tailorPhone}?text=${msg}`, '_blank');
+    }
+
+    // 4. Tailor Login & Dashboard (Fix Order Rates + View Referrals)
     async function loginTailor() {
       const phone = document.getElementById('login_phone').value.trim();
       if (!phone) return;
@@ -544,87 +642,148 @@
         .single();
 
       if (error || !tailor) {
-        showModal('❌ Not Found', 'No tailor account found with this mobile number. Please register first.');
+        showModal('❌ Account Not Found', 'No tailor account found with this number. Please register first or check your Supabase keys.');
         return;
       }
 
-      // Fetch list of tailors referred by this tailor
+      closeModal('loginModal');
+      document.getElementById('dash-shop-name').innerText = `👋 ${tailor.shop_name}`;
+      document.getElementById('dash-free-orders').innerText = tailor.free_orders_left || 0;
+      document.getElementById('dash-ref-code').innerText = tailor.phone;
+
+      // Load Orders for this Tailor
+      const { data: orders } = await supabaseClient
+        .from('orders')
+        .select('*')
+        .eq('tailor_phone', phone)
+        .order('created_at', { ascending: false });
+
+      const ordersEl = document.getElementById('dash-orders-list');
+      if (orders && orders.length > 0) {
+        ordersEl.innerHTML = orders.map(o => `
+          <div class="order-item">
+            <div style="font-weight:700; font-size:13.5px;">👤 ${o.customer_name} (${o.customer_phone})</div>
+            <div style="font-size:12.5px; color:#4b5563;">Service: <b>${o.service_type}</b> • Status: <b>${o.status}</b></div>
+            <div style="font-size:12px; color:#6d28d9; margin-top:2px;">
+              Agreed Rate: <b>₹${o.final_rate || 0}</b> | Platform Fee: <b>${o.is_commission_free ? '₹0 (Referral Free)' : '₹' + (o.commission_amount || 0)}</b>
+            </div>
+            <div class="rate-update-row">
+              <input type="number" id="rate_${o.id}" placeholder="Enter final ₹" value="${o.final_rate || ''}" />
+              <button onclick="updateOrderRate('${o.id}', '${phone}')">Save Rate</button>
+            </div>
+          </div>
+        `).join('');
+      } else {
+        ordersEl.innerHTML = '<p style="font-size:12.5px; color:#6b7280;">No customer bookings yet.</p>';
+      }
+
+      // Load Referred Tailors
       const { data: referredTailors } = await supabaseClient
         .from('tailors')
         .select('shop_name, area')
         .eq('referred_by', phone);
 
-      closeModal('loginModal');
-      document.getElementById('dash-shop-name').innerText = `👋 ${tailor.shop_name}`;
-      document.getElementById('dash-free-orders').innerText = tailor.free_orders_left || 0;
       document.getElementById('dash-referrals').innerText = referredTailors ? referredTailors.length : 0;
-      document.getElementById('dash-ref-code').innerText = tailor.phone;
-
       const refListEl = document.getElementById('dash-referred-list');
       if (referredTailors && referredTailors.length > 0) {
         refListEl.innerHTML = '<b>Tailors Joined Using Your Referral:</b><br/>' +
           referredTailors.map(r => `• ${r.shop_name} (${r.area})`).join('<br/>');
       } else {
-        refListEl.innerHTML = 'No referrals yet. Share your number with fellow tailors to earn free commission orders!';
+        refListEl.innerHTML = 'No referrals yet.';
       }
 
       showSection('dashboard');
     }
 
-    function logoutTailor() {
-      showSection('all');
+    // Save Final Rate & Calculate 10% Commission (or use Free Order Credit)
+    async function updateOrderRate(orderId, tailorPhone) {
+      const rateVal = parseFloat(document.getElementById(`rate_${orderId}`).value);
+      if (!rateVal || rateVal <= 0) {
+        showModal('⚠️ Invalid Amount', 'Please enter a valid final stitching amount in ₹.');
+        return;
+      }
+
+      const { data: tailor } = await supabaseClient
+        .from('tailors')
+        .select('id, free_orders_left')
+        .eq('phone', tailorPhone)
+        .single();
+
+      let commission = Math.round(rateVal * 0.10);
+      let isFree = false;
+
+      if (tailor && tailor.free_orders_left > 0) {
+        commission = 0;
+        isFree = true;
+        await supabaseClient
+          .from('tailors')
+          .update({ free_orders_left: tailor.free_orders_left - 1 })
+          .eq('id', tailor.id);
+      }
+
+      await supabaseClient
+        .from('orders')
+        .update({
+          final_rate: rateVal,
+          commission_amount: commission,
+          is_commission_free: isFree,
+          status: 'Rate Fixed'
+        })
+        .eq('id', orderId);
+
+      showModal('✅ Rate Updated', `Final rate ₹${rateVal} saved! ${isFree ? '1 Referral Free Order credit applied (₹0 commission).' : '10% Platform Commission: ₹' + commission}`);
+      loginTailor();
     }
 
-    // Customer Booking Flow
-    function openBookingModal(shopName, phone) {
-      document.getElementById('bookShopTitle').innerText = `Book: ${shopName}`;
-      document.getElementById('book_tailor_name').value = shopName;
-      document.getElementById('book_tailor_phone').value = phone;
-      document.getElementById('bookingModal').style.display = 'flex';
+    // 5. Founder / Admin Live Monitor (See all orders & rates fixed by tailors)
+    async function openAdminMonitor() {
+      const pass = prompt('Enter Admin PIN (Default: 1234):');
+      if (pass !== '1234') {
+        showModal('🔒 Access Denied', 'Incorrect Admin PIN.');
+        return;
+      }
+
+      showSection('admin');
+      const adminList = document.getElementById('admin-orders-list');
+      adminList.innerHTML = 'Loading all orders...';
+
+      const { data: allOrders } = await supabaseClient
+        .from('orders')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (!allOrders || allOrders.length === 0) {
+        adminList.innerHTML = '<p style="font-size:13px; color:#6b7280;">No customer orders recorded yet.</p>';
+        return;
+      }
+
+      adminList.innerHTML = allOrders.map(o => `
+        <div class="order-item">
+          <div style="font-weight:700; font-size:13.5px;">👗 ${o.customer_name} (${o.customer_phone})</div>
+          <div style="font-size:12.5px;">Tailor: <b>${o.tailor_name}</b> (${o.tailor_phone})</div>
+          <div style="font-size:12.5px;">Service: <b>${o.service_type}</b> • Status: <b>${o.status}</b></div>
+          <div style="font-size:13px; color:#059669; font-weight:700; margin-top:4px;">
+            Final Rate Fixed: ₹${o.final_rate || 0} | Your 10% Commission: ₹${o.commission_amount || 0} ${o.is_commission_free ? '(Free Order Used)' : ''}
+          </div>
+        </div>
+      `).join('');
     }
 
-    function submitBooking(e) {
-      e.preventDefault();
-      const shopName = document.getElementById('book_tailor_name').value;
-      const tailorPhone = document.getElementById('book_tailor_phone').value;
-      const custName = document.getElementById('cust_name').value.trim();
-      const custPhone = document.getElementById('cust_phone').value.trim();
-      const service = document.getElementById('cust_service').value;
-
-      const msg = encodeURIComponent(
-        `Hello ${shopName}! I found you on StitchCall Coimbatore.\n\n*Customer:* ${custName} (${custPhone})\n*Service:* ${service}\n\nPlease confirm availability.`
-      );
-      closeModal('bookingModal');
-      window.open(`https://wa.me/91${tailorPhone}?text=${msg}`, '_blank');
-    }
-
-    // Promo Poster & Link Actions
+    function logoutTailor() { showSection('all'); }
     function copyAppLink() {
-      const url = window.location.href;
-      navigator.clipboard.writeText(url);
-      showModal('🔗 Link Copied!', 'StitchCall app link copied. Share it on WhatsApp with customers and tailors!');
+      navigator.clipboard.writeText(window.location.href);
+      showModal('🔗 Link Copied!', 'StitchCall app link copied!');
     }
-
     function downloadPoster() {
-      const qrUrl = document.getElementById('qrImage').src;
-      window.open(qrUrl, '_blank');
+      window.open(document.getElementById('qrImage').src, '_blank');
     }
-
     function openTermsModal() {
-      showModal(
-        '📜 Terms & Conditions',
-        '1. StitchCall connects customers in Coimbatore with independent local tailors.<br/>2. Standard platform commission is 10% per completed order.<br/>3. Referring tailors receive 1 commission-free order per verified tailor signup.<br/>4. Aari work and alteration charges are finalized after design/garment inspection.'
-      );
+      showModal('📜 Terms & Conditions', '1. StitchCall connects customers in Coimbatore with local tailors.<br/>2. Standard commission is 10% per completed order.<br/>3. Referring tailors get 1 commission-free order per verified signup.');
     }
-
     function openPrivacyModal() {
-      showModal(
-        '🚚 Pickup, Drop & Commission Policy',
-        '• Doorstep pickup and drop can be arranged via Rapido or Porter at actual delivery rates.<br/>• 1-Hour / 3-Hours Express Delivery applies only to tailors who opt in for urgent orders.'
-      );
+      showModal('🚚 Pickup, Drop & Commission Policy', 'Doorstep pickup & drop available via Rapido or Porter at actual delivery charges.');
     }
 
-    // Initialize
     loadTailors(false);
   </script>
 </body>
