@@ -345,6 +345,13 @@
       margin-bottom: 10px;
       background: #faf5ff;
     }
+    .admin-summary-card {
+      background: #f0fdf4;
+      border: 1.5px solid #86efac;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
     .admin-tailor-row {
       display: flex;
       justify-content: space-between;
@@ -423,15 +430,16 @@
     }
 
     .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .stat-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
     .stat-box {
       background: linear-gradient(135deg, #f5f3ff, #fdf2f8);
-      padding: 12px;
+      padding: 12px 8px;
       border-radius: 12px;
       text-align: center;
       border: 1.5px solid #f3e8ff;
     }
-    .stat-box h4 { font-size: 22px; color: var(--secondary); font-weight: 900; }
-    .stat-box p { font-size: 12px; color: #475569; font-weight: 700; }
+    .stat-box h4 { font-size: 20px; color: var(--secondary); font-weight: 900; }
+    .stat-box p { font-size: 11.5px; color: #475569; font-weight: 700; }
 
     footer {
       max-width: 560px;
@@ -443,6 +451,17 @@
       border-top: 1px solid #e9d5ff;
     }
     footer a { color: var(--primary); text-decoration: none; font-weight: 700; cursor: pointer; }
+    .admin-footer-btn {
+      display: inline-block;
+      margin-top: 8px;
+      background: #f3e8ff;
+      color: #6d28d9;
+      padding: 5px 12px;
+      border-radius: 16px;
+      font-weight: 800;
+      font-size: 11.5px;
+      border: 1px solid #d8b4fe;
+    }
 
     .modal-overlay {
       position: fixed;
@@ -666,18 +685,49 @@
       <div id="dash-orders-list">Loading orders...</div>
     </div>
 
-    <!-- SECTION 5: Founder / Admin Monitor (With Delete Tailor Control) -->
+    <!-- SECTION 5: Founder / Admin Dashboard (Time Filters, Tailor Commission Report & Delete Control) -->
     <div id="section-admin" class="card hidden">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-        <h3>StitchCall Admin Control</h3>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3>Founder Admin Dashboard</h3>
         <button onclick="showSection('all')" style="background:#fee2e2; color:#991b1b; border:none; padding:6px 12px; border-radius:8px; font-weight:700; cursor:pointer;">Close</button>
       </div>
 
-      <h4 style="font-size:15px; color:#be123c; margin-bottom:8px;">Registered Tailors (Manage / Remove)</h4>
-      <div id="admin-tailors-list" style="margin-bottom:18px;">Loading registered tailors...</div>
+      <!-- Time Period Filter Chips -->
+      <label style="margin-bottom:6px;">Filter Commission & Orders by Period:</label>
+      <div class="filter-chips" style="margin-bottom:14px;">
+        <button class="chip active" onclick="setAdminPeriodFilter('all', this)">All Time</button>
+        <button class="chip" onclick="setAdminPeriodFilter('7', this)">Last 7 Days (Weekly)</button>
+        <button class="chip" onclick="setAdminPeriodFilter('10', this)">Last 10 Days</button>
+        <button class="chip" onclick="setAdminPeriodFilter('30', this)">Last 30 Days (Monthly)</button>
+      </div>
 
-      <h4 style="font-size:15px; color:#4c1d95; margin-bottom:8px;">All Customer Orders & Commission</h4>
-      <div id="admin-orders-list">Loading all orders...</div>
+      <!-- Filtered Totals Summary -->
+      <div class="stat-grid-3">
+        <div class="stat-box">
+          <h4 id="admin-stat-orders">0</h4>
+          <p>Orders</p>
+        </div>
+        <div class="stat-box">
+          <h4 id="admin-stat-revenue">₹0</h4>
+          <p>Total Work</p>
+        </div>
+        <div class="stat-box" style="background:#ecfdf5; border-color:#6ee7b7;">
+          <h4 id="admin-stat-commission" style="color:#059669;">₹0</h4>
+          <p>Your 10% Fee</p>
+        </div>
+      </div>
+
+      <!-- Tailor-wise Orders & Commission Breakdown -->
+      <h4 style="font-size:15px; color:#065f46; margin-bottom:8px;">Tailor-Wise Orders & Commission Report</h4>
+      <div id="admin-tailor-breakdown" style="margin-bottom:18px;">Calculating tailor report...</div>
+
+      <!-- Individual Order Logs -->
+      <h4 style="font-size:15px; color:#4c1d95; margin-bottom:8px;">Detailed Order List (Selected Period)</h4>
+      <div id="admin-orders-list" style="margin-bottom:18px;">Loading orders...</div>
+
+      <!-- Registered Tailors Manage / Delete -->
+      <h4 style="font-size:15px; color:#be123c; margin-bottom:8px;">Manage / Delete Registered Tailors</h4>
+      <div id="admin-tailors-list">Loading registered tailors...</div>
     </div>
 
     <!-- QR & Promo Poster Section -->
@@ -699,10 +749,10 @@
   <footer>
     <p style="margin-bottom:6px;">
       <a onclick="openTermsModal()">Terms & Conditions</a> • 
-      <a onclick="openPrivacyModal()">Commission & Delivery Policy</a> • 
-      <a onclick="openAdminMonitor()">Admin Monitor</a>
+      <a onclick="openPrivacyModal()">Commission & Delivery Policy</a>
     </p>
     <p>© 2026 <b>StitchCall Coimbatore</b>. All Rights Reserved.</p>
+    <a class="admin-footer-btn" onclick="openAdminMonitor()">Founder Admin Login (PIN)</a>
   </footer>
 
   <!-- General Info Modal -->
@@ -774,7 +824,9 @@
     const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     let allTailorsCache = [];
+    let allOrdersCache = [];
     let activeCategory = 'all';
+    let activeAdminPeriod = 'all';
 
     function showModal(title, message) {
       document.getElementById('modalTitle').innerText = title;
@@ -857,7 +909,7 @@
       showSection('all');
     }
 
-    // 2. Load Live Tailors List (No Dummy Entries)
+    // 2. Load Live Tailors List
     async function loadTailors(onlyExpress) {
       const containerId = onlyExpress ? 'express-tailors-list' : 'all-tailors-list';
       const container = document.getElementById(containerId);
@@ -887,7 +939,7 @@
 
     function setCategoryFilter(category, btnEl) {
       activeCategory = category;
-      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      document.querySelectorAll('#section-all .chip').forEach(c => c.classList.remove('active'));
       btnEl.classList.add('active');
       filterTailors();
     }
@@ -937,7 +989,7 @@
             <div>Aari Work: <b>Based on design</b></div>
             <div style="grid-column: span 2;">Alterations / Falls: <b>Based on work</b></div>
           </div>
-          <button class="book-btn" onclick="openBookingModal('${t.shop_name}', '${t.phone}', ${isExpressSection || t.express_delivery})">
+          <button class="book-btn" onclick="openBookingModal('${t.shop_name.replace(/'/g, "\\'")}', '${t.phone}', ${isExpressSection || t.express_delivery})">
             ${isExpressSection ? 'Book Express Stitching' : 'Book Stitching Now'}
           </button>
         </div>
@@ -1056,26 +1108,31 @@
       loginTailor();
     }
 
-    // 5. Admin Monitor (Manage & Delete Tailors + View All Orders)
+    // 5. Founder Admin Monitor (Time Filters + Tailor-Wise Commission + Delete Tailor)
     async function openAdminMonitor() {
-      const pass = prompt('Enter Admin PIN (Default: 1234):');
+      const pass = prompt('Enter Founder Admin PIN (Default: 1234):');
       if (pass !== '1234') {
         showModal('Access Denied', 'Incorrect Admin PIN.');
         return;
       }
 
       showSection('admin');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
       await refreshAdminData();
+    }
+
+    function setAdminPeriodFilter(days, btnEl) {
+      activeAdminPeriod = days;
+      document.querySelectorAll('#section-admin .chip').forEach(c => c.classList.remove('active'));
+      btnEl.classList.add('active');
+      renderAdminFilteredReport();
     }
 
     async function refreshAdminData() {
       const adminTailorsList = document.getElementById('admin-tailors-list');
-      const adminOrdersList = document.getElementById('admin-orders-list');
-
       adminTailorsList.innerHTML = 'Loading registered tailors...';
-      adminOrdersList.innerHTML = 'Loading all orders...';
 
-      // Load Registered Tailors for Admin Removal
+      // Load Registered Tailors for Delete Control
       const { data: tailors, error: tailorErr } = await supabaseClient
         .from('tailors')
         .select('*')
@@ -1097,25 +1154,92 @@
         `).join('');
       }
 
-      // Load All Orders
+      // Load All Orders into Cache
       const { data: allOrders } = await supabaseClient
         .from('orders')
         .select('*')
         .order('created_at', { ascending: false });
 
-      if (!allOrders || allOrders.length === 0) {
-        adminOrdersList.innerHTML = '<p style="font-size:13px; color:#64748b;">No customer orders recorded yet.</p>';
+      allOrdersCache = allOrders || [];
+      renderAdminFilteredReport();
+    }
+
+    function renderAdminFilteredReport() {
+      const now = new Date();
+      const filteredOrders = allOrdersCache.filter(o => {
+        if (activeAdminPeriod === 'all') return true;
+        if (!o.created_at) return false;
+        const orderDate = new Date(o.created_at);
+        const diffDays = (now - orderDate) / (1000 * 60 * 60 * 24);
+        return diffDays <= Number(activeAdminPeriod);
+      });
+
+      // Calculate Overall Totals for Selected Period
+      const totalOrdersCount = filteredOrders.length;
+      const totalWorkAmount = filteredOrders.reduce((sum, o) => sum + (Number(o.final_rate) || 0), 0);
+      const totalCommissionAmount = filteredOrders.reduce((sum, o) => sum + (Number(o.commission_amount) || 0), 0);
+
+      document.getElementById('admin-stat-orders').innerText = totalOrdersCount;
+      document.getElementById('admin-stat-revenue').innerText = '₹' + totalWorkAmount;
+      document.getElementById('admin-stat-commission').innerText = '₹' + totalCommissionAmount;
+
+      // Group Orders by Tailor for Breakdown Report
+      const breakdownEl = document.getElementById('admin-tailor-breakdown');
+      if (filteredOrders.length === 0) {
+        breakdownEl.innerHTML = '<p style="font-size:13px; color:#64748b;">No orders found in this time period.</p>';
       } else {
-        adminOrdersList.innerHTML = allOrders.map(o => `
-          <div class="order-item">
-            <div style="font-weight:800; font-size:13.5px;">Customer: ${o.customer_name} (${o.customer_phone})</div>
-            <div style="font-size:12.5px;">Tailor: <b>${o.tailor_name}</b> (${o.tailor_phone})</div>
-            <div style="font-size:12.5px;">Service: <b>${o.service_type}</b> • Status: <b>${o.status}</b></div>
-            <div style="font-size:13px; color:#059669; font-weight:800; margin-top:4px;">
-              Final Rate Fixed: ₹${o.final_rate || 0} | Your 10% Commission: ₹${o.commission_amount || 0}
+        const tailorMap = {};
+        filteredOrders.forEach(o => {
+          const key = o.tailor_phone || o.tailor_name || 'Unknown';
+          if (!tailorMap[key]) {
+            tailorMap[key] = {
+              name: o.tailor_name || 'Tailor',
+              phone: o.tailor_phone || '-',
+              count: 0,
+              workTotal: 0,
+              commissionTotal: 0
+            };
+          }
+          tailorMap[key].count += 1;
+          tailorMap[key].workTotal += Number(o.final_rate) || 0;
+          tailorMap[key].commissionTotal += Number(o.commission_amount) || 0;
+        });
+
+        breakdownEl.innerHTML = Object.values(tailorMap).map(item => `
+          <div class="admin-summary-card">
+            <div style="font-weight:800; font-size:14px; color:#065f46;">${item.name} (${item.phone})</div>
+            <div style="font-size:12.5px; color:#1e293b; margin-top:4px;">
+              Orders Taken: <b>${item.count}</b> • Total Stitching: <b>₹${item.workTotal}</b>
+            </div>
+            <div style="font-size:13px; color:#059669; font-weight:800; margin-top:2px;">
+              Your 10% Commission Due: ₹${item.commissionTotal}
             </div>
           </div>
         `).join('');
+      }
+
+      // Render Individual Order List for Selected Period
+      const adminOrdersList = document.getElementById('admin-orders-list');
+      if (filteredOrders.length === 0) {
+        adminOrdersList.innerHTML = '<p style="font-size:13px; color:#64748b;">No order records for this period.</p>';
+      } else {
+        adminOrdersList.innerHTML = filteredOrders.map(o => {
+          const dateStr = o.created_at ? new Date(o.created_at).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : '';
+          return `
+            <div class="order-item">
+              <div style="display:flex; justify-content:space-between; font-size:11.5px; color:#64748b; margin-bottom:3px;">
+                <span>Date: <b>${dateStr}</b></span>
+                <span>Status: <b>${o.status}</b></span>
+              </div>
+              <div style="font-weight:800; font-size:13.5px;">Customer: ${o.customer_name} (${o.customer_phone})</div>
+              <div style="font-size:12.5px;">Tailor: <b>${o.tailor_name}</b> (${o.tailor_phone})</div>
+              <div style="font-size:12.5px;">Service: <b>${o.service_type}</b></div>
+              <div style="font-size:13px; color:#059669; font-weight:800; margin-top:4px;">
+                Final Rate: ₹${o.final_rate || 0} | 10% Commission: ₹${o.commission_amount || 0}
+              </div>
+            </div>
+          `;
+        }).join('');
       }
     }
 
