@@ -18,7 +18,7 @@
     * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; margin: 0; padding: 0; }
     body { background: var(--bg); color: var(--text); line-height: 1.5; }
 
-    /* Vibrant Colorful Header */
+    /* Header */
     header {
       background: linear-gradient(135deg, #6d28d9 0%, #db2777 65%, #f43f5e 100%);
       color: white;
@@ -37,334 +37,128 @@
       align-items: center;
       gap: 8px;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-      flex: 1;
-      cursor: pointer;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; cursor: pointer; }
     .logo-badge {
-      width: 46px;
-      height: 46px;
-      background: #ffffff;
-      border-radius: 13px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-      border: 2.5px solid var(--accent);
-      flex-shrink: 0;
+      width: 46px; height: 46px; background: #ffffff; border-radius: 13px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); border: 2.5px solid var(--accent); flex-shrink: 0;
     }
     .brand-text { min-width: 0; }
-    .brand-text h1 {
-      font-size: 20px;
-      font-weight: 900;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      line-height: 1.1;
-      white-space: nowrap;
-    }
+    .brand-text h1 { font-size: 20px; font-weight: 900; letter-spacing: 0.5px; text-transform: uppercase; line-height: 1.1; white-space: nowrap; }
     .brand-text h1 .stitch-part { color: #ffffff; }
     .brand-text h1 .call-part { color: #fde047; }
-    .brand-text p {
-      font-size: 10.5px;
-      color: #fdf2f8;
-      font-weight: 600;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      margin-top: 2px;
-    }
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
+    .brand-text p { font-size: 10.5px; color: #fdf2f8; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+    .header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .login-btn {
-      background: var(--accent);
-      color: #1e1b4b;
-      border: 2px solid #ffffff;
-      padding: 6px 11px;
-      border-radius: 20px;
-      font-weight: 800;
-      font-size: 11.5px;
-      cursor: pointer;
-      white-space: nowrap;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.18);
+      background: var(--accent); color: #1e1b4b; border: 2px solid #ffffff;
+      padding: 6px 11px; border-radius: 20px; font-weight: 800; font-size: 11.5px;
+      cursor: pointer; white-space: nowrap; box-shadow: 0 3px 10px rgba(0,0,0,0.18);
     }
     .menu-icon-btn {
-      background: rgba(255,255,255,0.2);
-      color: #ffffff;
-      border: 1.5px solid rgba(255,255,255,0.7);
-      width: 38px;
-      height: 36px;
-      border-radius: 10px;
-      font-size: 20px;
-      font-weight: 800;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      background: rgba(255,255,255,0.2); color: #ffffff; border: 1.5px solid rgba(255,255,255,0.7);
+      width: 38px; height: 36px; border-radius: 10px; font-size: 20px; font-weight: 800;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
     }
 
     .container { max-width: 560px; margin: 16px auto; padding: 0 14px; }
 
-    /* Live Network Trust Bar */
-    .trust-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
-    }
+    /* Trust Strip */
+    .trust-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
     .trust-item {
-      background: white;
-      border-radius: 12px;
-      padding: 10px 8px;
-      text-align: center;
-      border: 1.5px solid #f3e8ff;
-      box-shadow: 0 2px 8px rgba(124, 58, 237, 0.06);
+      background: white; border-radius: 12px; padding: 10px 8px; text-align: center;
+      border: 1.5px solid #f3e8ff; box-shadow: 0 2px 8px rgba(124, 58, 237, 0.06);
     }
     .trust-item strong { display: block; font-size: 15px; font-weight: 800; color: var(--secondary); }
     .trust-item span { font-size: 11px; font-weight: 600; color: var(--muted); }
 
-    /* Speed Express Hero Banner */
+    /* Express Banner */
     .express-banner {
       background: linear-gradient(135deg, #fde047 0%, #fbbf24 50%, #f59e0b 100%);
-      color: #1e1b4b;
-      padding: 18px;
-      border-radius: 18px;
-      margin-bottom: 16px;
-      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.25);
-      cursor: pointer;
-      border: 2px solid #ffffff;
+      color: #1e1b4b; padding: 18px; border-radius: 18px; margin-bottom: 16px;
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.25); cursor: pointer; border: 2px solid #ffffff;
     }
-    .express-tag {
-      background: #7c3aed;
-      color: #ffffff;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 20px;
-      display: inline-block;
-      margin-bottom: 8px;
-    }
+    .express-tag { background: #7c3aed; color: #ffffff; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 20px; display: inline-block; margin-bottom: 8px; }
     .express-banner h2 { font-size: 18px; font-weight: 900; margin-bottom: 4px; }
     .express-banner p { font-size: 13px; color: #312e81; margin-bottom: 12px; font-weight: 500; }
-    .express-cta {
-      background: linear-gradient(135deg, #7c3aed, #db2777);
-      color: white;
-      border: none;
-      padding: 9px 16px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-    }
+    .express-cta { background: linear-gradient(135deg, #7c3aed, #db2777); color: white; border: none; padding: 9px 16px; border-radius: 10px; font-weight: 700; font-size: 13px; cursor: pointer; }
 
-    /* Navigation Tabs */
+    /* How It Works Banner */
+    .how-strip {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px;
+    }
+    .how-box {
+      background: #fdf4ff; border: 1px solid #e9d5ff; border-radius: 12px; padding: 10px 6px; text-align: center;
+      font-size: 11px; font-weight: 700; color: #4c1d95;
+    }
+    .how-box span { display: block; font-size: 18px; margin-bottom: 2px; }
+
+    /* Tabs */
     .nav-tabs { display: flex; gap: 10px; margin-bottom: 16px; }
     .tab-btn {
-      flex: 1;
-      padding: 12px;
-      border-radius: 14px;
-      border: 2px solid var(--primary);
-      background: white;
-      color: var(--primary);
-      font-weight: 800;
-      font-size: 14px;
-      cursor: pointer;
-      transition: all 0.2s;
+      flex: 1; padding: 12px; border-radius: 14px; border: 2px solid var(--primary);
+      background: white; color: var(--primary); font-weight: 800; font-size: 14px; cursor: pointer; transition: all 0.2s;
     }
-    .tab-btn.active {
-      background: linear-gradient(135deg, var(--primary), var(--secondary));
-      color: white;
-      border-color: transparent;
-      box-shadow: 0 4px 12px rgba(236, 72, 153, 0.28);
-    }
+    .tab-btn.active { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; border-color: transparent; box-shadow: 0 4px 12px rgba(236, 72, 153, 0.28); }
 
-    /* Search & Filter Bar */
+    /* Search & Filters */
     .search-box { display: flex; gap: 8px; margin-bottom: 12px; }
     .search-box input { flex: 1; border: 1.5px solid #e9d5ff; background: #fdf4ff; }
     .filter-chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 10px; }
-    .chip {
-      background: #f3e8ff;
-      color: var(--primary);
-      border: 1px solid #d8b4fe;
-      padding: 6px 12px;
-      border-radius: 20px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-    }
+    .chip { background: #f3e8ff; color: var(--primary); border: 1px solid #d8b4fe; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
     .chip.active { background: var(--secondary); color: white; border-color: var(--secondary); }
 
     /* Cards & Forms */
     .card {
-      background: var(--card);
-      border-radius: 18px;
-      padding: 18px;
-      box-shadow: 0 4px 16px rgba(124, 58, 237, 0.07);
-      margin-bottom: 16px;
-      border: 1px solid #f3e8ff;
+      background: var(--card); border-radius: 18px; padding: 18px;
+      box-shadow: 0 4px 16px rgba(124, 58, 237, 0.07); margin-bottom: 16px; border: 1px solid #f3e8ff;
     }
     .card h3 { font-size: 17px; color: var(--primary); margin-bottom: 12px; font-weight: 800; }
     .form-group { margin-bottom: 12px; }
     label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 4px; color: #334155; }
-    input, select, textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1.5px solid #e2e8f0;
-      border-radius: 10px;
-      font-size: 14px;
-      outline: none;
-    }
+    input, select, textarea { width: 100%; padding: 10px 12px; border: 1.5px solid #e2e8f0; border-radius: 10px; font-size: 14px; outline: none; }
     input:focus, select:focus, textarea:focus { border-color: var(--secondary); }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
 
     .fixed-rate-input { background: #fef3c7; color: #92400e; font-weight: 700; border: 1.5px dashed #f59e0b; }
-    .free-join-banner {
-      background: linear-gradient(135deg, #ecfdf5, #d1fae5);
-      border: 1.5px solid #6ee7b7;
-      color: #065f46;
-      padding: 12px;
-      border-radius: 12px;
-      margin-bottom: 14px;
-      font-size: 12.5px;
-    }
-    .checkbox-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: #fffbeb;
-      padding: 12px;
-      border-radius: 10px;
-      border: 1px solid #fde68a;
-      margin-bottom: 14px;
-    }
+    .free-join-banner { background: linear-gradient(135deg, #ecfdf5, #d1fae5); border: 1.5px solid #6ee7b7; color: #065f46; padding: 12px; border-radius: 12px; margin-bottom: 14px; font-size: 12.5px; }
+    .checkbox-row { display: flex; align-items: center; gap: 10px; background: #fffbeb; padding: 12px; border-radius: 10px; border: 1px solid #fde68a; margin-bottom: 14px; }
     .checkbox-row input { width: 18px; height: 18px; accent-color: var(--secondary); }
 
     .submit-btn {
-      width: 100%;
-      background: linear-gradient(135deg, var(--primary), var(--secondary));
-      color: white;
-      border: none;
-      padding: 14px;
-      border-radius: 12px;
-      font-size: 15px;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(236, 72, 153, 0.25);
+      width: 100%; background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white; border: none; padding: 13px; border-radius: 12px; font-size: 14.5px;
+      font-weight: 800; cursor: pointer; box-shadow: 0 4px 12px rgba(236, 72, 153, 0.25);
     }
 
     /* Tailor Cards */
-    .tailor-card {
-      border: 1.5px solid #f3e8ff;
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 12px;
-      background: linear-gradient(to bottom, #ffffff, #fdf4ff);
-    }
+    .tailor-card { border: 1.5px solid #f3e8ff; border-radius: 16px; padding: 14px; margin-bottom: 12px; background: linear-gradient(to bottom, #ffffff, #fdf4ff); }
     .tailor-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px; }
     .tailor-name { font-size: 16px; font-weight: 800; color: #1e1b4b; }
-    .area-badge {
-      display: inline-block;
-      background: #e0e7ff;
-      color: #3730a3;
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 6px;
-      margin-top: 3px;
-    }
+    .area-badge { display: inline-block; background: #e0e7ff; color: #3730a3; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 6px; margin-top: 3px; }
     .rating-pill { background: #fef08a; color: #854d0e; font-weight: 800; font-size: 12px; padding: 4px 8px; border-radius: 8px; }
     .express-pill { background: #dcfce7; color: #166534; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 6px; display: inline-block; margin-top: 6px; margin-right: 4px; }
-    .offer-pill {
-      background: linear-gradient(135deg, #fee2e2, #ffedd5);
-      color: #c2410c;
-      border: 1px dashed #fb923c;
-      font-size: 11.5px;
-      font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 6px;
-      display: inline-block;
-      margin-top: 6px;
-    }
-    .rate-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      font-size: 12.5px;
-      background: #ffffff;
-      padding: 10px;
-      border-radius: 10px;
-      margin: 8px 0 10px;
-      color: #334155;
-      border: 1px solid #f3e8ff;
-    }
-    .book-btn {
-      width: 100%;
-      background: linear-gradient(135deg, #7c3aed, #ec4899);
-      color: white;
-      border: none;
-      padding: 11px;
-      border-radius: 10px;
-      font-weight: 800;
-      font-size: 13.5px;
-      cursor: pointer;
-    }
+    .offer-pill { background: linear-gradient(135deg, #fee2e2, #ffedd5); color: #c2410c; border: 1px dashed #fb923c; font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 6px; display: inline-block; margin-top: 6px; }
+    .rate-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 12.5px; background: #ffffff; padding: 10px; border-radius: 10px; margin: 8px 0 10px; color: #334155; border: 1px solid #f3e8ff; }
+    .book-btn { width: 100%; background: linear-gradient(135deg, #7c3aed, #ec4899); color: white; border: none; padding: 11px; border-radius: 10px; font-weight: 800; font-size: 13.5px; cursor: pointer; }
 
-    /* Order & Admin Items */
+    /* Orders, Support & Admin */
     .order-item { border: 1.5px solid #e9d5ff; border-radius: 12px; padding: 12px; margin-bottom: 10px; background: #faf5ff; }
+    .chat-card { border: 1.5px solid #bae6fd; border-radius: 12px; padding: 12px; margin-bottom: 10px; background: #f0f9ff; text-align: left; }
+    .reply-box { background: #ecfdf5; border-left: 3px solid #10b981; padding: 8px 10px; border-radius: 6px; margin-top: 8px; font-size: 12.5px; color: #065f46; }
     .admin-summary-card { background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 12px; padding: 12px; margin-bottom: 10px; }
-    .admin-tailor-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      border: 1.5px solid #fecdd3;
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 10px;
-      background: #fff1f2;
-    }
+    .admin-tailor-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; border: 1.5px solid #fecdd3; border-radius: 12px; padding: 12px; margin-bottom: 10px; background: #fff1f2; }
     .delete-btn { background: #dc2626; color: white; border: none; padding: 8px 14px; border-radius: 8px; font-weight: 800; font-size: 12px; cursor: pointer; flex-shrink: 0; }
-    .delete-btn:hover { background: #b91c1c; }
+    .settings-trigger-btn { background: linear-gradient(135deg, #7c3aed, #ec4899); color: white; border: none; padding: 7px 12px; border-radius: 10px; font-weight: 800; font-size: 12px; cursor: pointer; }
 
-    .settings-trigger-btn {
-      background: linear-gradient(135deg, #7c3aed, #ec4899);
-      color: white;
-      border: none;
-      padding: 7px 12px;
-      border-radius: 10px;
-      font-weight: 800;
-      font-size: 12px;
-      cursor: pointer;
-    }
-
-    /* Settings & Menu Items */
     .settings-menu-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 13px 14px;
-      margin-bottom: 9px;
-      background: #faf5ff;
-      border: 1.5px solid #e9d5ff;
-      border-radius: 12px;
-      cursor: pointer;
-      font-weight: 700;
-      font-size: 13.5px;
-      color: #1e1b4b;
-      text-align: left;
+      display: flex; justify-content: space-between; align-items: center; padding: 13px 14px; margin-bottom: 9px;
+      background: #faf5ff; border: 1.5px solid #e9d5ff; border-radius: 12px; cursor: pointer;
+      font-weight: 700; font-size: 13.5px; color: #1e1b4b; text-align: left;
     }
     .settings-menu-item:hover { background: #f3e8ff; border-color: var(--primary); }
     .settings-menu-item.danger { background: #fff1f2; border-color: #fecdd3; color: #be123c; }
-    .settings-menu-item.whatsapp { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
+    .settings-menu-item.support { background: #f0f9ff; border-color: #7dd3fc; color: #0369a1; }
     .settings-msg { margin-top: 10px; font-size: 13px; font-weight: 700; }
     .settings-msg.error { color: #dc2626; }
     .settings-msg.success { color: #059669; }
@@ -379,91 +173,21 @@
     .stat-box h4 { font-size: 20px; color: var(--secondary); font-weight: 900; }
     .stat-box p { font-size: 11.5px; color: #475569; font-weight: 700; }
 
-    footer {
-      max-width: 560px;
-      margin: 20px auto 30px;
-      padding: 16px;
-      text-align: center;
-      font-size: 12px;
-      color: var(--muted);
-      border-top: 1px solid #e9d5ff;
-    }
+    footer { max-width: 560px; margin: 20px auto 30px; padding: 16px; text-align: center; font-size: 12px; color: var(--muted); border-top: 1px solid #e9d5ff; }
     footer a { color: var(--primary); text-decoration: none; font-weight: 700; cursor: pointer; }
-    .admin-footer-btn {
-      display: inline-block;
-      margin-top: 8px;
-      background: #f3e8ff;
-      color: #6d28d9;
-      padding: 5px 12px;
-      border-radius: 16px;
-      font-weight: 800;
-      font-size: 11.5px;
-      border: 1px solid #d8b4fe;
-    }
+    .admin-footer-btn { display: inline-block; margin-top: 8px; background: #f3e8ff; color: #6d28d9; padding: 5px 12px; border-radius: 16px; font-weight: 800; font-size: 11.5px; border: 1px solid #d8b4fe; }
 
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(30, 27, 75, 0.65);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 999;
-    }
-    .modal-box {
-      background: white;
-      border-radius: 20px;
-      padding: 22px;
-      max-width: 390px;
-      width: 100%;
-      text-align: center;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.25);
-      max-height: 88vh;
-      overflow-y: auto;
-      border: 2px solid #f3e8ff;
-    }
+    .modal-overlay { position: fixed; inset: 0; background: rgba(30, 27, 75, 0.65); display: none; align-items: center; justify-content: center; padding: 18px; z-index: 999; }
+    .modal-box { background: white; border-radius: 20px; padding: 20px; max-width: 400px; width: 100%; text-align: center; box-shadow: 0 12px 30px rgba(0,0,0,0.25); max-height: 90vh; overflow-y: auto; border: 2px solid #f3e8ff; }
     .modal-box h4 { font-size: 18px; color: var(--primary); margin-bottom: 8px; font-weight: 800; }
-    .modal-box p { font-size: 13.5px; color: #475569; margin-bottom: 14px; }
+    .modal-box p { font-size: 13px; color: #475569; margin-bottom: 12px; }
     .modal-close { background: var(--primary); color: white; border: none; padding: 10px 24px; border-radius: 10px; font-weight: 700; cursor: pointer; width: 100%; margin-top: 8px; }
 
-    /* Customer Side Drawer Menu */
-    .drawer-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(30, 27, 75, 0.55);
-      display: none;
-      justify-content: flex-end;
-      z-index: 950;
-    }
-    .drawer-panel {
-      width: 82%;
-      max-width: 320px;
-      height: 100%;
-      background: #ffffff;
-      padding: 20px 16px;
-      box-shadow: -8px 0 25px rgba(0,0,0,0.2);
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-    }
-    .drawer-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 12px;
-      border-bottom: 2px solid #f3e8ff;
-      margin-bottom: 14px;
-    }
-    .drawer-section-title {
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      margin: 12px 0 6px;
-      text-align: left;
-    }
+    /* Customer Side Drawer */
+    .drawer-overlay { position: fixed; inset: 0; background: rgba(30, 27, 75, 0.55); display: none; justify-content: flex-end; z-index: 950; }
+    .drawer-panel { width: 82%; max-width: 320px; height: 100%; background: #ffffff; padding: 20px 16px; box-shadow: -8px 0 25px rgba(0,0,0,0.2); overflow-y: auto; display: flex; flex-direction: column; }
+    .drawer-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 2px solid #f3e8ff; margin-bottom: 14px; }
+    .drawer-section-title { font-size: 11px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; margin: 12px 0 6px; text-align: left; }
 
     .hidden { display: none; }
   </style>
@@ -503,21 +227,12 @@
 
     <!-- Live Network Trust Bar -->
     <div class="trust-strip">
-      <div class="trust-item">
-        <strong id="stat-total-tailors">0</strong>
-        <span>Verified Tailors</span>
-      </div>
-      <div class="trust-item">
-        <strong id="stat-express-tailors">0</strong>
-        <span>Express Shops</span>
-      </div>
-      <div class="trust-item">
-        <strong>₹0</strong>
-        <span>Customer Booking Fee</span>
-      </div>
+      <div class="trust-item"><strong id="stat-total-tailors">0</strong><span>Verified Tailors</span></div>
+      <div class="trust-item"><strong id="stat-express-tailors">0</strong><span>Express Shops</span></div>
+      <div class="trust-item"><strong>₹0</strong><span>Booking Fee</span></div>
     </div>
 
-    <!-- Speed Express Hero Banner -->
+    <!-- Express Banner -->
     <div class="express-banner" onclick="showSection('express')">
       <span class="express-tag">SPEED EXPRESS DELIVERY</span>
       <h2>1-Hour / 3-Hours Urgent Stitching</h2>
@@ -525,7 +240,14 @@
       <button class="express-cta">View Express Tailors →</button>
     </div>
 
-    <!-- Navigation Tabs -->
+    <!-- How It Works Strip -->
+    <div class="how-strip">
+      <div class="how-box"><span>🏪</span>Direct Shop Visit or Rapido Pickup</div>
+      <div class="how-box"><span>👗</span>Send Sample Dress for Exact Fit</div>
+      <div class="how-box"><span>💬</span>Safe In-App Support Chat</div>
+    </div>
+
+    <!-- Tabs -->
     <div class="nav-tabs">
       <button id="tab-customers" class="tab-btn active" onclick="showSection('all')">Book a Tailor</button>
       <button id="tab-join" class="tab-btn" onclick="showSection('join')">Join as a Tailor</button>
@@ -540,7 +262,7 @@
       <div id="express-tailors-list">Loading express tailors...</div>
     </div>
 
-    <!-- SECTION 2: All Tailors with Search & Category Filter -->
+    <!-- SECTION 2: All Tailors -->
     <div id="section-all" class="card">
       <h3>Available Tailors in Coimbatore</h3>
       <div class="search-box">
@@ -557,14 +279,13 @@
       <div id="all-tailors-list">Loading tailors...</div>
     </div>
 
-    <!-- SECTION 3: Tailor Registration Form -->
+    <!-- SECTION 3: Tailor Registration -->
     <div id="section-join" class="card hidden">
       <h3>Register Your Tailoring Shop</h3>
       <div class="free-join-banner">
         <strong>ZERO JOINING FEE — Free Shop Listing</strong><br/>
         List your tailoring shop on StitchCall for free. Pay only a simple 10% platform commission when you complete a customer order.
       </div>
-
       <form id="tailorForm" onsubmit="registerTailor(event)">
         <div class="form-group">
           <label>Shop / Tailor Name</label>
@@ -580,62 +301,33 @@
             <input type="text" id="area" placeholder="e.g., RS Puram, Peelamedu" required />
           </div>
         </div>
-
         <label style="color:var(--primary); margin-top:6px;">Enter Your Starting Stitching Rates (₹)</label>
         <div class="grid-2">
-          <div class="form-group">
-            <label>Saree Blouse (₹)</label>
-            <input type="number" id="blouse_price" placeholder="e.g., 350" required />
-          </div>
-          <div class="form-group">
-            <label>Chudithar Set (₹)</label>
-            <input type="number" id="chudithar_price" placeholder="e.g., 450" required />
-          </div>
+          <div class="form-group"><label>Saree Blouse (₹)</label><input type="number" id="blouse_price" placeholder="e.g., 350" required /></div>
+          <div class="form-group"><label>Chudithar Set (₹)</label><input type="number" id="chudithar_price" placeholder="e.g., 450" required /></div>
         </div>
-
         <div class="grid-3">
-          <div class="form-group">
-            <label>Kurti (₹)</label>
-            <input type="number" id="kurti_price" placeholder="e.g., 300" required />
-          </div>
-          <div class="form-group">
-            <label>Shirt (₹)</label>
-            <input type="number" id="shirt_price" placeholder="e.g., 400" required />
-          </div>
-          <div class="form-group">
-            <label>Pant (₹)</label>
-            <input type="number" id="pant_price" placeholder="e.g., 450" required />
-          </div>
+          <div class="form-group"><label>Kurti (₹)</label><input type="number" id="kurti_price" placeholder="e.g., 300" required /></div>
+          <div class="form-group"><label>Shirt (₹)</label><input type="number" id="shirt_price" placeholder="e.g., 400" required /></div>
+          <div class="form-group"><label>Pant (₹)</label><input type="number" id="pant_price" placeholder="e.g., 450" required /></div>
         </div>
-
         <div class="grid-2">
-          <div class="form-group">
-            <label>Aari Work</label>
-            <input type="text" id="aari_price" value="Based on design" readonly class="fixed-rate-input" />
-          </div>
-          <div class="form-group">
-            <label>Alterations / Falls</label>
-            <input type="text" id="alteration_price" value="Based on work" readonly class="fixed-rate-input" />
-          </div>
+          <div class="form-group"><label>Aari Work</label><input type="text" id="aari_price" value="Based on design" readonly class="fixed-rate-input" /></div>
+          <div class="form-group"><label>Alterations / Falls</label><input type="text" id="alteration_price" value="Based on work" readonly class="fixed-rate-input" /></div>
         </div>
-
         <div class="form-group">
           <label>Opening Offer / Discount (Optional)</label>
           <input type="text" id="reg_offer_text" placeholder="e.g., 10% OFF on First Order" />
         </div>
-
         <div class="checkbox-row">
           <input type="checkbox" id="express_delivery" />
-          <label for="express_delivery" style="margin:0; cursor:pointer;">
-            Accept <b>1-Hour / 3-Hours Express Delivery</b> orders
-          </label>
+          <label for="express_delivery" style="margin:0; cursor:pointer;">Accept <b>1-Hour / 3-Hours Express Delivery</b> orders</label>
         </div>
-
         <button type="submit" id="regSubmitBtn" class="submit-btn">Join Free Now</button>
       </form>
     </div>
 
-    <!-- SECTION 4: Customer My Orders / History -->
+    <!-- SECTION 4: Customer My Orders -->
     <div id="section-my-orders" class="card hidden">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
         <h3>📦 My Orders & History</h3>
@@ -649,7 +341,7 @@
       <div id="customer-orders-list" style="margin-top:10px;"></div>
     </div>
 
-    <!-- SECTION 5: Tailor Private Dashboard (With Private Shop Settings Button) -->
+    <!-- SECTION 5: Tailor Private Dashboard -->
     <div id="section-dashboard" class="card hidden">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
         <h3 id="dash-shop-name" style="margin-bottom:0;">Tailor Dashboard</h3>
@@ -658,25 +350,16 @@
           <button onclick="logoutTailor()" style="background:#fee2e2; color:#991b1b; border:none; padding:7px 10px; border-radius:10px; font-weight:800; font-size:12px; cursor:pointer;">Logout</button>
         </div>
       </div>
-
       <div id="dash-active-offer" class="hidden" style="background:#fff7ed; border:1.5px dashed #fb923c; color:#c2410c; padding:10px 12px; border-radius:10px; font-size:12.5px; font-weight:800; margin-bottom:12px;"></div>
-
       <div class="stat-grid">
-        <div class="stat-box">
-          <h4 id="dash-total-orders">0</h4>
-          <p>Total Bookings</p>
-        </div>
-        <div class="stat-box">
-          <h4 id="dash-total-earnings">₹0</h4>
-          <p>Total Order Value</p>
-        </div>
+        <div class="stat-box"><h4 id="dash-total-orders">0</h4><p>Total Bookings</p></div>
+        <div class="stat-box"><h4 id="dash-total-earnings">₹0</h4><p>Total Order Value</p></div>
       </div>
-
       <h4 style="font-size:15px; color:#1e1b4b; margin-bottom:8px;">Customer Orders & Final Rate Entry</h4>
       <div id="dash-orders-list">Loading orders...</div>
     </div>
 
-    <!-- SECTION 6: Founder / Admin Dashboard -->
+    <!-- SECTION 6: Owner / Founder Admin Dashboard -->
     <div id="section-admin" class="card hidden">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:14px;">
         <h3 style="margin-bottom:0;">Founder Admin</h3>
@@ -689,25 +372,20 @@
       <label style="margin-bottom:6px;">Filter Commission & Orders by Period:</label>
       <div class="filter-chips" style="margin-bottom:14px;">
         <button class="chip active" onclick="setAdminPeriodFilter('all', this)">All Time</button>
-        <button class="chip" onclick="setAdminPeriodFilter('7', this)">Last 7 Days (Weekly)</button>
+        <button class="chip" onclick="setAdminPeriodFilter('7', this)">Last 7 Days</button>
         <button class="chip" onclick="setAdminPeriodFilter('10', this)">Last 10 Days</button>
-        <button class="chip" onclick="setAdminPeriodFilter('30', this)">Last 30 Days (Monthly)</button>
+        <button class="chip" onclick="setAdminPeriodFilter('30', this)">Last 30 Days</button>
       </div>
 
       <div class="stat-grid-3">
-        <div class="stat-box">
-          <h4 id="admin-stat-orders">0</h4>
-          <p>Orders</p>
-        </div>
-        <div class="stat-box">
-          <h4 id="admin-stat-revenue">₹0</h4>
-          <p>Total Work</p>
-        </div>
-        <div class="stat-box" style="background:#ecfdf5; border-color:#6ee7b7;">
-          <h4 id="admin-stat-commission" style="color:#059669;">₹0</h4>
-          <p>Your 10% Fee</p>
-        </div>
+        <div class="stat-box"><h4 id="admin-stat-orders">0</h4><p>Orders</p></div>
+        <div class="stat-box"><h4 id="admin-stat-revenue">₹0</h4><p>Total Work</p></div>
+        <div class="stat-box" style="background:#ecfdf5; border-color:#6ee7b7;"><h4 id="admin-stat-commission" style="color:#059669;">₹0</h4><p>Your 10% Fee</p></div>
       </div>
+
+      <!-- In-App Support Chat / Complaints Inbox for Owner -->
+      <h4 style="font-size:15px; color:#0369a1; margin-bottom:8px;">💬 Customer Support Messages / Complaints</h4>
+      <div id="admin-support-list" style="margin-bottom:18px;">Loading support messages...</div>
 
       <h4 style="font-size:15px; color:#065f46; margin-bottom:8px;">Tailor-Wise Orders & Commission Report</h4>
       <div id="admin-tailor-breakdown" style="margin-bottom:18px;">Calculating tailor report...</div>
@@ -724,139 +402,98 @@
   <footer>
     <p style="margin-bottom:6px;">
       <a onclick="openTermsModal()">Terms & Conditions</a> • 
-      <a onclick="openPrivacyModal()">Commission & Delivery Policy</a> • 
-      <a onclick="openSupportModal()">Help & Support</a>
+      <a onclick="openPrivacyModal()">Delivery & Commission Policy</a> • 
+      <a onclick="openSupportModal()">Help & Support Chat</a>
     </p>
     <p>© 2026 <b>StitchCall Coimbatore</b>. All Rights Reserved.</p>
     <a class="admin-footer-btn" onclick="openAdminMonitor()">Founder Admin Login</a>
   </footer>
 
-  <!-- Customer Side Drawer Menu (Public) -->
+  <!-- Customer Side Drawer Menu -->
   <div id="customerDrawer" class="drawer-overlay" onclick="if(event.target===this) closeCustomerDrawer()">
     <div class="drawer-panel">
       <div class="drawer-header">
         <h3 style="margin:0; font-size:18px; color:var(--primary);">StitchCall Menu</h3>
         <button onclick="closeCustomerDrawer()" style="background:none; border:none; font-size:24px; color:#64748b; cursor:pointer;">&times;</button>
       </div>
-
       <div class="drawer-section-title">Customer</div>
-      <div class="settings-menu-item" onclick="closeCustomerDrawer(); showSection('all');">
-        <span>🏠 Home / Book Tailor</span>
-        <span>›</span>
-      </div>
-      <div class="settings-menu-item" onclick="closeCustomerDrawer(); openMyOrders();">
-        <span>📦 My Orders & History</span>
-        <span>›</span>
-      </div>
-      <div class="settings-menu-item whatsapp" onclick="closeCustomerDrawer(); openSupportModal();">
-        <span>💬 Help, Chat & Complaint</span>
-        <span>›</span>
-      </div>
+      <div class="settings-menu-item" onclick="closeCustomerDrawer(); showSection('all');"><span>🏠 Home / Book Tailor</span><span>›</span></div>
+      <div class="settings-menu-item" onclick="closeCustomerDrawer(); openMyOrders();"><span>📦 My Orders & History</span><span>›</span></div>
+      <div class="settings-menu-item support" onclick="closeCustomerDrawer(); openSupportModal();"><span>💬 Help & Support Chat</span><span>›</span></div>
 
       <div class="drawer-section-title">Share & Info</div>
-      <div class="settings-menu-item" onclick="closeCustomerDrawer(); downloadBrandedPoster();">
-        <span>🖼️ Download QR Poster (PNG)</span>
-        <span>›</span>
-      </div>
-      <div class="settings-menu-item" onclick="closeCustomerDrawer(); copyAppLink();">
-        <span>🔗 Copy App Link</span>
-        <span>›</span>
-      </div>
-      <div class="settings-menu-item" onclick="closeCustomerDrawer(); openTermsModal();">
-        <span>📄 Terms & Conditions</span>
-        <span>›</span>
-      </div>
-      <div class="settings-menu-item" onclick="closeCustomerDrawer(); openPrivacyModal();">
-        <span>🚚 Delivery & Commission Policy</span>
-        <span>›</span>
-      </div>
+      <div class="settings-menu-item" onclick="closeCustomerDrawer(); downloadBrandedPoster();"><span>🖼️ Download QR Poster (PNG)</span><span>›</span></div>
+      <div class="settings-menu-item" onclick="closeCustomerDrawer(); copyAppLink();"><span>🔗 Copy App Link</span><span>›</span></div>
+      <div class="settings-menu-item" onclick="closeCustomerDrawer(); openTermsModal();"><span>📄 Terms & Conditions</span><span>›</span></div>
+      <div class="settings-menu-item" onclick="closeCustomerDrawer(); openPrivacyModal();"><span>🚚 Delivery & Commission Policy</span><span>›</span></div>
 
       <div class="drawer-section-title">Partners & Owner</div>
-      <div class="settings-menu-item" onclick="closeCustomerDrawer(); openLoginModal();">
-        <span>🧵 Tailor Partner Login</span>
-        <span>›</span>
-      </div>
-      <div class="settings-menu-item" onclick="closeCustomerDrawer(); openAdminMonitor();">
-        <span>👑 Owner / Admin Login</span>
-        <span>›</span>
-      </div>
+      <div class="settings-menu-item" onclick="closeCustomerDrawer(); openLoginModal();"><span>🧵 Tailor Partner Login</span><span>›</span></div>
+      <div class="settings-menu-item" onclick="closeCustomerDrawer(); openAdminMonitor();"><span>👑 Owner / Admin Login</span><span>›</span></div>
 
       <div style="margin-top:auto; padding-top:16px; text-align:center; font-size:11.5px; color:#64748b;">
-        StitchCall Coimbatore • v3.0<br/>Support: +91 73739 69064
+        StitchCall Coimbatore • Final Edition
       </div>
     </div>
   </div>
 
-  <!-- Tailor Private Shop Settings Modal (Edit Rates, Offers & Express Toggle) -->
+  <!-- In-App Help & Support Chat Modal (No Personal Number Shown!) -->
+  <div id="supportModal" class="modal-overlay">
+    <div class="modal-box" style="text-align:left;">
+      <h4 style="text-align:center;">💬 StitchCall Support Chat</h4>
+      <p style="text-align:center; font-size:12.5px;">Send a message or complaint directly to our team. Check replies right here using your mobile number.</p>
+
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" id="sup_name" placeholder="Enter your name" />
+      </div>
+      <div class="form-group">
+        <label>Your Mobile Number (to check replies)</label>
+        <input type="tel" id="sup_phone" placeholder="10-digit mobile number" />
+      </div>
+      <div class="form-group">
+        <label>Your Message / Complaint</label>
+        <textarea id="sup_message" rows="2" placeholder="Describe your question or order issue..."></textarea>
+      </div>
+      <button class="submit-btn" onclick="sendSupportMessage()">Send Message</button>
+
+      <div style="border-top:1px solid #e2e8f0; margin:14px 0 10px; padding-top:12px;">
+        <label style="color:var(--primary);">Check Our Replies (Enter Mobile Number):</label>
+        <div class="search-box" style="margin-bottom:8px;">
+          <input type="tel" id="sup_lookup_phone" placeholder="10-digit number" />
+          <button class="submit-btn" style="width:auto; padding:8px 14px;" onclick="loadCustomerSupportReplies()">Check</button>
+        </div>
+        <div id="customer-support-replies"></div>
+      </div>
+
+      <button class="modal-close" style="background:#e2e8f0; color:#334155;" onclick="closeModal('supportModal')">Close</button>
+    </div>
+  </div>
+
+  <!-- Tailor Private Shop Settings Modal -->
   <div id="tailorSettingsModal" class="modal-overlay">
     <div class="modal-box" style="text-align:left;">
       <h4 style="text-align:center;">⚙️ Edit Shop Rates & Offer</h4>
       <p style="text-align:center; font-size:12.5px;">Changes appear instantly on your StitchCall shop card for customers.</p>
-
       <div class="grid-2">
-        <div class="form-group">
-          <label>Blouse (₹)</label>
-          <input type="number" id="edit_blouse_price" />
-        </div>
-        <div class="form-group">
-          <label>Chudithar (₹)</label>
-          <input type="number" id="edit_chudithar_price" />
-        </div>
+        <div class="form-group"><label>Blouse (₹)</label><input type="number" id="edit_blouse_price" /></div>
+        <div class="form-group"><label>Chudithar (₹)</label><input type="number" id="edit_chudithar_price" /></div>
       </div>
       <div class="grid-3">
-        <div class="form-group">
-          <label>Kurti (₹)</label>
-          <input type="number" id="edit_kurti_price" />
-        </div>
-        <div class="form-group">
-          <label>Shirt (₹)</label>
-          <input type="number" id="edit_shirt_price" />
-        </div>
-        <div class="form-group">
-          <label>Pant (₹)</label>
-          <input type="number" id="edit_pant_price" />
-        </div>
+        <div class="form-group"><label>Kurti (₹)</label><input type="number" id="edit_kurti_price" /></div>
+        <div class="form-group"><label>Shirt (₹)</label><input type="number" id="edit_shirt_price" /></div>
+        <div class="form-group"><label>Pant (₹)</label><input type="number" id="edit_pant_price" /></div>
       </div>
-
       <div class="form-group">
         <label>🎉 Shop Offer / Discount Badge</label>
-        <input type="text" id="edit_offer_text" placeholder="e.g., 10% OFF on Bridal Blouse (leave empty to remove)" />
+        <input type="text" id="edit_offer_text" placeholder="e.g., 10% OFF on Bridal Blouse" />
       </div>
-
       <div class="checkbox-row">
         <input type="checkbox" id="edit_express_delivery" />
-        <label for="edit_express_delivery" style="margin:0; cursor:pointer;">
-          Accept <b>1-Hour / 3-Hours Express Delivery</b>
-        </label>
+        <label for="edit_express_delivery" style="margin:0; cursor:pointer;">Accept <b>1-Hour / 3-Hours Express Delivery</b></label>
       </div>
-
       <button class="submit-btn" onclick="saveTailorSettings()">Save Changes</button>
       <button class="modal-close" style="background:#e2e8f0; color:#334155;" onclick="closeModal('tailorSettingsModal')">Cancel</button>
-    </div>
-  </div>
-
-  <!-- Help, Complaint & Support Modal -->
-  <div id="supportModal" class="modal-overlay">
-    <div class="modal-box">
-      <h4>💬 Help & Support</h4>
-      <p style="font-size:13px;">Facing an issue with an order, tailor, or delivery? Reach our Coimbatore support team directly.</p>
-
-      <div class="settings-menu-item whatsapp" onclick="chatSupportWhatsApp()">
-        <span>💬 Chat on WhatsApp Support</span>
-        <span>›</span>
-      </div>
-      <div class="settings-menu-item" onclick="window.open('tel:+917373969064')">
-        <span>📞 Call +91 73739 69064</span>
-        <span>›</span>
-      </div>
-
-      <div class="form-group" style="text-align:left; margin-top:12px;">
-        <label>Or Send a Quick Complaint / Feedback:</label>
-        <textarea id="complaintText" rows="2" placeholder="Describe your issue (order phone, tailor name...)"></textarea>
-        <button class="submit-btn" style="margin-top:8px; padding:11px;" onclick="sendComplaintWhatsApp()">Send Complaint via WhatsApp</button>
-      </div>
-
-      <button class="modal-close" style="background:#e2e8f0; color:#334155;" onclick="closeModal('supportModal')">Close</button>
     </div>
   </div>
 
@@ -897,32 +534,12 @@
     <div class="modal-box">
       <h4>⚙️ Owner Settings Menu</h4>
       <p style="font-size:12.5px; margin-bottom:12px;">Manage security, data & quick actions for StitchCall.</p>
-
-      <div class="settings-menu-item" onclick="openChangePinModal()">
-        <span>🔑 Change Admin PIN</span>
-        <span>›</span>
-      </div>
-      <div class="settings-menu-item" onclick="refreshFromSettings()">
-        <span>🔄 Refresh Live Data</span>
-        <span>›</span>
-      </div>
-      <div class="settings-menu-item" onclick="closeModal('adminSettingsModal'); copyAppLink();">
-        <span>🔗 Copy App Link</span>
-        <span>›</span>
-      </div>
-      <div class="settings-menu-item" onclick="closeModal('adminSettingsModal'); downloadBrandedPoster();">
-        <span>🖼️ Download Promo Poster</span>
-        <span>›</span>
-      </div>
-      <div class="settings-menu-item" onclick="openTermsModal()">
-        <span>📄 Terms & Commission (10%)</span>
-        <span>›</span>
-      </div>
-      <div class="settings-menu-item danger" onclick="lockAndLogoutAdmin()">
-        <span>🚪 Lock & Logout Admin</span>
-        <span>›</span>
-      </div>
-
+      <div class="settings-menu-item" onclick="openChangePinModal()"><span>🔑 Change Admin PIN</span><span>›</span></div>
+      <div class="settings-menu-item" onclick="refreshFromSettings()"><span>🔄 Refresh Live Data</span><span>›</span></div>
+      <div class="settings-menu-item" onclick="closeModal('adminSettingsModal'); copyAppLink();"><span>🔗 Copy App Link</span><span>›</span></div>
+      <div class="settings-menu-item" onclick="closeModal('adminSettingsModal'); downloadBrandedPoster();"><span>🖼️ Download Promo Poster</span><span>›</span></div>
+      <div class="settings-menu-item" onclick="openTermsModal()"><span>📄 Terms & Commission (10%)</span><span>›</span></div>
+      <div class="settings-menu-item danger" onclick="lockAndLogoutAdmin()"><span>🚪 Lock & Logout Admin</span><span>›</span></div>
       <button class="modal-close" style="background:#e2e8f0; color:#334155;" onclick="closeModal('adminSettingsModal')">Close Menu</button>
     </div>
   </div>
@@ -932,27 +549,16 @@
     <div class="modal-box">
       <h4>🔑 Change Admin PIN</h4>
       <p style="font-size:12.5px;">Update your Owner Admin PIN. It will be saved on this device.</p>
-
-      <div class="form-group" style="text-align:left;">
-        <label>Current PIN</label>
-        <input type="password" id="old_admin_pin" placeholder="Enter current PIN" />
-      </div>
-      <div class="form-group" style="text-align:left;">
-        <label>New PIN (min 4 digits/chars)</label>
-        <input type="password" id="new_admin_pin" placeholder="Enter new PIN" />
-      </div>
-      <div class="form-group" style="text-align:left;">
-        <label>Confirm New PIN</label>
-        <input type="password" id="confirm_admin_pin" placeholder="Re-enter new PIN" />
-      </div>
-
+      <div class="form-group" style="text-align:left;"><label>Current PIN</label><input type="password" id="old_admin_pin" placeholder="Enter current PIN" /></div>
+      <div class="form-group" style="text-align:left;"><label>New PIN (min 4 digits/chars)</label><input type="password" id="new_admin_pin" placeholder="Enter new PIN" /></div>
+      <div class="form-group" style="text-align:left;"><label>Confirm New PIN</label><input type="password" id="confirm_admin_pin" placeholder="Re-enter new PIN" /></div>
       <div id="changePinMsg" class="settings-msg" style="margin-bottom:8px;"></div>
       <button class="submit-btn" onclick="saveNewAdminPin()">Save New PIN</button>
       <button class="modal-close" style="background:#e2e8f0; color:#334155;" onclick="closeModal('changePinModal'); openAdminSettingsMenu();">Back to Settings</button>
     </div>
   </div>
 
-  <!-- Customer Booking Modal -->
+  <!-- Customer Booking Modal (With Sample Measurement Dress Option!) -->
   <div id="bookingModal" class="modal-overlay">
     <div class="modal-box">
       <h4 id="bookShopTitle">Book Stitching</h4>
@@ -983,11 +589,16 @@
           </select>
         </div>
         <div class="form-group" style="text-align:left;">
-          <label>Pickup / Delivery Mode</label>
+          <label>Cloth & Measurement Drop Option</label>
           <select id="cust_delivery_mode">
-            <option value="Doorstep Pickup & Drop (Rapido/Porter)">Doorstep Pickup & Drop (Rapido/Porter)</option>
-            <option value="Direct Shop Visit">Direct Shop Visit</option>
+            <option value="Direct Shop Visit (Give cloth & measurement in person)">🏪 Direct Shop Visit (நேரில் அளவு & துணி கொடுக்க)</option>
+            <option value="Rapido/Porter Pickup (Sending cloth + sample measurement dress)">🛵 Rapido/Porter (துணி + அளவு டிரஸ் கொடுத்து விட)</option>
+            <option value="Rapido/Porter Pickup (Only cloth, will send size notes)">🛵 Rapido/Porter (துணி மட்டும், அளவு மெசேஜ் அனுப்புவேன்)</option>
           </select>
+        </div>
+        <div class="form-group" style="text-align:left;">
+          <label>Notes / Design / Size Instructions (Optional)</label>
+          <input type="text" id="cust_notes" placeholder="e.g., Boat neck, elbow sleeve, urgent by 6 PM" />
         </div>
         <button type="submit" id="bookSubmitBtn" class="submit-btn">Confirm & Send on WhatsApp</button>
         <button type="button" class="modal-close" style="background:#e2e8f0; color:#334155;" onclick="closeModal('bookingModal')">Cancel</button>
@@ -999,7 +610,6 @@
     const SUPABASE_URL = 'https://rmfcnxxtzkatlxvkoptc.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_XYCeTDFvXB1VMB9o-hejow_mTjBndP1';
     const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-    const SUPPORT_PHONE = '917373969064';
 
     let allTailorsCache = [];
     let allOrdersCache = [];
@@ -1007,44 +617,94 @@
     let activeAdminPeriod = 'all';
     let loggedInTailor = null;
 
-    function getAdminPin() {
-      return localStorage.getItem('stitchcall_admin_pin') || '1234';
-    }
-
+    function getAdminPin() { return localStorage.getItem('stitchcall_admin_pin') || '1234'; }
     function showModal(title, message) {
       document.getElementById('modalTitle').innerText = title;
       document.getElementById('modalMessage').innerHTML = message;
       document.getElementById('customModal').style.display = 'flex';
     }
-
-    function closeModal(id) {
-      document.getElementById(id).style.display = 'none';
-    }
-
+    function closeModal(id) { document.getElementById(id).style.display = 'none'; }
     function openCustomerDrawer() { document.getElementById('customerDrawer').style.display = 'flex'; }
     function closeCustomerDrawer() { document.getElementById('customerDrawer').style.display = 'none'; }
-
-    function openSupportModal() {
-      document.getElementById('complaintText').value = '';
-      document.getElementById('supportModal').style.display = 'flex';
-    }
-    function chatSupportWhatsApp() {
-      const msg = encodeURIComponent('Hello StitchCall Support! I need help with my tailoring order.');
-      window.open(`https://wa.me/${SUPPORT_PHONE}?text=${msg}`, '_blank');
-    }
-    function sendComplaintWhatsApp() {
-      const text = document.getElementById('complaintText').value.trim();
-      if (!text) {
-        showModal('Empty Message', 'Please describe your issue before sending.');
-        return;
-      }
-      const msg = encodeURIComponent(`StitchCall Complaint / Feedback:\n\n${text}`);
-      closeModal('supportModal');
-      window.open(`https://wa.me/${SUPPORT_PHONE}?text=${msg}`, '_blank');
-    }
-
     function openLoginModal() { document.getElementById('loginModal').style.display = 'flex'; }
 
+    // --- In-App Support Chat (Customer Side) ---
+    function openSupportModal() {
+      const savedPhone = localStorage.getItem('stitchcall_last_customer_phone') || '';
+      document.getElementById('sup_phone').value = savedPhone;
+      document.getElementById('sup_lookup_phone').value = savedPhone;
+      document.getElementById('sup_message').value = '';
+      document.getElementById('supportModal').style.display = 'flex';
+      if (savedPhone) loadCustomerSupportReplies();
+    }
+
+    async function sendSupportMessage() {
+      const name = document.getElementById('sup_name').value.trim() || 'Customer';
+      const phone = document.getElementById('sup_phone').value.trim();
+      const message = document.getElementById('sup_message').value.trim();
+
+      if (!phone || phone.length < 10 || !message) {
+        showModal('Missing Details', 'Please enter your 10-digit mobile number and your message.');
+        return;
+      }
+
+      localStorage.setItem('stitchcall_last_customer_phone', phone);
+      document.getElementById('sup_lookup_phone').value = phone;
+
+      const { error } = await supabaseClient.from('support_messages').insert([{
+        customer_name: name,
+        customer_phone: phone,
+        message: message,
+        status: 'Open'
+      }]);
+
+      if (error) {
+        showModal('Send Failed', `Could not send message: ${error.message}`);
+        return;
+      }
+
+      document.getElementById('sup_message').value = '';
+      showModal('Message Sent!', 'Your message has been sent to StitchCall Support. Check back here anytime for our reply!');
+      loadCustomerSupportReplies();
+    }
+
+    async function loadCustomerSupportReplies() {
+      const phone = document.getElementById('sup_lookup_phone').value.trim();
+      const box = document.getElementById('customer-support-replies');
+      if (!phone || phone.length < 10) {
+        box.innerHTML = '<p style="font-size:12px; color:#dc2626;">Enter a valid 10-digit mobile number.</p>';
+        return;
+      }
+
+      box.innerHTML = '<p style="font-size:12px;">Loading messages...</p>';
+      const { data, error } = await supabaseClient
+        .from('support_messages')
+        .select('*')
+        .eq('customer_phone', phone)
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        box.innerHTML = `<p style="font-size:12px; color:#dc2626;">Error: ${error.message}</p>`;
+        return;
+      }
+      if (!data || data.length === 0) {
+        box.innerHTML = '<p style="font-size:12px; color:#64748b;">No messages found for this number.</p>';
+        return;
+      }
+
+      box.innerHTML = data.map(m => `
+        <div class="chat-card">
+          <div style="font-size:11px; color:#64748b; display:flex; justify-content:space-between;">
+            <span>${m.created_at ? new Date(m.created_at).toLocaleDateString('en-IN') : ''}</span>
+            <span style="font-weight:800; color:${m.admin_reply ? '#059669' : '#d97706'};">${m.admin_reply ? 'Replied' : 'Pending'}</span>
+          </div>
+          <div style="font-size:13px; margin-top:4px; color:#1e1b4b;"><b>You:</b> ${m.message}</div>
+          ${m.admin_reply ? `<div class="reply-box"><b>StitchCall Support:</b> ${m.admin_reply}</div>` : ''}
+        </div>
+      `).join('');
+    }
+
+    // --- Customer My Orders ---
     function openMyOrders() {
       const savedPhone = localStorage.getItem('stitchcall_last_customer_phone') || '';
       document.getElementById('custLookupPhone').value = savedPhone;
@@ -1059,7 +719,6 @@
         listEl.innerHTML = '<p style="font-size:13px; color:#dc2626;">Please enter a valid 10-digit mobile number.</p>';
         return;
       }
-
       localStorage.setItem('stitchcall_last_customer_phone', phone);
       listEl.innerHTML = 'Checking your orders...';
 
@@ -1131,7 +790,6 @@
       btn.disabled = true;
 
       const phone = document.getElementById('phone').value.trim();
-
       const newTailor = {
         shop_name: document.getElementById('shop_name').value.trim(),
         phone: phone,
@@ -1149,46 +807,29 @@
       };
 
       const { error } = await supabaseClient.from('tailors').insert([newTailor]);
-
       btn.innerText = 'Join Free Now';
       btn.disabled = false;
 
-      if (error) {
-        showModal('Registration Error', error.message);
-        return;
-      }
-
-      showModal(
-        'Registration Successful!',
-        `Welcome to StitchCall! Your shop is now live. Click <b>Tailor Login</b> at the top right and enter <b>${phone}</b> to manage orders, rates & offers.`
-      );
+      if (error) { showModal('Registration Error', error.message); return; }
+      showModal('Registration Successful!', `Welcome to StitchCall! Click <b>Tailor Login</b> and enter <b>${phone}</b> to manage orders, rates & offers.`);
       document.getElementById('tailorForm').reset();
       showSection('all');
     }
 
-    // 2. Load Live Tailors List
+    // 2. Load Live Tailors
     async function loadTailors(onlyExpress) {
-      const containerId = onlyExpress ? 'express-tailors-list' : 'all-tailors-list';
-      const container = document.getElementById(containerId);
+      const container = document.getElementById(onlyExpress ? 'express-tailors-list' : 'all-tailors-list');
       container.innerHTML = 'Loading tailors...';
 
-      const { data, error } = await supabaseClient
-        .from('tailors')
-        .select('*')
-        .order('created_at', { ascending: false });
-
-      if (error) {
-        container.innerHTML = `<p style="font-size:13px; color:#dc2626;">Error loading tailors: ${error.message}</p>`;
-        return;
-      }
+      const { data, error } = await supabaseClient.from('tailors').select('*').order('created_at', { ascending: false });
+      if (error) { container.innerHTML = `<p style="font-size:13px; color:#dc2626;">Error: ${error.message}</p>`; return; }
 
       allTailorsCache = data || [];
       document.getElementById('stat-total-tailors').innerText = allTailorsCache.length;
       document.getElementById('stat-express-tailors').innerText = allTailorsCache.filter(t => t.express_delivery).length;
 
       if (onlyExpress) {
-        const expressList = allTailorsCache.filter(t => t.express_delivery);
-        renderTailorCards(expressList, container, true);
+        renderTailorCards(allTailorsCache.filter(t => t.express_delivery), container, true);
       } else {
         filterTailors();
       }
@@ -1204,12 +845,8 @@
     function filterTailors() {
       const searchText = (document.getElementById('areaSearchInput')?.value || '').toLowerCase().trim();
       const container = document.getElementById('all-tailors-list');
-
-      let filtered = allTailorsCache.filter(t => {
-        const matchesArea = !searchText ||
-          (t.area && t.area.toLowerCase().includes(searchText)) ||
-          (t.shop_name && t.shop_name.toLowerCase().includes(searchText));
-
+      const filtered = allTailorsCache.filter(t => {
+        const matchesArea = !searchText || (t.area && t.area.toLowerCase().includes(searchText)) || (t.shop_name && t.shop_name.toLowerCase().includes(searchText));
         if (!matchesArea) return false;
         if (activeCategory === 'offers') return t.offer_text && t.offer_text.trim() !== '';
         if (activeCategory === 'express') return t.express_delivery;
@@ -1218,7 +855,6 @@
         if (activeCategory === 'kurti') return t.kurti_price;
         return true;
       });
-
       renderTailorCards(filtered, container, false);
     }
 
@@ -1227,7 +863,6 @@
         container.innerHTML = '<p style="font-size:13px; color:#64748b;">No tailors match this filter right now.</p>';
         return;
       }
-
       container.innerHTML = list.map(t => `
         <div class="tailor-card">
           <div class="tailor-header">
@@ -1263,6 +898,7 @@
       document.getElementById('book_tailor_name').value = shopName;
       document.getElementById('book_tailor_phone').value = phone;
       document.getElementById('book_is_express').value = isExpress ? 'true' : 'false';
+      document.getElementById('cust_notes').value = '';
       document.getElementById('bookingModal').style.display = 'flex';
     }
 
@@ -1275,41 +911,35 @@
       const custPhone = document.getElementById('cust_phone').value.trim();
       const service = document.getElementById('cust_service').value;
       const deliveryMode = document.getElementById('cust_delivery_mode').value;
+      const notes = document.getElementById('cust_notes').value.trim();
 
       localStorage.setItem('stitchcall_last_customer_phone', custPhone);
+      const serviceDetails = notes ? `${service} (${deliveryMode}) | Notes: ${notes}` : `${service} (${deliveryMode})`;
 
       await supabaseClient.from('orders').insert([{
         customer_name: custName,
         customer_phone: custPhone,
         tailor_name: shopName,
         tailor_phone: tailorPhone,
-        service_type: `${service} (${deliveryMode})`,
+        service_type: serviceDetails,
         is_express: isExpress,
         status: 'Pending Quote'
       }]);
 
       const msg = encodeURIComponent(
-        `Hello ${shopName}! I booked via StitchCall Coimbatore.\n\n*Customer:* ${custName} (${custPhone})\n*Service:* ${service}\n*Pickup/Drop:* ${deliveryMode}\n*Speed:* ${isExpress ? 'Express (1-3 Hrs)' : 'Standard'}\n\nPlease confirm final rate & pickup.`
+        `Hello ${shopName}! I booked via StitchCall Coimbatore.\n\n*Customer:* ${custName} (${custPhone})\n*Service:* ${service}\n*Drop/Measurement:* ${deliveryMode}\n*Speed:* ${isExpress ? 'Express (1-3 Hrs)' : 'Standard'}${notes ? '\n*Notes:* ' + notes : ''}\n\nPlease confirm final rate & pickup.`
       );
       closeModal('bookingModal');
       window.open(`https://wa.me/91${tailorPhone}?text=${msg}`, '_blank');
     }
 
-    // 4. Tailor Login, Dashboard & Private Shop Settings (Edit Rates / Offers)
+    // 4. Tailor Login & Dashboard
     async function loginTailor(phoneOverride) {
       const phone = (phoneOverride || document.getElementById('login_phone').value).trim();
       if (!phone) return;
 
-      const { data: tailor, error } = await supabaseClient
-        .from('tailors')
-        .select('*')
-        .eq('phone', phone)
-        .single();
-
-      if (error || !tailor) {
-        showModal('Account Not Found', 'No tailor found with this number. Please register first.');
-        return;
-      }
+      const { data: tailor, error } = await supabaseClient.from('tailors').select('*').eq('phone', phone).single();
+      if (error || !tailor) { showModal('Account Not Found', 'No tailor found with this number. Please register first.'); return; }
 
       loggedInTailor = tailor;
       closeModal('loginModal');
@@ -1323,27 +953,17 @@
         offerBanner.classList.add('hidden');
       }
 
-      const { data: orders } = await supabaseClient
-        .from('orders')
-        .select('*')
-        .eq('tailor_phone', phone)
-        .order('created_at', { ascending: false });
-
-      const totalBookings = orders ? orders.length : 0;
-      const totalValue = orders ? orders.reduce((sum, item) => sum + (Number(item.final_rate) || 0), 0) : 0;
-
-      document.getElementById('dash-total-orders').innerText = totalBookings;
-      document.getElementById('dash-total-earnings').innerText = '₹' + totalValue;
+      const { data: orders } = await supabaseClient.from('orders').select('*').eq('tailor_phone', phone).order('created_at', { ascending: false });
+      document.getElementById('dash-total-orders').innerText = orders ? orders.length : 0;
+      document.getElementById('dash-total-earnings').innerText = '₹' + (orders ? orders.reduce((s, i) => s + (Number(i.final_rate) || 0), 0) : 0);
 
       const ordersEl = document.getElementById('dash-orders-list');
       if (orders && orders.length > 0) {
         ordersEl.innerHTML = orders.map(o => `
           <div class="order-item">
             <div style="font-weight:800; font-size:13.5px; color:#1e1b4b;">Customer: ${o.customer_name} (${o.customer_phone})</div>
-            <div style="font-size:12.5px; color:#475569;">Service: <b>${o.service_type}</b> • Status: <b>${o.status}</b></div>
-            <div style="font-size:12px; color:#7c3aed; margin-top:3px;">
-              Agreed Rate: <b>₹${o.final_rate || 0}</b> | 10% Platform Commission: <b>₹${o.commission_amount || 0}</b>
-            </div>
+            <div style="font-size:12.5px; color:#475569;">Details: <b>${o.service_type}</b> • Status: <b>${o.status}</b></div>
+            <div style="font-size:12px; color:#7c3aed; margin-top:3px;">Agreed Rate: <b>₹${o.final_rate || 0}</b> | 10% Commission: <b>₹${o.commission_amount || 0}</b></div>
             <div class="rate-update-row">
               <input type="number" id="rate_${o.id}" placeholder="Enter final ₹" value="${o.final_rate || ''}" />
               <button onclick="updateOrderRate('${o.id}', '${phone}')">Save Rate</button>
@@ -1353,7 +973,6 @@
       } else {
         ordersEl.innerHTML = '<p style="font-size:12.5px; color:#64748b;">No customer bookings yet.</p>';
       }
-
       showSection('dashboard');
     }
 
@@ -1371,7 +990,6 @@
 
     async function saveTailorSettings() {
       if (!loggedInTailor) return;
-
       const updatedData = {
         blouse_price: document.getElementById('edit_blouse_price').value,
         chudithar_price: document.getElementById('edit_chudithar_price').value,
@@ -1381,51 +999,25 @@
         offer_text: document.getElementById('edit_offer_text').value.trim(),
         express_delivery: document.getElementById('edit_express_delivery').checked
       };
-
-      const { error } = await supabaseClient
-        .from('tailors')
-        .update(updatedData)
-        .eq('id', loggedInTailor.id);
-
-      if (error) {
-        showModal('Update Failed', error.message);
-        return;
-      }
-
+      const { error } = await supabaseClient.from('tailors').update(updatedData).eq('id', loggedInTailor.id);
+      if (error) { showModal('Update Failed', error.message); return; }
       closeModal('tailorSettingsModal');
-      showModal('Shop Updated!', 'Your updated stitching rates, offer badge & express settings are now live for customers.');
+      showModal('Shop Updated!', 'Your updated rates, offer badge & express settings are now live!');
       await loginTailor(loggedInTailor.phone);
     }
 
     async function updateOrderRate(orderId, tailorPhone) {
       const rateVal = parseFloat(document.getElementById(`rate_${orderId}`).value);
-      if (!rateVal || rateVal <= 0) {
-        showModal('Invalid Amount', 'Please enter a valid final stitching amount in ₹.');
-        return;
-      }
-
+      if (!rateVal || rateVal <= 0) { showModal('Invalid Amount', 'Please enter a valid amount in ₹.'); return; }
       const commission = Math.round(rateVal * 0.10);
-
-      await supabaseClient
-        .from('orders')
-        .update({
-          final_rate: rateVal,
-          commission_amount: commission,
-          is_commission_free: false,
-          status: 'Rate Fixed'
-        })
-        .eq('id', orderId);
-
-      showModal('Rate Updated', `Final rate ₹${rateVal} saved! 10% Platform Commission: ₹${commission}`);
+      await supabaseClient.from('orders').update({ final_rate: rateVal, commission_amount: commission, is_commission_free: false, status: 'Rate Fixed' }).eq('id', orderId);
+      showModal('Rate Updated', `Final rate ₹${rateVal} saved! 10% Commission: ₹${commission}`);
       loginTailor(tailorPhone);
     }
 
-    function logoutTailor() {
-      loggedInTailor = null;
-      showSection('all');
-    }
+    function logoutTailor() { loggedInTailor = null; showSection('all'); }
 
-    // 5. Founder Admin Login & Settings Menu Controls
+    // 5. Founder Admin Dashboard & Support Replies
     function openAdminMonitor() {
       document.getElementById('admin_pin_input').value = '';
       document.getElementById('adminPinError').innerText = '';
@@ -1434,13 +1026,7 @@
 
     async function verifyAdminPin() {
       const entered = document.getElementById('admin_pin_input').value.trim();
-      const errEl = document.getElementById('adminPinError');
-
-      if (entered !== getAdminPin()) {
-        errEl.innerText = 'Incorrect Admin PIN. Please try again.';
-        return;
-      }
-
+      if (entered !== getAdminPin()) { document.getElementById('adminPinError').innerText = 'Incorrect Admin PIN.'; return; }
       closeModal('adminPinModal');
       showSection('admin');
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1448,62 +1034,29 @@
     }
 
     function openAdminSettingsMenu() { document.getElementById('adminSettingsModal').style.display = 'flex'; }
-
     function openChangePinModal() {
       closeModal('adminSettingsModal');
       document.getElementById('old_admin_pin').value = '';
       document.getElementById('new_admin_pin').value = '';
       document.getElementById('confirm_admin_pin').value = '';
-      const msgEl = document.getElementById('changePinMsg');
-      msgEl.innerText = '';
-      msgEl.className = 'settings-msg';
+      document.getElementById('changePinMsg').innerText = '';
       document.getElementById('changePinModal').style.display = 'flex';
     }
-
     function saveNewAdminPin() {
       const oldPin = document.getElementById('old_admin_pin').value.trim();
       const newPin = document.getElementById('new_admin_pin').value.trim();
       const confirmPin = document.getElementById('confirm_admin_pin').value.trim();
       const msgEl = document.getElementById('changePinMsg');
-
-      if (oldPin !== getAdminPin()) {
-        msgEl.className = 'settings-msg error';
-        msgEl.innerText = 'Current PIN is incorrect!';
-        return;
-      }
-      if (newPin.length < 4) {
-        msgEl.className = 'settings-msg error';
-        msgEl.innerText = 'New PIN must be at least 4 characters.';
-        return;
-      }
-      if (newPin !== confirmPin) {
-        msgEl.className = 'settings-msg error';
-        msgEl.innerText = 'New PIN and Confirm PIN do not match!';
-        return;
-      }
-
+      if (oldPin !== getAdminPin()) { msgEl.className = 'settings-msg error'; msgEl.innerText = 'Current PIN is incorrect!'; return; }
+      if (newPin.length < 4) { msgEl.className = 'settings-msg error'; msgEl.innerText = 'Min 4 characters required.'; return; }
+      if (newPin !== confirmPin) { msgEl.className = 'settings-msg error'; msgEl.innerText = 'PINs do not match!'; return; }
       localStorage.setItem('stitchcall_admin_pin', newPin);
       msgEl.className = 'settings-msg success';
       msgEl.innerText = 'PIN updated successfully!';
-
-      setTimeout(() => {
-        closeModal('changePinModal');
-        showModal('PIN Updated', 'Your new Owner Admin PIN has been saved securely on this device.');
-      }, 900);
+      setTimeout(() => { closeModal('changePinModal'); showModal('PIN Updated', 'New Owner Admin PIN saved on this device.'); }, 900);
     }
-
-    async function refreshFromSettings() {
-      closeModal('adminSettingsModal');
-      await refreshAdminData();
-      showModal('Data Refreshed', 'Live tailors & orders report updated from Supabase.');
-    }
-
-    function lockAndLogoutAdmin() {
-      closeModal('adminSettingsModal');
-      showSection('all');
-      showModal('Logged Out', 'Founder Admin dashboard has been locked.');
-    }
-
+    async function refreshFromSettings() { closeModal('adminSettingsModal'); await refreshAdminData(); showModal('Refreshed', 'Live data updated.'); }
+    function lockAndLogoutAdmin() { closeModal('adminSettingsModal'); showSection('all'); showModal('Logged Out', 'Admin dashboard locked.'); }
     function setAdminPeriodFilter(days, btnEl) {
       activeAdminPeriod = days;
       document.querySelectorAll('#section-admin .chip').forEach(c => c.classList.remove('active'));
@@ -1512,17 +1065,34 @@
     }
 
     async function refreshAdminData() {
+      // Load Support Messages for Owner
+      const supList = document.getElementById('admin-support-list');
+      const { data: msgs, error: supErr } = await supabaseClient.from('support_messages').select('*').order('created_at', { ascending: false });
+      if (supErr) {
+        supList.innerHTML = `<p style="font-size:12.5px; color:#dc2626;">Error: ${supErr.message}</p>`;
+      } else if (!msgs || msgs.length === 0) {
+        supList.innerHTML = '<p style="font-size:12.5px; color:#64748b;">No customer support messages yet.</p>';
+      } else {
+        supList.innerHTML = msgs.map(m => `
+          <div class="chat-card">
+            <div style="display:flex; justify-content:space-between; font-size:11.5px; color:#64748b;">
+              <span><b>${m.customer_name || 'Customer'}</b> (${m.customer_phone})</span>
+              <span style="color:${m.admin_reply ? '#059669' : '#d97706'}; font-weight:800;">${m.admin_reply ? 'Replied' : 'Open'}</span>
+            </div>
+            <div style="font-size:13px; margin-top:4px; color:#1e1b4b;">${m.message}</div>
+            ${m.admin_reply ? `<div class="reply-box"><b>Your Reply:</b> ${m.admin_reply}</div>` : ''}
+            <div class="rate-update-row">
+              <input type="text" id="reply_${m.id}" placeholder="Type reply..." value="${m.admin_reply || ''}" />
+              <button onclick="sendAdminReply('${m.id}')">Reply</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // Load Tailors
       const adminTailorsList = document.getElementById('admin-tailors-list');
-      adminTailorsList.innerHTML = 'Loading registered tailors...';
-
-      const { data: tailors, error: tailorErr } = await supabaseClient
-        .from('tailors')
-        .select('*')
-        .order('created_at', { ascending: false });
-
-      if (tailorErr) {
-        adminTailorsList.innerHTML = `<p style="font-size:13px; color:#dc2626;">Error: ${tailorErr.message}</p>`;
-      } else if (!tailors || tailors.length === 0) {
+      const { data: tailors } = await supabaseClient.from('tailors').select('*').order('created_at', { ascending: false });
+      if (!tailors || tailors.length === 0) {
         adminTailorsList.innerHTML = '<p style="font-size:13px; color:#64748b;">No tailors registered.</p>';
       } else {
         adminTailorsList.innerHTML = tailors.map(t => `
@@ -1536,13 +1106,19 @@
         `).join('');
       }
 
-      const { data: allOrders } = await supabaseClient
-        .from('orders')
-        .select('*')
-        .order('created_at', { ascending: false });
-
+      // Load Orders
+      const { data: allOrders } = await supabaseClient.from('orders').select('*').order('created_at', { ascending: false });
       allOrdersCache = allOrders || [];
       renderAdminFilteredReport();
+    }
+
+    async function sendAdminReply(msgId) {
+      const reply = document.getElementById(`reply_${msgId}`).value.trim();
+      if (!reply) return;
+      const { error } = await supabaseClient.from('support_messages').update({ admin_reply: reply, status: 'Resolved' }).eq('id', msgId);
+      if (error) { showModal('Reply Failed', error.message); return; }
+      showModal('Reply Sent!', 'Customer can now see your reply in the Help & Support Chat.');
+      refreshAdminData();
     }
 
     function renderAdminFilteredReport() {
@@ -1550,145 +1126,83 @@
       const filteredOrders = allOrdersCache.filter(o => {
         if (activeAdminPeriod === 'all') return true;
         if (!o.created_at) return false;
-        const orderDate = new Date(o.created_at);
-        const diffDays = (now - orderDate) / (1000 * 60 * 60 * 24);
-        return diffDays <= Number(activeAdminPeriod);
+        return (now - new Date(o.created_at)) / (1000 * 60 * 60 * 24) <= Number(activeAdminPeriod);
       });
 
-      const totalOrdersCount = filteredOrders.length;
-      const totalWorkAmount = filteredOrders.reduce((sum, o) => sum + (Number(o.final_rate) || 0), 0);
-      const totalCommissionAmount = filteredOrders.reduce((sum, o) => sum + (Number(o.commission_amount) || 0), 0);
-
-      document.getElementById('admin-stat-orders').innerText = totalOrdersCount;
-      document.getElementById('admin-stat-revenue').innerText = '₹' + totalWorkAmount;
-      document.getElementById('admin-stat-commission').innerText = '₹' + totalCommissionAmount;
+      document.getElementById('admin-stat-orders').innerText = filteredOrders.length;
+      document.getElementById('admin-stat-revenue').innerText = '₹' + filteredOrders.reduce((s, o) => s + (Number(o.final_rate) || 0), 0);
+      document.getElementById('admin-stat-commission').innerText = '₹' + filteredOrders.reduce((s, o) => s + (Number(o.commission_amount) || 0), 0);
 
       const breakdownEl = document.getElementById('admin-tailor-breakdown');
       if (filteredOrders.length === 0) {
-        breakdownEl.innerHTML = '<p style="font-size:13px; color:#64748b;">No orders found in this time period.</p>';
+        breakdownEl.innerHTML = '<p style="font-size:13px; color:#64748b;">No orders found in this period.</p>';
       } else {
-        const tailorMap = {};
+        const map = {};
         filteredOrders.forEach(o => {
-          const key = o.tailor_phone || o.tailor_name || 'Unknown';
-          if (!tailorMap[key]) {
-            tailorMap[key] = { name: o.tailor_name || 'Tailor', phone: o.tailor_phone || '-', count: 0, workTotal: 0, commissionTotal: 0 };
-          }
-          tailorMap[key].count += 1;
-          tailorMap[key].workTotal += Number(o.final_rate) || 0;
-          tailorMap[key].commissionTotal += Number(o.commission_amount) || 0;
+          const k = o.tailor_phone || o.tailor_name || 'Unknown';
+          if (!map[k]) map[k] = { name: o.tailor_name || 'Tailor', phone: o.tailor_phone || '-', count: 0, work: 0, comm: 0 };
+          map[k].count++; map[k].work += Number(o.final_rate) || 0; map[k].comm += Number(o.commission_amount) || 0;
         });
-
-        breakdownEl.innerHTML = Object.values(tailorMap).map(item => `
+        breakdownEl.innerHTML = Object.values(map).map(i => `
           <div class="admin-summary-card">
-            <div style="font-weight:800; font-size:14px; color:#065f46;">${item.name} (${item.phone})</div>
-            <div style="font-size:12.5px; color:#1e293b; margin-top:4px;">
-              Orders Taken: <b>${item.count}</b> • Total Stitching: <b>₹${item.workTotal}</b>
-            </div>
-            <div style="font-size:13px; color:#059669; font-weight:800; margin-top:2px;">
-              Your 10% Commission Due: ₹${item.commissionTotal}
-            </div>
+            <div style="font-weight:800; font-size:14px; color:#065f46;">${i.name} (${i.phone})</div>
+            <div style="font-size:12.5px; color:#1e293b; margin-top:4px;">Orders: <b>${i.count}</b> • Stitching: <b>₹${i.work}</b></div>
+            <div style="font-size:13px; color:#059669; font-weight:800; margin-top:2px;">Your 10% Due: ₹${i.comm}</div>
           </div>
         `).join('');
       }
 
-      const adminOrdersList = document.getElementById('admin-orders-list');
-      if (filteredOrders.length === 0) {
-        adminOrdersList.innerHTML = '<p style="font-size:13px; color:#64748b;">No order records for this period.</p>';
-      } else {
-        adminOrdersList.innerHTML = filteredOrders.map(o => {
-          const dateStr = o.created_at ? new Date(o.created_at).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : '';
-          return `
-            <div class="order-item">
-              <div style="display:flex; justify-content:space-between; font-size:11.5px; color:#64748b; margin-bottom:3px;">
-                <span>Date: <b>${dateStr}</b></span>
-                <span>Status: <b>${o.status}</b></span>
-              </div>
-              <div style="font-weight:800; font-size:13.5px;">Customer: ${o.customer_name} (${o.customer_phone})</div>
-              <div style="font-size:12.5px;">Tailor: <b>${o.tailor_name}</b> (${o.tailor_phone})</div>
-              <div style="font-size:12.5px;">Service: <b>${o.service_type}</b></div>
-              <div style="font-size:13px; color:#059669; font-weight:800; margin-top:4px;">
-                Final Rate: ₹${o.final_rate || 0} | 10% Commission: ₹${o.commission_amount || 0}
-              </div>
+      const listEl = document.getElementById('admin-orders-list');
+      listEl.innerHTML = filteredOrders.length === 0
+        ? '<p style="font-size:13px; color:#64748b;">No orders for this period.</p>'
+        : filteredOrders.map(o => `
+          <div class="order-item">
+            <div style="display:flex; justify-content:space-between; font-size:11.5px; color:#64748b;">
+              <span>${o.created_at ? new Date(o.created_at).toLocaleDateString('en-IN') : ''}</span>
+              <span><b>${o.status}</b></span>
             </div>
-          `;
-        }).join('');
-      }
+            <div style="font-weight:800; font-size:13.5px;">Customer: ${o.customer_name} (${o.customer_phone})</div>
+            <div style="font-size:12.5px;">Tailor: <b>${o.tailor_name}</b> (${o.tailor_phone})</div>
+            <div style="font-size:12px;">${o.service_type}</div>
+            <div style="font-size:13px; color:#059669; font-weight:800; margin-top:4px;">Final: ₹${o.final_rate || 0} | 10% Comm: ₹${o.commission_amount || 0}</div>
+          </div>
+        `).join('');
     }
 
-    async function deleteTailor(tailorId, shopName) {
-      const confirmed = confirm(`Are you sure you want to permanently remove "${shopName}" from StitchCall?`);
-      if (!confirmed) return;
-
-      const { error } = await supabaseClient.from('tailors').delete().eq('id', tailorId);
-      if (error) {
-        showModal('Delete Failed', `Could not remove tailor: ${error.message}.`);
-        return;
-      }
-
-      showModal('Tailor Removed', `"${shopName}" has been permanently deleted from StitchCall.`);
+    async function deleteTailor(id, name) {
+      if (!confirm(`Permanently remove "${name}" from StitchCall?`)) return;
+      const { error } = await supabaseClient.from('tailors').delete().eq('id', id);
+      if (error) { showModal('Delete Failed', error.message); return; }
+      showModal('Tailor Removed', `"${name}" has been deleted.`);
       await refreshAdminData();
       loadTailors(false);
     }
 
-    // 6. Generate & Download Branded Poster Card PNG
+    // 6. Download Branded QR Poster PNG
     function downloadBrandedPoster() {
-      showModal('Generating Poster...', 'Your StitchCall QR Poster Card (PNG) will download in a moment.');
+      showModal('Generating Poster...', 'Your StitchCall QR Poster Card (PNG) will download shortly.');
       const canvas = document.createElement('canvas');
-      canvas.width = 800;
-      canvas.height = 1100;
+      canvas.width = 800; canvas.height = 1100;
       const ctx = canvas.getContext('2d');
-
       const grad = ctx.createLinearGradient(0, 0, 800, 1100);
-      grad.addColorStop(0, '#6d28d9');
-      grad.addColorStop(1, '#ec4899');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, 800, 1100);
-
-      ctx.fillStyle = '#ffffff';
-      ctx.beginPath();
-      ctx.roundRect(50, 50, 700, 1000, 36);
-      ctx.fill();
-
-      ctx.fillStyle = '#6d28d9';
-      ctx.font = 'bold 58px sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText('STITCHCALL', 400, 145);
-
-      ctx.fillStyle = '#475569';
-      ctx.font = '600 26px sans-serif';
-      ctx.fillText('Coimbatore Online Tailoring Network', 400, 190);
-
-      ctx.fillStyle = '#facc15';
-      ctx.beginPath();
-      ctx.roundRect(140, 225, 520, 54, 27);
-      ctx.fill();
-      ctx.fillStyle = '#1e1b4b';
-      ctx.font = 'bold 24px sans-serif';
-      ctx.fillText('1-Hr / 3-Hrs Express Stitching Available', 400, 260);
-
+      grad.addColorStop(0, '#6d28d9'); grad.addColorStop(1, '#ec4899');
+      ctx.fillStyle = grad; ctx.fillRect(0, 0, 800, 1100);
+      ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.roundRect(50, 50, 700, 1000, 36); ctx.fill();
+      ctx.fillStyle = '#6d28d9'; ctx.font = 'bold 58px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('STITCHCALL', 400, 145);
+      ctx.fillStyle = '#475569'; ctx.font = '600 26px sans-serif'; ctx.fillText('Coimbatore Online Tailoring Network', 400, 190);
+      ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.roundRect(140, 225, 520, 54, 27); ctx.fill();
+      ctx.fillStyle = '#1e1b4b'; ctx.font = 'bold 24px sans-serif'; ctx.fillText('1-Hr / 3-Hrs Express Stitching Available', 400, 260);
       const qrImg = new Image();
       qrImg.crossOrigin = 'anonymous';
       qrImg.src = 'https://api.qrserver.com/v1/create-qr-code/?size=400x400&data=https://diviiisgr-hue.github.io/Stitchcall/';
-
       qrImg.onload = function () {
-        ctx.strokeStyle = '#ec4899';
-        ctx.lineWidth = 8;
-        ctx.strokeRect(210, 320, 380, 380);
+        ctx.strokeStyle = '#ec4899'; ctx.lineWidth = 8; ctx.strokeRect(210, 320, 380, 380);
         ctx.drawImage(qrImg, 225, 335, 350, 350);
-
-        ctx.fillStyle = '#1e1b4b';
-        ctx.font = 'bold 30px sans-serif';
-        ctx.fillText('Scan QR to Book a Tailor Near You', 400, 765);
-
-        ctx.fillStyle = '#475569';
-        ctx.font = '24px sans-serif';
+        ctx.fillStyle = '#1e1b4b'; ctx.font = 'bold 30px sans-serif'; ctx.fillText('Scan QR to Book a Tailor Near You', 400, 765);
+        ctx.fillStyle = '#475569'; ctx.font = '24px sans-serif';
         ctx.fillText('Blouse • Chudithar • Kurti • Shirt • Pant', 400, 815);
-        ctx.fillText('Aari Work • Alterations • Doorstep Pickup & Drop', 400, 855);
-
-        ctx.fillStyle = '#6d28d9';
-        ctx.font = 'bold 24px sans-serif';
-        ctx.fillText('diviiisgr-hue.github.io/Stitchcall', 400, 965);
-
+        ctx.fillText('Aari Work • Alterations • Rapido Pickup & Drop', 400, 855);
+        ctx.fillStyle = '#6d28d9'; ctx.font = 'bold 24px sans-serif'; ctx.fillText('diviiisgr-hue.github.io/Stitchcall', 400, 965);
         const link = document.createElement('a');
         link.download = 'StitchCall-Official-Poster.png';
         link.href = canvas.toDataURL('image/png');
@@ -1696,16 +1210,9 @@
       };
     }
 
-    function copyAppLink() {
-      navigator.clipboard.writeText(window.location.href);
-      showModal('Link Copied!', 'StitchCall app link copied!');
-    }
-    function openTermsModal() {
-      showModal('Terms & Conditions', '1. StitchCall connects customers in Coimbatore with local tailors.<br/>2. Joining is free for tailors.<br/>3. Standard platform commission is 10% per completed order.');
-    }
-    function openPrivacyModal() {
-      showModal('Pickup, Drop & Commission Policy', 'Doorstep pickup & drop available via Rapido or Porter at actual delivery charges.');
-    }
+    function copyAppLink() { navigator.clipboard.writeText(window.location.href); showModal('Link Copied!', 'StitchCall app link copied!'); }
+    function openTermsModal() { showModal('Terms & Conditions', '1. StitchCall connects customers in Coimbatore with local tailors.<br/>2. Joining is free for tailors.<br/>3. Standard platform commission is 10% per completed order.'); }
+    function openPrivacyModal() { showModal('Pickup, Drop & Measurement Policy', 'Customers may visit the tailor shop directly OR send cloth + a sample measurement dress via Rapido or Porter at actual delivery charges.'); }
 
     loadTailors(false);
   </script>
