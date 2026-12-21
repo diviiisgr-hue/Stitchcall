@@ -102,16 +102,17 @@
     .rate-thumb { width: 28px; height: 28px; object-fit: cover; border-radius: 6px; border: 1px solid #e9d5ff; flex-shrink: 0; }
     .book-btn { width: 100%; background: linear-gradient(135deg, #7c3aed, #ec4899); color: white; border: none; padding: 11px; border-radius: 10px; font-weight: 800; cursor: pointer; }
 
-    /* Price Card inside Tailor Dashboard */
     .price-card { border: 1.5px solid #d8b4fe; border-radius: 14px; padding: 13px; margin-bottom: 12px; background: #faf5ff; text-align: left; }
     .price-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
-    .badge-pill { font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px; }
+    .badge-pill { font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
     .badge-pending { background: #fef3c7; color: #92400e; }
+    .badge-done { background: #dbeafe; color: #1d4ed8; }
     .badge-paid { background: #dcfce7; color: #166534; }
     .badge-hold { background: #ffe4e6; color: #9f1239; }
     .price-card-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
-    .btn-payment { background: #2563eb; color: #fff; border: none; padding: 8px 12px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .btn-done { background: #2563eb; color: #fff; border: none; padding: 8px 12px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer; }
     .btn-commission { background: #059669; color: #fff; border: none; padding: 8px 12px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .btn-wa-secondary { width: 100%; background: #16a34a; color: #fff; border: none; padding: 11px; border-radius: 10px; font-size: 13.5px; font-weight: 800; cursor: pointer; margin-top: 8px; }
 
     .chat-card { border: 1.5px solid #bae6fd; border-radius: 12px; padding: 12px; margin-bottom: 10px; background: #f0f9ff; text-align: left; }
     .reply-box { background: #ecfdf5; border-left: 3px solid #10b981; padding: 8px 10px; border-radius: 6px; margin-top: 8px; font-size: 12.5px; color: #065f46; }
@@ -240,10 +241,11 @@
       </form>
     </div>
 
+    <!-- Customer Order History -->
     <div id="section-my-orders" class="card hidden">
       <h3>My Orders & History</h3>
       <div class="rate-update-row" style="margin-bottom:10px;">
-        <input type="tel" id="custLookupPhone" placeholder="Mobile number" />
+        <input type="tel" id="custLookupPhone" placeholder="10-digit mobile number" />
         <button onclick="loadCustomerOrders()">Check</button>
       </div>
       <div id="customer-orders-list"></div>
@@ -260,7 +262,7 @@
       </div>
 
       <div id="dash-hold-banner" class="hold-banner hidden">
-        Shop hidden from customer list: complete <b>Payment Done</b> and <b>Commission Paid (10%)</b> on pending price cards to resume new orders.
+        Shop hidden from customer list: mark <b>Order Done</b> and <b>Commission Paid (10%)</b> on pending price cards to resume new orders.
       </div>
       <div id="dash-active-offer" class="offer-pill hidden" style="margin-bottom:12px;"></div>
 
@@ -362,7 +364,7 @@
           </select>
         </div>
         <div class="form-group"><label>Notes</label><input type="text" id="cust_notes" /></div>
-        <button type="submit" class="submit-btn">Confirm & Send on WhatsApp</button>
+        <button type="submit" class="submit-btn">Book & Notify Tailor on WhatsApp</button>
         <button type="button" class="modal-close" style="background:#e2e8f0; color:#334155;" onclick="closeModal('bookingModal')">Cancel</button>
       </form>
     </div>
@@ -411,6 +413,11 @@
   <div id="adminSettingsModal" class="modal-overlay">
     <div class="modal-box">
       <h4>Owner Settings</h4>
+      <div class="form-group" style="text-align:left; margin-top:8px;">
+        <label>Founder WhatsApp Number (for booking alerts)</label>
+        <input type="tel" id="owner_wa_phone" placeholder="10-digit number (e.g. 7373969064)" />
+      </div>
+      <button class="submit-btn" style="margin-bottom:8px;" onclick="saveOwnerWaPhone()">Save Founder WhatsApp</button>
       <div class="settings-menu-item" onclick="closeModal('adminSettingsModal'); openChangePinModal();"><span>Change Admin PIN</span><span>›</span></div>
       <div class="settings-menu-item" onclick="closeModal('adminSettingsModal'); refreshAdminData();"><span>Refresh Live Data</span><span>›</span></div>
       <div class="settings-menu-item" onclick="closeModal('adminSettingsModal'); showSection('all');"><span>Lock & Logout</span><span>›</span></div>
@@ -434,6 +441,7 @@
     <div class="modal-box">
       <h4 id="modalTitle">Notice</h4>
       <p id="modalMessage" style="margin:10px 0;"></p>
+      <div id="modalExtraAction"></div>
       <button class="modal-close" onclick="closeModal('customModal')">OK</button>
     </div>
   </div>
@@ -442,6 +450,22 @@
     const SUPABASE_URL = 'https://rmfcnxxtzkatlxvkoptc.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_XYCeTDFvXB1VMB9o-hejow_mTjBndP1';
     const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    function normalizePhone(raw) {
+      const digits = String(raw || '').replace(/\D/g, '');
+      return digits.length > 10 ? digits.slice(-10) : digits;
+    }
+
+    function getOwnerWaPhone() {
+      return normalizePhone(localStorage.getItem('stitchcall_owner_wa') || '7373969064');
+    }
+
+    function saveOwnerWaPhone() {
+      const p = normalizePhone(document.getElementById('owner_wa_phone').value);
+      if (p.length < 10) { showModal('Invalid Number', 'Enter a valid 10-digit WhatsApp number.'); return; }
+      localStorage.setItem('stitchcall_owner_wa', p);
+      showModal('Saved', 'Founder WhatsApp alert number updated.');
+    }
 
     const GARMENTS = [
       { key: 'normal_blouse', dbCol: 'blouse_price', label: 'Normal Blouse', color: '#ec4899', group: 'blouse', defaultEnabled: true },
@@ -466,13 +490,15 @@
       try { return JSON.parse(localStorage.getItem('stitchcall_garment_images') || '{}'); } catch { return {}; }
     }
     function getGarmentImage(phone, key, label, color) {
+      const p = normalizePhone(phone);
       const map = getCustomImagesMap();
-      return (map[phone] && map[phone][key]) || defaultSvgImage(label, color);
+      return (map[p] && map[p][key]) || defaultSvgImage(label, color);
     }
     function setGarmentImage(phone, key, dataUrl) {
+      const p = normalizePhone(phone) || 'draft';
       const map = getCustomImagesMap();
-      if (!map[phone]) map[phone] = {};
-      if (dataUrl) map[phone][key] = dataUrl; else delete map[phone][key];
+      if (!map[p]) map[p] = {};
+      if (dataUrl) map[p][key] = dataUrl; else delete map[p][key];
       localStorage.setItem('stitchcall_garment_images', JSON.stringify(map));
     }
 
@@ -518,7 +544,7 @@
       if (!file) return;
       const reader = new FileReader();
       reader.onload = () => {
-        const phone = prefix === 'reg' ? (document.getElementById('phone').value.trim() || 'draft') : phoneKey;
+        const phone = prefix === 'reg' ? (normalizePhone(document.getElementById('phone').value) || 'draft') : phoneKey;
         setGarmentImage(phone, key, reader.result);
         document.getElementById(`${prefix}_img_${key}`).src = reader.result;
       };
@@ -526,7 +552,7 @@
     }
 
     function resetGarmentImage(prefix, phoneKey, key, label, color) {
-      const phone = prefix === 'reg' ? (document.getElementById('phone').value.trim() || 'draft') : phoneKey;
+      const phone = prefix === 'reg' ? (normalizePhone(document.getElementById('phone').value) || 'draft') : phoneKey;
       setGarmentImage(phone, key, null);
       document.getElementById(`${prefix}_img_${key}`).src = defaultSvgImage(label, color);
     }
@@ -540,13 +566,35 @@
     let loggedInTailor = null;
 
     function getAdminPin() { return localStorage.getItem('stitchcall_admin_pin') || '1234'; }
-    function showModal(title, message) { document.getElementById('modalTitle').innerText = title; document.getElementById('modalMessage').innerHTML = message; document.getElementById('customModal').style.display = 'flex'; }
+    function showModal(title, message, extraHtml = '') {
+      document.getElementById('modalTitle').innerText = title;
+      document.getElementById('modalMessage').innerHTML = message;
+      document.getElementById('modalExtraAction').innerHTML = extraHtml;
+      document.getElementById('customModal').style.display = 'flex';
+    }
     function closeModal(id) { document.getElementById(id).style.display = 'none'; }
     function openCustomerDrawer() { document.getElementById('customerDrawer').style.display = 'flex'; }
     function closeCustomerDrawer() { document.getElementById('customerDrawer').style.display = 'none'; }
     function openLoginModal() { document.getElementById('loginModal').style.display = 'flex'; }
-    function openSupportModal() { document.getElementById('supportModal').style.display = 'flex'; }
-    function openMyOrders() { showSection('my-orders'); }
+    function openSupportModal() {
+      const saved = localStorage.getItem('stitchcall_last_customer_phone') || '';
+      if (saved) {
+        document.getElementById('sup_phone').value = saved;
+        document.getElementById('sup_lookup_phone').value = saved;
+        loadCustomerSupportReplies();
+      }
+      document.getElementById('supportModal').style.display = 'flex';
+    }
+    function openMyOrders() {
+      const saved = localStorage.getItem('stitchcall_last_customer_phone') || '';
+      if (saved) {
+        document.getElementById('custLookupPhone').value = saved;
+        showSection('my-orders');
+        loadCustomerOrders();
+      } else {
+        showSection('my-orders');
+      }
+    }
 
     function showSection(section) {
       ['section-all','section-express','section-join','section-my-orders','section-dashboard','section-admin'].forEach(id => document.getElementById(id).classList.add('hidden'));
@@ -561,18 +609,14 @@
     function collectEnabledItems(prefix) { return GARMENTS.filter(g => document.getElementById(`${prefix}_on_${g.key}`).checked).map(g => g.key); }
     function collectPickupOptions(selector) { return Array.from(document.querySelectorAll(`${selector}:checked`)).map(el => el.value); }
 
-    // Schema-safe insert/update helper for Supabase schema cache issues
     async function insertTailorSafe(payload) {
       let current = { ...payload };
       for (let i = 0; i < 12; i++) {
         const { error } = await supabaseClient.from('tailors').insert([current]);
         if (!error) return { error: null };
         const match = error.message.match(/Could not find the '([^']+)' column/);
-        if (match && match[1] in current) {
-          delete current[match[1]];
-        } else {
-          return { error };
-        }
+        if (match && match[1] in current) delete current[match[1]];
+        else return { error };
       }
       return { error: { message: 'Unable to match table schema.' } };
     }
@@ -583,18 +627,15 @@
         const { error } = await supabaseClient.from('orders').update(current).eq('id', orderId);
         if (!error) return { error: null };
         const match = error.message.match(/Could not find the '([^']+)' column/);
-        if (match && match[1] in current) {
-          delete current[match[1]];
-        } else {
-          return { error };
-        }
+        if (match && match[1] in current) delete current[match[1]];
+        else return { error };
       }
       return { error: { message: 'Unable to update order.' } };
     }
 
     async function registerTailor(e) {
       e.preventDefault();
-      const phone = document.getElementById('phone').value.trim();
+      const phone = normalizePhone(document.getElementById('phone').value);
       const draftMap = getCustomImagesMap()['draft'];
       if (draftMap) {
         const allMaps = getCustomImagesMap();
@@ -637,12 +678,20 @@
       showSection('all');
     }
 
+    function getOrderStatusLabel(o) {
+      if (o.commission_paid === true || o.status === 'Commission Paid') return 'Commission Paid';
+      if (o.status === 'Order Done' || o.payment_status === 'Order Done' || o.payment_status === 'Payment Done') return 'Order Done (Commission Pending)';
+      return 'Pending';
+    }
+
     function isTailorCommissionCleared(phone, orders) {
-      const shopOrders = orders.filter(o => o.tailor_phone === phone);
+      const p = normalizePhone(phone);
+      const shopOrders = orders.filter(o => normalizePhone(o.tailor_phone) === p);
       const hasUnpaidCommission = shopOrders.some(o => {
         const comm = Number(o.commission_amount) || 0;
         const paidFlag = o.commission_paid === true || o.status === 'Commission Paid';
-        return comm > 0 && !paidFlag;
+        const doneFlag = o.status === 'Order Done' || o.payment_status === 'Order Done' || o.payment_status === 'Payment Done';
+        return (comm > 0 && !paidFlag) || (doneFlag && !paidFlag);
       });
       return !hasUnpaidCommission;
     }
@@ -656,18 +705,13 @@
       if (error) { el.innerHTML = error.message; return; }
 
       allOrdersCache = orders || [];
-      const allTailors = tailors || [];
-      const visibleTailors = allTailors.filter(t => isTailorCommissionCleared(t.phone, allOrdersCache));
-
+      const visibleTailors = (tailors || []).filter(t => isTailorCommissionCleared(t.phone, allOrdersCache));
       allTailorsCache = visibleTailors;
       document.getElementById('stat-total-tailors').innerText = visibleTailors.length;
       document.getElementById('stat-express-tailors').innerText = visibleTailors.filter(t => t.express_delivery).length;
 
-      if (onlyExpress) {
-        renderTailorCards(visibleTailors.filter(t => t.express_delivery), el);
-      } else {
-        filterTailors();
-      }
+      if (onlyExpress) renderTailorCards(visibleTailors.filter(t => t.express_delivery), el);
+      else filterTailors();
     }
 
     function setCategoryFilter(cat, btn) {
@@ -680,10 +724,7 @@
     function filterTailors() {
       const q = (document.getElementById('areaSearchInput')?.value || '').toLowerCase().trim();
       const filtered = allTailorsCache.filter(t => {
-        const match = !q ||
-          (t.area || '').toLowerCase().includes(q) ||
-          (t.shop_address || '').toLowerCase().includes(q) ||
-          (t.shop_name || '').toLowerCase().includes(q);
+        const match = !q || (t.area||'').toLowerCase().includes(q) || (t.shop_address||'').toLowerCase().includes(q) || (t.shop_name||'').toLowerCase().includes(q);
         if (!match) return false;
         if (activeCategory === 'offers') return !!(t.offer_text && t.offer_text.trim());
         if (activeCategory === 'express') return !!t.express_delivery;
@@ -701,13 +742,8 @@
       if (!list.length) { el.innerHTML = '<p style="font-size:13px; color:#64748b;">No tailors available for this filter.</p>'; return; }
       el.innerHTML = list.map(t => {
         const enabledSet = t.enabled_items ? new Set(t.enabled_items.split(',').filter(Boolean)) : null;
-        const itemsHtml = GARMENTS.filter(g => {
-          if (enabledSet) return enabledSet.has(g.key) && !!t[g.dbCol];
-          return g.defaultEnabled && !!t[g.dbCol];
-        }).map(g => {
-          const img = getGarmentImage(t.phone, g.key, g.label, g.color);
-          return `<div class="rate-item"><img src="${img}" class="rate-thumb" alt="${g.label}"/><div>${g.label}: <b>₹${t[g.dbCol]}</b></div></div>`;
-        }).join('');
+        const itemsHtml = GARMENTS.filter(g => enabledSet ? (enabledSet.has(g.key) && !!t[g.dbCol]) : (g.defaultEnabled && !!t[g.dbCol]))
+          .map(g => `<div class="rate-item"><img src="${getGarmentImage(t.phone, g.key, g.label, g.color)}" class="rate-thumb" alt="${g.label}"/><div>${g.label}: <b>₹${t[g.dbCol]}</b></div></div>`).join('');
 
         return `
           <div class="tailor-card">
@@ -720,7 +756,7 @@
             ${t.shop_address ? `<div class="shop-meta"><b>Address:</b> ${t.shop_address}</div>` : ''}
             ${t.pickup_options ? `<div class="shop-meta"><b>Pickup & Drop:</b> ${t.pickup_options}</div>` : ''}
             ${itemsHtml ? `<div class="rate-grid">${itemsHtml}</div>` : ''}
-            <button class="book-btn" onclick="openBookingModal('${t.shop_name.replace(/'/g,"\\'")}','${t.phone}',${!!t.express_delivery},'${(t.enabled_items||'').replace(/'/g,"\\'")}')">Book Stitching</button>
+            <button class="book-btn" onclick="openBookingModal('${t.shop_name.replace(/'/g,"\\'")}','${normalizePhone(t.phone)}',${!!t.express_delivery},'${(t.enabled_items||'').replace(/'/g,"\\'")}')">Book Stitching</button>
           </div>
         `;
       }).join('');
@@ -729,7 +765,7 @@
     function openBookingModal(name, phone, isExpress, enabledCsv) {
       document.getElementById('bookShopTitle').innerText = `Book: ${name}`;
       document.getElementById('book_tailor_name').value = name;
-      document.getElementById('book_tailor_phone').value = phone;
+      document.getElementById('book_tailor_phone').value = normalizePhone(phone);
       document.getElementById('book_is_express').value = isExpress ? 'true' : 'false';
       const enabledSet = enabledCsv ? new Set(enabledCsv.split(',').filter(Boolean)) : null;
       const available = GARMENTS.filter(g => enabledSet ? enabledSet.has(g.key) : g.defaultEnabled);
@@ -740,71 +776,86 @@
     async function submitBooking(e) {
       e.preventDefault();
       const shopName = document.getElementById('book_tailor_name').value;
-      const phone = document.getElementById('book_tailor_phone').value;
+      const tailorPhone = normalizePhone(document.getElementById('book_tailor_phone').value);
       const isExpress = document.getElementById('book_is_express').value === 'true';
       const custName = document.getElementById('cust_name').value.trim();
-      const custPhone = document.getElementById('cust_phone').value.trim();
+      const custPhone = normalizePhone(document.getElementById('cust_phone').value);
       const service = document.getElementById('cust_service').value;
       const mode = document.getElementById('cust_delivery_mode').value;
       const notes = document.getElementById('cust_notes').value.trim();
 
       localStorage.setItem('stitchcall_last_customer_phone', custPhone);
-      await supabaseClient.from('orders').insert([{
-        customer_name: custName, customer_phone: custPhone, tailor_name: shopName, tailor_phone: phone,
-        service_type: `${service} (${mode})${notes ? ' | ' + notes : ''}`, is_express: isExpress, status: 'Pending Quote'
+
+      const { error } = await supabaseClient.from('orders').insert([{
+        customer_name: custName,
+        customer_phone: custPhone,
+        tailor_name: shopName,
+        tailor_phone: tailorPhone,
+        service_type: `${service} (${mode})${notes ? ' | ' + notes : ''}`,
+        is_express: isExpress,
+        status: 'Pending'
       }]);
-      const msg = encodeURIComponent(`Hello ${shopName}! Booking via StitchCall.\nCustomer: ${custName} (${custPhone})\nService: ${service}\nDrop Option: ${mode}${notes ? '\nNotes: ' + notes : ''}`);
+
+      const textBody = `New StitchCall Booking!\nShop: ${shopName}\nCustomer: ${custName} (${custPhone})\nService: ${service}\nDrop Option: ${mode}\nSpeed: ${isExpress ? 'Express (1-3 Hrs)' : 'Standard'}${notes ? '\nNotes: ' + notes : ''}`;
+      const tailorUrl = `https://wa.me/91${tailorPhone}?text=${encodeURIComponent(textBody)}`;
+      const ownerPhone = getOwnerWaPhone();
+      const ownerUrl = `https://wa.me/91${ownerPhone}?text=${encodeURIComponent(textBody)}`;
+
       closeModal('bookingModal');
-      window.open(`https://wa.me/91${phone}?text=${msg}`, '_blank');
+      window.open(tailorUrl, '_blank');
+
+      const extraBtn = `<button class="btn-wa-secondary" onclick="window.open('${ownerUrl}','_blank')">Send Copy to Founder WhatsApp</button>`;
+      if (error) {
+        showModal('Booked (Check History)', `WhatsApp opened for tailor. DB note: ${error.message}`, extraBtn);
+      } else {
+        showModal('Booking Saved', 'Order saved in My Orders & History. Tailor WhatsApp opened.', extraBtn);
+      }
     }
 
     async function loginTailor(overridePhone) {
-      const phone = (overridePhone || document.getElementById('login_phone').value).trim();
-      const { data: tailor, error } = await supabaseClient.from('tailors').select('*').eq('phone', phone).single();
-      if (error || !tailor) { showModal('Not Found', 'No tailor account found.'); return; }
+      const phone = normalizePhone(overridePhone || document.getElementById('login_phone').value);
+      const { data: tailors } = await supabaseClient.from('tailors').select('*');
+      const tailor = (tailors || []).find(t => normalizePhone(t.phone) === phone);
+      if (!tailor) { showModal('Not Found', 'No tailor account found.'); return; }
+
       loggedInTailor = tailor;
       closeModal('loginModal');
       document.getElementById('dash-shop-name').innerText = tailor.shop_name;
-
       const offerEl = document.getElementById('dash-active-offer');
       if (tailor.offer_text) { offerEl.innerText = tailor.offer_text; offerEl.classList.remove('hidden'); } else { offerEl.classList.add('hidden'); }
 
-      const { data: orders } = await supabaseClient.from('orders').select('*').eq('tailor_phone', phone).order('created_at', { ascending: false });
-      const list = orders || [];
+      const { data: orders } = await supabaseClient.from('orders').select('*').order('created_at', { ascending: false });
+      const list = (orders || []).filter(o => normalizePhone(o.tailor_phone) === phone);
       const cleared = isTailorCommissionCleared(phone, list);
       document.getElementById('dash-hold-banner').classList.toggle('hidden', cleared);
 
       document.getElementById('dash-total-orders').innerText = list.length;
       document.getElementById('dash-total-earnings').innerText = '₹' + list.reduce((s, o) => s + (Number(o.final_rate) || 0), 0);
 
-      document.getElementById('dash-orders-list').innerHTML = list.map(o => {
+      document.getElementById('dash-orders-list').innerHTML = list.length ? list.map(o => {
         const rate = Number(o.final_rate) || 0;
         const comm = Number(o.commission_amount) || 0;
-        const payDone = o.payment_status === 'Payment Done' || o.status === 'Payment Done' || o.status === 'Commission Paid';
-        const commPaid = o.commission_paid === true || o.status === 'Commission Paid';
+        const label = getOrderStatusLabel(o);
+        const pillClass = label === 'Commission Paid' ? 'badge-paid' : (label.startsWith('Order Done') ? 'badge-done' : 'badge-pending');
         return `
           <div class="price-card">
             <div class="price-card-top">
               <div><b>Price Card</b> • ${o.customer_name} (${o.customer_phone})</div>
-              <span class="badge-pill ${commPaid ? 'badge-paid' : (payDone ? 'badge-hold' : 'badge-pending')}">
-                ${commPaid ? 'Commission Paid' : (payDone ? 'Commission Due' : 'Pending')}
-              </span>
+              <span class="badge-pill ${pillClass}">${label}</span>
             </div>
             <div style="font-size:12.5px; color:#475569;">${o.service_type}</div>
-            <div style="font-size:13px; margin-top:6px;">
-              Order Amount: <b>₹${rate}</b> • Platform Commission (10%): <b>₹${comm}</b>
-            </div>
+            <div style="font-size:13px; margin-top:6px;">Order Amount: <b>₹${rate}</b> • 10% Commission: <b>₹${comm}</b></div>
             <div class="rate-update-row">
               <input type="number" id="rate_${o.id}" value="${o.final_rate || ''}" placeholder="Set price (INR)" />
-              <button onclick="updateOrderRate('${o.id}','${phone}')">Update Card</button>
+              <button onclick="updateOrderRate('${o.id}','${phone}')">Save Price</button>
             </div>
             <div class="price-card-actions">
-              <button class="btn-payment" onclick="markPaymentDone('${o.id}','${phone}')">${payDone ? 'Payment Done ✓' : 'Payment Done'}</button>
-              <button class="btn-commission" onclick="markCommissionPaid('${o.id}','${phone}')">${commPaid ? 'Commission Paid ✓' : 'Commission Paid'}</button>
+              <button class="btn-done" onclick="markOrderDone('${o.id}','${phone}')">Order Done</button>
+              <button class="btn-commission" onclick="markCommissionPaid('${o.id}','${phone}')">Commission Paid</button>
             </div>
           </div>
         `;
-      }).join('');
+      }).join('') : '<p style="font-size:13px; color:#64748b;">No orders yet.</p>';
       showSection('dashboard');
     }
 
@@ -812,22 +863,25 @@
       const rate = parseFloat(document.getElementById(`rate_${id}`).value);
       if (!rate || rate <= 0) { showModal('Invalid Price', 'Enter a valid order amount.'); return; }
       const comm = Math.round(rate * 0.10);
-      const { error } = await updateOrderSafe(id, { final_rate: rate, commission_amount: comm, commission_paid: false, status: 'Price Card Ready' });
+      const { error } = await updateOrderSafe(id, { final_rate: rate, commission_amount: comm, commission_paid: false, status: 'Pending' });
       if (error) { showModal('Error', error.message); return; }
-      showModal('Price Card Updated', `Order: ₹${rate} • 10% Commission: ₹${comm}. Mark Payment Done and Commission Paid to keep shop active.`);
       loginTailor(phone);
     }
 
-    async function markPaymentDone(id, phone) {
-      const { error } = await updateOrderSafe(id, { payment_status: 'Payment Done', status: 'Payment Done' });
+    async function markOrderDone(id, phone) {
+      const existing = allOrdersCache.find(o => o.id === id);
+      const rate = Number(existing?.final_rate) || 0;
+      const comm = Number(existing?.commission_amount) || (rate ? Math.round(rate * 0.10) : 0);
+      const { error } = await updateOrderSafe(id, { final_rate: rate, commission_amount: comm, payment_status: 'Order Done', status: 'Order Done' });
       if (error) { showModal('Error', error.message); return; }
+      showModal('Order Done', 'Marked Order Done. Shop will stay hidden from customers until Commission Paid is marked.');
       loginTailor(phone);
     }
 
     async function markCommissionPaid(id, phone) {
-      const { error } = await updateOrderSafe(id, { payment_status: 'Payment Done', commission_paid: true, status: 'Commission Paid' });
+      const { error } = await updateOrderSafe(id, { payment_status: 'Order Done', commission_paid: true, status: 'Commission Paid' });
       if (error) { showModal('Error', error.message); return; }
-      showModal('Commission Settled', 'Commission Paid confirmed. Your shop is now visible in the customer list for the next order.');
+      showModal('Commission Paid', 'Commission settled. Your shop is visible again for the next order.');
       loginTailor(phone);
     }
 
@@ -878,27 +932,48 @@
 
     async function sendSupportMessage() {
       const name = document.getElementById('sup_name').value.trim() || 'Customer';
-      const phone = document.getElementById('sup_phone').value.trim();
+      const phone = normalizePhone(document.getElementById('sup_phone').value);
       const message = document.getElementById('sup_message').value.trim();
       if (!phone || !message) return;
+      localStorage.setItem('stitchcall_last_customer_phone', phone);
       const { error } = await supabaseClient.from('support_messages').insert([{ customer_name: name, customer_phone: phone, message, status: 'Open' }]);
       if (error) { showModal('Send Failed', error.message); return; }
       document.getElementById('sup_message').value = '';
+      document.getElementById('sup_lookup_phone').value = phone;
       showModal('Sent', 'Message delivered to StitchCall Support.');
+      loadCustomerSupportReplies();
     }
 
     async function loadCustomerSupportReplies() {
-      const phone = document.getElementById('sup_lookup_phone').value.trim();
-      const { data } = await supabaseClient.from('support_messages').select('*').eq('customer_phone', phone).order('created_at', { ascending: false });
-      document.getElementById('customer-support-replies').innerHTML = (data || []).map(m => `
+      const phone = normalizePhone(document.getElementById('sup_lookup_phone').value);
+      const { data } = await supabaseClient.from('support_messages').select('*').order('created_at', { ascending: false });
+      const mine = (data || []).filter(m => normalizePhone(m.customer_phone) === phone);
+      document.getElementById('customer-support-replies').innerHTML = mine.length ? mine.map(m => `
         <div class="chat-card"><div><b>You:</b> ${m.message}</div>${m.admin_reply ? `<div class="reply-box"><b>Support:</b> ${m.admin_reply}</div>` : ''}</div>
-      `).join('');
+      `).join('') : '<p style="font-size:12px; color:#64748b;">No support messages found.</p>';
     }
 
     async function loadCustomerOrders() {
-      const phone = document.getElementById('custLookupPhone').value.trim();
-      const { data } = await supabaseClient.from('orders').select('*').eq('customer_phone', phone).order('created_at', { ascending: false });
-      document.getElementById('customer-orders-list').innerHTML = (data || []).map(o => `<div class="price-card"><b>${o.tailor_name}</b> • ${o.status}<div style="font-size:12px;">${o.service_type}</div></div>`).join('');
+      const phone = normalizePhone(document.getElementById('custLookupPhone').value);
+      const listEl = document.getElementById('customer-orders-list');
+      if (phone.length < 10) { listEl.innerHTML = '<p style="font-size:13px; color:#dc2626;">Enter a valid 10-digit mobile number.</p>'; return; }
+      localStorage.setItem('stitchcall_last_customer_phone', phone);
+      listEl.innerHTML = 'Loading orders...';
+
+      const { data, error } = await supabaseClient.from('orders').select('*').order('created_at', { ascending: false });
+      if (error) { listEl.innerHTML = `<p style="font-size:13px; color:#dc2626;">${error.message}</p>`; return; }
+      const mine = (data || []).filter(o => normalizePhone(o.customer_phone) === phone);
+      listEl.innerHTML = mine.length ? mine.map(o => {
+        const label = getOrderStatusLabel(o);
+        const pillClass = label === 'Commission Paid' ? 'badge-paid' : (label.startsWith('Order Done') ? 'badge-done' : 'badge-pending');
+        return `
+          <div class="price-card">
+            <div class="price-card-top"><b>${o.tailor_name}</b><span class="badge-pill ${pillClass}">${label}</span></div>
+            <div style="font-size:12.5px; color:#475569;">${o.service_type}</div>
+            <div style="font-size:12.5px; margin-top:4px;">Price: <b>${o.final_rate ? '₹' + o.final_rate : 'Pending'}</b> • 10% Commission: <b>₹${o.commission_amount || 0}</b></div>
+          </div>
+        `;
+      }).join('') : '<p style="font-size:13px; color:#64748b;">No bookings found for this number.</p>';
     }
 
     function openAdminMonitor() { document.getElementById('adminPinModal').style.display = 'flex'; }
@@ -908,7 +983,10 @@
       showSection('admin');
       refreshAdminData();
     }
-    function openAdminSettingsMenu() { document.getElementById('adminSettingsModal').style.display = 'flex'; }
+    function openAdminSettingsMenu() {
+      document.getElementById('owner_wa_phone').value = getOwnerWaPhone();
+      document.getElementById('adminSettingsModal').style.display = 'flex';
+    }
     function openChangePinModal() { document.getElementById('changePinModal').style.display = 'flex'; }
     function saveNewAdminPin() {
       const o = document.getElementById('old_admin_pin').value.trim();
@@ -943,13 +1021,10 @@
 
       document.getElementById('admin-tailor-breakdown').innerHTML = (tailors || []).map(t => {
         const cleared = isTailorCommissionCleared(t.phone, allOrdersCache);
-        const due = allOrdersCache.filter(o => o.tailor_phone === t.phone && !(o.commission_paid === true || o.status === 'Commission Paid')).reduce((s, o) => s + (Number(o.commission_amount) || 0), 0);
+        const due = allOrdersCache.filter(o => normalizePhone(o.tailor_phone) === normalizePhone(t.phone) && !(o.commission_paid === true || o.status === 'Commission Paid')).reduce((s, o) => s + (Number(o.commission_amount) || 0), 0);
         return `
           <div class="price-card">
-            <div class="price-card-top">
-              <div><b>${t.shop_name}</b> (${t.phone})</div>
-              <span class="badge-pill ${cleared ? 'badge-paid' : 'badge-hold'}">${cleared ? 'Visible to Customers' : 'Hidden (Commission Due)'}</span>
-            </div>
+            <div class="price-card-top"><div><b>${t.shop_name}</b> (${t.phone})</div><span class="badge-pill ${cleared ? 'badge-paid' : 'badge-hold'}">${cleared ? 'Visible' : 'Hidden (Commission Due)'}</span></div>
             <div style="font-size:12.5px;">Pending Commission: <b>₹${due}</b></div>
           </div>
         `;
@@ -976,7 +1051,7 @@
       document.getElementById('admin-stat-orders').innerText = list.length;
       document.getElementById('admin-stat-revenue').innerText = '₹' + list.reduce((s, o) => s + (Number(o.final_rate) || 0), 0);
       document.getElementById('admin-stat-commission').innerText = '₹' + list.reduce((s, o) => s + (Number(o.commission_amount) || 0), 0);
-      document.getElementById('admin-orders-list').innerHTML = list.map(o => `<div class="price-card"><b>${o.tailor_name}</b> ← ${o.customer_name} • ₹${o.final_rate || 0} • ${o.status || 'Pending'}</div>`).join('');
+      document.getElementById('admin-orders-list').innerHTML = list.map(o => `<div class="price-card"><b>${o.tailor_name}</b> ← ${o.customer_name} • ₹${o.final_rate || 0} • ${getOrderStatusLabel(o)}</div>`).join('');
     }
 
     loadTailors(false);
