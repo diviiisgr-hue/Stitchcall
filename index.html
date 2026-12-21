@@ -376,6 +376,50 @@
     }
     .delete-btn:hover { background: #b91c1c; }
 
+    .settings-trigger-btn {
+      background: linear-gradient(135deg, #7c3aed, #ec4899);
+      color: white;
+      border: none;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    /* Settings Menu Items */
+    .settings-menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      background: #faf5ff;
+      border: 1.5px solid #e9d5ff;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 14px;
+      color: #1e1b4b;
+      text-align: left;
+    }
+    .settings-menu-item:hover {
+      background: #f3e8ff;
+      border-color: var(--primary);
+    }
+    .settings-menu-item.danger {
+      background: #fff1f2;
+      border-color: #fecdd3;
+      color: #be123c;
+    }
+    .settings-msg {
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .settings-msg.error { color: #dc2626; }
+    .settings-msg.success { color: #059669; }
+
     .rate-update-row { display: flex; gap: 8px; margin-top: 8px; }
     .rate-update-row input { padding: 8px; font-size: 13px; background: white; }
     .rate-update-row button {
@@ -685,11 +729,14 @@
       <div id="dash-orders-list">Loading orders...</div>
     </div>
 
-    <!-- SECTION 5: Founder / Admin Dashboard (Time Filters, Tailor Commission Report & Delete Control) -->
+    <!-- SECTION 5: Founder / Admin Dashboard (With Full Settings Menu Button) -->
     <div id="section-admin" class="card hidden">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <h3>Founder Admin Dashboard</h3>
-        <button onclick="showSection('all')" style="background:#fee2e2; color:#991b1b; border:none; padding:6px 12px; border-radius:8px; font-weight:700; cursor:pointer;">Close</button>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:14px;">
+        <h3 style="margin-bottom:0;">Founder Admin</h3>
+        <div style="display:flex; gap:6px;">
+          <button class="settings-trigger-btn" onclick="openAdminSettingsMenu()">⚙️ Settings</button>
+          <button onclick="showSection('all')" style="background:#fee2e2; color:#991b1b; border:none; padding:7px 12px; border-radius:10px; font-weight:800; font-size:12px; cursor:pointer;">Close</button>
+        </div>
       </div>
 
       <!-- Time Period Filter Chips -->
@@ -775,6 +822,78 @@
     </div>
   </div>
 
+  <!-- Founder Admin PIN Login Modal (No Default Hint Shown) -->
+  <div id="adminPinModal" class="modal-overlay">
+    <div class="modal-box">
+      <h4>Founder Admin Login</h4>
+      <p>Enter your secure Owner Admin PIN to open the dashboard & settings.</p>
+      <input type="password" id="admin_pin_input" placeholder="Enter Admin PIN" style="margin-bottom:8px; text-align:center; font-size:16px; letter-spacing:3px;" />
+      <div id="adminPinError" class="settings-msg error" style="margin-bottom:8px;"></div>
+      <button class="submit-btn" onclick="verifyAdminPin()">Unlock Dashboard</button>
+      <button class="modal-close" style="background:#e2e8f0; color:#334155;" onclick="closeModal('adminPinModal')">Cancel</button>
+    </div>
+  </div>
+
+  <!-- Full Owner Settings Menu Modal -->
+  <div id="adminSettingsModal" class="modal-overlay">
+    <div class="modal-box">
+      <h4>⚙️ Owner Settings Menu</h4>
+      <p style="font-size:12.5px; margin-bottom:12px;">Manage security, data & quick actions for StitchCall.</p>
+
+      <div class="settings-menu-item" onclick="openChangePinModal()">
+        <span>🔑 Change Admin PIN</span>
+        <span>›</span>
+      </div>
+      <div class="settings-menu-item" onclick="refreshFromSettings()">
+        <span>🔄 Refresh Live Data</span>
+        <span>›</span>
+      </div>
+      <div class="settings-menu-item" onclick="closeModal('adminSettingsModal'); copyAppLink();">
+        <span>🔗 Copy App Link</span>
+        <span>›</span>
+      </div>
+      <div class="settings-menu-item" onclick="closeModal('adminSettingsModal'); downloadBrandedPoster();">
+        <span>🖼️ Download Promo Poster</span>
+        <span>›</span>
+      </div>
+      <div class="settings-menu-item" onclick="openTermsModal()">
+        <span>📄 Terms & Commission (10%)</span>
+        <span>›</span>
+      </div>
+      <div class="settings-menu-item danger" onclick="lockAndLogoutAdmin()">
+        <span>🚪 Lock & Logout Admin</span>
+        <span>›</span>
+      </div>
+
+      <button class="modal-close" style="background:#e2e8f0; color:#334155;" onclick="closeModal('adminSettingsModal')">Close Menu</button>
+    </div>
+  </div>
+
+  <!-- Change Admin PIN Modal -->
+  <div id="changePinModal" class="modal-overlay">
+    <div class="modal-box">
+      <h4>🔑 Change Admin PIN</h4>
+      <p style="font-size:12.5px;">Update your Owner Admin PIN. It will be saved on this device.</p>
+
+      <div class="form-group" style="text-align:left;">
+        <label>Current PIN</label>
+        <input type="password" id="old_admin_pin" placeholder="Enter current PIN" />
+      </div>
+      <div class="form-group" style="text-align:left;">
+        <label>New PIN (min 4 digits/chars)</label>
+        <input type="password" id="new_admin_pin" placeholder="Enter new PIN" />
+      </div>
+      <div class="form-group" style="text-align:left;">
+        <label>Confirm New PIN</label>
+        <input type="password" id="confirm_admin_pin" placeholder="Re-enter new PIN" />
+      </div>
+
+      <div id="changePinMsg" class="settings-msg" style="margin-bottom:8px;"></div>
+      <button class="submit-btn" onclick="saveNewAdminPin()">Save New PIN</button>
+      <button class="modal-close" style="background:#e2e8f0; color:#334155;" onclick="closeModal('changePinModal'); openAdminSettingsMenu();">Back to Settings</button>
+    </div>
+  </div>
+
   <!-- Customer Booking Modal -->
   <div id="bookingModal" class="modal-overlay">
     <div class="modal-box">
@@ -827,6 +946,11 @@
     let allOrdersCache = [];
     let activeCategory = 'all';
     let activeAdminPeriod = 'all';
+
+    // Stored Admin PIN helper (Defaults to 1234 until changed in Settings)
+    function getAdminPin() {
+      return localStorage.getItem('stitchcall_admin_pin') || '1234';
+    }
 
     function showModal(title, message) {
       document.getElementById('modalTitle').innerText = title;
@@ -1108,17 +1232,85 @@
       loginTailor();
     }
 
-    // 5. Founder Admin Monitor (Time Filters + Tailor-Wise Commission + Delete Tailor)
-    async function openAdminMonitor() {
-      const pass = prompt('Enter Founder Admin PIN (Default: 1234):');
-      if (pass !== '1234') {
-        showModal('Access Denied', 'Incorrect Admin PIN.');
+    // 5. Founder Admin Login & Settings Menu Controls
+    function openAdminMonitor() {
+      document.getElementById('admin_pin_input').value = '';
+      document.getElementById('adminPinError').innerText = '';
+      document.getElementById('adminPinModal').style.display = 'flex';
+    }
+
+    async function verifyAdminPin() {
+      const entered = document.getElementById('admin_pin_input').value.trim();
+      const errEl = document.getElementById('adminPinError');
+
+      if (entered !== getAdminPin()) {
+        errEl.innerText = 'Incorrect Admin PIN. Please try again.';
         return;
       }
 
+      closeModal('adminPinModal');
       showSection('admin');
       window.scrollTo({ top: 0, behavior: 'smooth' });
       await refreshAdminData();
+    }
+
+    function openAdminSettingsMenu() {
+      document.getElementById('adminSettingsModal').style.display = 'flex';
+    }
+
+    function openChangePinModal() {
+      closeModal('adminSettingsModal');
+      document.getElementById('old_admin_pin').value = '';
+      document.getElementById('new_admin_pin').value = '';
+      document.getElementById('confirm_admin_pin').value = '';
+      const msgEl = document.getElementById('changePinMsg');
+      msgEl.innerText = '';
+      msgEl.className = 'settings-msg';
+      document.getElementById('changePinModal').style.display = 'flex';
+    }
+
+    function saveNewAdminPin() {
+      const oldPin = document.getElementById('old_admin_pin').value.trim();
+      const newPin = document.getElementById('new_admin_pin').value.trim();
+      const confirmPin = document.getElementById('confirm_admin_pin').value.trim();
+      const msgEl = document.getElementById('changePinMsg');
+
+      if (oldPin !== getAdminPin()) {
+        msgEl.className = 'settings-msg error';
+        msgEl.innerText = 'Current PIN is incorrect!';
+        return;
+      }
+      if (newPin.length < 4) {
+        msgEl.className = 'settings-msg error';
+        msgEl.innerText = 'New PIN must be at least 4 characters.';
+        return;
+      }
+      if (newPin !== confirmPin) {
+        msgEl.className = 'settings-msg error';
+        msgEl.innerText = 'New PIN and Confirm PIN do not match!';
+        return;
+      }
+
+      localStorage.setItem('stitchcall_admin_pin', newPin);
+      msgEl.className = 'settings-msg success';
+      msgEl.innerText = 'PIN updated successfully!';
+
+      setTimeout(() => {
+        closeModal('changePinModal');
+        showModal('PIN Updated', 'Your new Owner Admin PIN has been saved securely on this device.');
+      }, 900);
+    }
+
+    async function refreshFromSettings() {
+      closeModal('adminSettingsModal');
+      await refreshAdminData();
+      showModal('Data Refreshed', 'Live tailors & orders report updated from Supabase.');
+    }
+
+    function lockAndLogoutAdmin() {
+      closeModal('adminSettingsModal');
+      showSection('all');
+      showModal('Logged Out', 'Founder Admin dashboard has been locked.');
     }
 
     function setAdminPeriodFilter(days, btnEl) {
@@ -1132,7 +1324,6 @@
       const adminTailorsList = document.getElementById('admin-tailors-list');
       adminTailorsList.innerHTML = 'Loading registered tailors...';
 
-      // Load Registered Tailors for Delete Control
       const { data: tailors, error: tailorErr } = await supabaseClient
         .from('tailors')
         .select('*')
@@ -1154,7 +1345,6 @@
         `).join('');
       }
 
-      // Load All Orders into Cache
       const { data: allOrders } = await supabaseClient
         .from('orders')
         .select('*')
@@ -1174,7 +1364,6 @@
         return diffDays <= Number(activeAdminPeriod);
       });
 
-      // Calculate Overall Totals for Selected Period
       const totalOrdersCount = filteredOrders.length;
       const totalWorkAmount = filteredOrders.reduce((sum, o) => sum + (Number(o.final_rate) || 0), 0);
       const totalCommissionAmount = filteredOrders.reduce((sum, o) => sum + (Number(o.commission_amount) || 0), 0);
@@ -1183,7 +1372,6 @@
       document.getElementById('admin-stat-revenue').innerText = '₹' + totalWorkAmount;
       document.getElementById('admin-stat-commission').innerText = '₹' + totalCommissionAmount;
 
-      // Group Orders by Tailor for Breakdown Report
       const breakdownEl = document.getElementById('admin-tailor-breakdown');
       if (filteredOrders.length === 0) {
         breakdownEl.innerHTML = '<p style="font-size:13px; color:#64748b;">No orders found in this time period.</p>';
@@ -1218,7 +1406,6 @@
         `).join('');
       }
 
-      // Render Individual Order List for Selected Period
       const adminOrdersList = document.getElementById('admin-orders-list');
       if (filteredOrders.length === 0) {
         adminOrdersList.innerHTML = '<p style="font-size:13px; color:#64748b;">No order records for this period.</p>';
