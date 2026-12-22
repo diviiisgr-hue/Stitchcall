@@ -55,6 +55,8 @@
     .price-card-top { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px; }
     .badge { font-size:11px; font-weight:800; padding:2px 8px; border-radius:999px; }
     .b-pending { background:#fef3c7; color:#92400e; }
+    .b-accepted { background:#e0e7ff; color:#3730a3; }
+    .b-process { background:#fae8ff; color:#86198f; }
     .b-done { background:#dbeafe; color:#1d4ed8; }
     .b-paid { background:#dcfce7; color:#166534; }
     .b-hold { background:#ffe4e6; color:#9f1239; }
@@ -114,7 +116,7 @@
 
     <div id="section-all" class="card">
       <h3>Available Tailors</h3>
-      <div class="privacy-note">Privacy Protected: Phones stay masked in UI. Commission & shop visibility are controlled by Admin.</div>
+      <div class="privacy-note">Privacy Protected: Phones stay masked in UI. Bookings notify the tailor on WhatsApp.</div>
       <div class="form-group"><input type="text" id="areaSearchInput" placeholder="Search area, address, or shop" onkeyup="filterTailors()" /></div>
       <div class="filter-chips">
         <button class="chip active" onclick="setCategoryFilter('all',this)">All</button>
@@ -191,12 +193,12 @@
         <div class="stat-box"><h4 id="admin-stat-revenue">₹0</h4><span>Work</span></div>
         <div class="stat-box"><h4 id="admin-stat-commission">₹0</h4><span>10% Fee</span></div>
       </div>
-      <h4 style="margin-bottom:6px;">Support Messages</h4>
-      <div id="admin-support-list"></div>
-      <h4 style="margin:10px 0 6px;">Shop Hide / Release & Commission Control (Admin Only)</h4>
+      <h4 style="margin-bottom:6px;">Tailor Activity & Order Pipeline (Admin Only)</h4>
       <div id="admin-tailor-breakdown"></div>
-      <h4 style="margin:10px 0 6px;">Orders & Commission Paid Control (Admin Only)</h4>
+      <h4 style="margin:10px 0 6px;">Orders — Accept / Process / Done / Commission Paid</h4>
       <div id="admin-orders-list"></div>
+      <h4 style="margin:10px 0 6px;">Support Messages</h4>
+      <div id="admin-support-list"></div>
       <h4 style="margin:10px 0 6px;">Tailors</h4>
       <div id="admin-tailors-list"></div>
     </div>
@@ -238,7 +240,7 @@
           </select>
         </div>
         <div class="form-group"><label>Notes</label><input type="text" id="cust_notes" /></div>
-        <button type="submit" class="submit-btn">Confirm Booking</button>
+        <button type="submit" class="submit-btn">Confirm & Send WhatsApp to Tailor</button>
         <button type="button" class="btn-wa" style="background:#e2e8f0; color:#1e1b4b;" onclick="closeModal('bookingModal')">Cancel</button>
       </form>
     </div>
@@ -295,7 +297,7 @@
   <div id="adminSettingsModal" class="modal-overlay">
     <div class="modal-box">
       <h4 style="margin-bottom:10px;">Relay & PIN Settings</h4>
-      <div class="form-group"><label>Relay WhatsApp (10 digits)</label><input type="tel" id="owner_wa_phone" /></div>
+      <div class="form-group"><label>Founder Relay WhatsApp (10 digits)</label><input type="tel" id="owner_wa_phone" /></div>
       <button class="submit-btn" onclick="saveRelayWa()">Save Relay WhatsApp</button>
       <button class="btn-wa" style="background:#e2e8f0; color:#1e1b4b;" onclick="closeModal('adminSettingsModal')">Close</button>
     </div>
@@ -407,7 +409,17 @@
     function orderLabel(o) {
       if (o.commission_paid === true || o.status === 'Commission Paid') return 'Commission Paid';
       if (o.status === 'Order Done' || o.payment_status === 'Order Done') return 'Order Done (Commission Pending)';
+      if (o.status === 'In Process') return 'In Process';
+      if (o.status === 'Accepted') return 'Accepted';
       return 'Pending';
+    }
+
+    function orderBadgeClass(lbl) {
+      if (lbl === 'Commission Paid') return 'b-paid';
+      if (lbl.startsWith('Order Done')) return 'b-done';
+      if (lbl === 'In Process') return 'b-process';
+      if (lbl === 'Accepted') return 'b-accepted';
+      return 'b-pending';
     }
 
     function isShopVisible(tailor, orders) {
@@ -537,10 +549,17 @@
         is_express:isExp, status:'Pending', commission_paid:false
       });
 
-      const msg = encodeURIComponent(`StitchCall Order ${orderCode}\nShop: ${shopName} (${code})\nCustomer: ${custName} (${maskPhone(custPhone)})\nService: ${service}\nDrop: ${mode}${notes?'\nNotes: '+notes:''}`);
-      const relayBtn = `<button class="btn-wa" onclick="window.open('https://wa.me/91${getRelayWa()}?text=${msg}','_blank')">Send Relay WhatsApp</button>`;
+      const msgText = `New StitchCall Order ${orderCode}\nShop: ${shopName} (${code})\nCustomer: ${custName} (${maskPhone(custPhone)})\nService: ${service}\nDrop: ${mode}${notes?'\nNotes: '+notes:''}`;
+      const tailorWaUrl = `https://wa.me/91${tailorPhone}?text=${encodeURIComponent(msgText)}`;
+      const relayWaUrl = `https://wa.me/91${getRelayWa()}?text=${encodeURIComponent(msgText)}`;
+
       closeModal('bookingModal');
-      notice(error?'Saved with Note':'Booked', `Order ID: <b>${orderCode}</b> (permanent).${error?'<br>DB: '+error.message:''}`, relayBtn);
+      const extra = `
+        <button class="btn-wa" onclick="window.open('${tailorWaUrl}','_blank')">Open Tailor WhatsApp</button>
+        <button class="btn-wa" style="background:#7c3aed;" onclick="window.open('${relayWaUrl}','_blank')">Send Copy to Founder WhatsApp</button>
+      `;
+      notice(error?'Saved with Note':'Booked', `Order ID: <b>${orderCode}</b> (permanent). Tailor WhatsApp is opening now.${error?'<br>DB: '+error.message:''}`, extra);
+      if (tailorPhone.length >= 10) window.open(tailorWaUrl, '_blank');
       loadTailors(false);
     }
 
@@ -556,8 +575,7 @@
       const mine = (data||[]).filter(o=>norm(o.customer_phone)===p);
       document.getElementById('customer-orders-list').innerHTML = mine.length ? mine.map(o => {
         const lbl = orderLabel(o);
-        const cls = lbl==='Commission Paid'?'b-paid':(lbl.startsWith('Order Done')?'b-done':'b-pending');
-        return `<div class="price-card"><div class="price-card-top"><b>${o.order_code||'Order'}</b><span class="badge ${cls}">${lbl}</span></div><div style="font-size:12.5px;">${o.tailor_name} • ${o.service_type}</div><div style="font-size:12px;margin-top:4px;">Price: <b>₹${o.final_rate||0}</b> • 10% Comm: <b>₹${o.commission_amount||0}</b></div></div>`;
+        return `<div class="price-card"><div class="price-card-top"><b>${o.order_code||'Order'}</b><span class="badge ${orderBadgeClass(lbl)}">${lbl}</span></div><div style="font-size:12.5px;">${o.tailor_name} • ${o.service_type}</div><div style="font-size:12px;margin-top:4px;">Price: <b>₹${o.final_rate||0}</b> • 10% Comm: <b>₹${o.commission_amount||0}</b></div></div>`;
       }).join('') : '<p style="font-size:13px;color:#64748b;">No orders found.</p>';
     }
 
@@ -575,9 +593,8 @@
       document.getElementById('dash-total-earnings').innerText = '₹'+list.reduce((s,o)=>s+(Number(o.final_rate)||0),0);
       document.getElementById('dash-orders-list').innerHTML = list.map(o => {
         const lbl = orderLabel(o);
-        const cls = lbl==='Commission Paid'?'b-paid':(lbl.startsWith('Order Done')?'b-done':'b-pending');
         return `<div class="price-card">
-          <div class="price-card-top"><b>${o.order_code||'Order'}</b><span class="badge ${cls}">${lbl}</span></div>
+          <div class="price-card-top"><b>${o.order_code||'Order'}</b><span class="badge ${orderBadgeClass(lbl)}">${lbl}</span></div>
           <div style="font-size:12.5px;">${o.customer_name} (${maskPhone(o.customer_phone)}) • ${o.service_type}</div>
           <div style="font-size:12.5px;margin-top:4px;">Price: <b>₹${o.final_rate||0}</b> • 10% Comm: <b>₹${o.commission_amount||0}</b></div>
           <div class="row-actions"><input type="number" id="r_${o.id}" value="${o.final_rate||''}" placeholder="₹" style="width:110px;"/><button class="btn-done" onclick="saveRate('${o.id}')">Save Price</button><button class="btn-done" style="background:#0284c7;" onclick="markDone('${o.id}')">Order Done</button></div>
@@ -587,7 +604,9 @@
     }
     async function saveRate(id) {
       const rate = parseFloat(document.getElementById(`r_${id}`).value)||0;
-      await safeUpdate('orders', id, { final_rate:rate, commission_amount:Math.round(rate*0.10), commission_paid:false, status:'Pending' });
+      const {data} = await db.from('orders').select('status').eq('id',id).single();
+      const curStatus = (data?.status === 'Accepted' || data?.status === 'In Process') ? data.status : 'Pending';
+      await safeUpdate('orders', id, { final_rate:rate, commission_amount:Math.round(rate*0.10), commission_paid:false, status:curStatus });
       loginTailor();
     }
     async function markDone(id) {
@@ -655,13 +674,19 @@
       document.getElementById('admin-stat-revenue').innerText = '₹'+orders.reduce((s,o)=>s+(Number(o.final_rate)||0),0);
       document.getElementById('admin-stat-commission').innerText = '₹'+orders.reduce((s,o)=>s+(Number(o.commission_amount)||0),0);
 
-      document.getElementById('admin-support-list').innerHTML = msgs.map(m=>`<div class="price-card"><b>${m.customer_name}</b> (${maskPhone(m.customer_phone,revealPhones)}): ${m.message}<div class="row-actions"><input id="rep_${m.id}" value="${m.admin_reply||''}" style="flex:1;"/><button class="btn-paid" onclick="replySup('${m.id}')">Reply</button></div></div>`).join('');
-
       document.getElementById('admin-tailor-breakdown').innerHTML = tailors.map(t=>{
+        const p = norm(t.phone), code = shopCode(t);
+        const shopOrders = orders.filter(o => norm(o.tailor_phone)===p || o.tailor_phone===code);
+        const pendingCnt = shopOrders.filter(o => o.status === 'Pending' || !o.status).length;
+        const acceptedCnt = shopOrders.filter(o => o.status === 'Accepted').length;
+        const processCnt = shopOrders.filter(o => o.status === 'In Process').length;
+        const doneCnt = shopOrders.filter(o => o.status === 'Order Done' || o.payment_status === 'Order Done').length;
+        const paidCnt = shopOrders.filter(o => o.commission_paid===true || o.status==='Commission Paid').length;
         const ok = isShopVisible(t, orders);
         const hiddenByAdmin = t.admin_hidden === true;
         return `<div class="price-card">
-          <div class="price-card-top"><b>${t.shop_name} (${shopCode(t)})</b><span class="badge ${ok?'b-paid':'b-hold'}">${ok?'Visible':'Hidden'}</span></div>
+          <div class="price-card-top"><b>${t.shop_name} (${code})</b><span class="badge ${ok?'b-paid':'b-hold'}">${ok?'Visible':'Hidden'}</span></div>
+          <div style="font-size:12px;color:#334155;">Total: <b>${shopOrders.length}</b> • Pending: <b>${pendingCnt}</b> • Accepted: <b>${acceptedCnt}</b> • Process: <b>${processCnt}</b> • Done: <b>${doneCnt}</b> • Paid: <b>${paidCnt}</b></div>
           <div class="row-actions">
             <button class="${hiddenByAdmin?'btn-paid':'btn-warn'}" onclick="setShopHidden('${t.id}',${!hiddenByAdmin})">${hiddenByAdmin?'Release Shop':'Hide Shop'}</button>
           </div>
@@ -670,16 +695,29 @@
 
       document.getElementById('admin-orders-list').innerHTML = orders.map(o=>{
         const paid = o.commission_paid===true || o.status==='Commission Paid';
+        const lbl = orderLabel(o);
         return `<div class="price-card">
-          <div class="price-card-top"><b>${o.order_code||'Order'}</b><span class="badge ${paid?'b-paid':'b-pending'}">${orderLabel(o)}</span></div>
+          <div class="price-card-top"><b>${o.order_code||'Order'}</b><span class="badge ${orderBadgeClass(lbl)}">${lbl}</span></div>
           <div style="font-size:12.5px;">${o.tailor_name} ← ${o.customer_name} (${maskPhone(o.customer_phone,revealPhones)}) • ₹${o.final_rate||0} • 10% Comm: ₹${o.commission_amount||0}</div>
+          <div style="font-size:11.5px;color:#475569;margin-top:2px;">${o.service_type||''}</div>
           <div class="row-actions">
-            ${!paid ? `<button class="btn-paid" onclick="adminMarkCommissionPaid('${o.id}','${o.tailor_phone}')">Mark Commission Paid & Release</button>` : ''}
+            <button class="btn-done" style="background:#4f46e5;" onclick="adminSetOrderStatus('${o.id}','Accepted')">Accept</button>
+            <button class="btn-done" style="background:#9333ea;" onclick="adminSetOrderStatus('${o.id}','In Process')">In Process</button>
+            <button class="btn-done" onclick="adminSetOrderStatus('${o.id}','Order Done')">Done</button>
+            ${!paid ? `<button class="btn-paid" onclick="adminMarkCommissionPaid('${o.id}','${o.tailor_phone}')">Commission Paid & Release</button>` : ''}
           </div>
         </div>`;
       }).join('');
 
+      document.getElementById('admin-support-list').innerHTML = msgs.map(m=>`<div class="price-card"><b>${m.customer_name}</b> (${maskPhone(m.customer_phone,revealPhones)}): ${m.message}<div class="row-actions"><input id="rep_${m.id}" value="${m.admin_reply||''}" style="flex:1;"/><button class="btn-paid" onclick="replySup('${m.id}')">Reply</button></div></div>`).join('');
       document.getElementById('admin-tailors-list').innerHTML = tailors.map(t=>`<div class="price-card"><div class="price-card-top"><b>${t.shop_name}</b><button class="btn-paid" style="background:#dc2626;" onclick="delTailor('${t.id}')">Delete</button></div></div>`).join('');
+    }
+
+    async function adminSetOrderStatus(orderId, status) {
+      if (!isAdminAuthed) return;
+      const patch = status === 'Order Done' ? { status:'Order Done', payment_status:'Order Done' } : { status };
+      await safeUpdate('orders', orderId, patch);
+      refreshAdmin(); loadTailors(false);
     }
 
     async function setShopHidden(id, hideFlag) {
