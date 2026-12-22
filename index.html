@@ -61,6 +61,7 @@
     .row-actions { display:flex; gap:7px; flex-wrap:wrap; margin-top:8px; }
     .btn-done { background:#2563eb; color:#fff; border:none; padding:7px 11px; border-radius:8px; font-size:12px; font-weight:800; cursor:pointer; }
     .btn-paid { background:#059669; color:#fff; border:none; padding:7px 11px; border-radius:8px; font-size:12px; font-weight:800; cursor:pointer; }
+    .btn-warn { background:#d97706; color:#fff; border:none; padding:7px 11px; border-radius:8px; font-size:12px; font-weight:800; cursor:pointer; }
     .btn-wa { width:100%; background:#16a34a; color:#fff; border:none; padding:10px; border-radius:10px; font-weight:800; cursor:pointer; margin-top:8px; }
     .hold-banner { background:#fff1f2; border:1.5px solid #fda4af; color:#9f1239; padding:10px 12px; border-radius:10px; font-size:12px; font-weight:700; margin-bottom:10px; }
     .privacy-note { background:#f0fdf4; border:1px solid #86efac; color:#166534; padding:8px 11px; border-radius:10px; font-size:12px; margin-bottom:10px; }
@@ -113,7 +114,7 @@
 
     <div id="section-all" class="card">
       <h3>Available Tailors</h3>
-      <div class="privacy-note">Privacy Protected: Phones stay masked in UI. Each order gets a permanent Order ID.</div>
+      <div class="privacy-note">Privacy Protected: Phones stay masked in UI. Commission & shop visibility are controlled by Admin.</div>
       <div class="form-group"><input type="text" id="areaSearchInput" placeholder="Search area, address, or shop" onkeyup="filterTailors()" /></div>
       <div class="filter-chips">
         <button class="chip active" onclick="setCategoryFilter('all',this)">All</button>
@@ -168,7 +169,7 @@
           <button class="btn-paid" style="background:#dc2626;" onclick="logoutTailor()">Logout</button>
         </div>
       </div>
-      <div id="dash-hold-banner" class="hold-banner hidden">Shop hidden from customer list until Order Done & Commission Paid (10%) are completed.</div>
+      <div id="dash-hold-banner" class="hold-banner hidden">Shop currently hidden from customer list. Admin will release after Commission Paid (10%).</div>
       <div class="stat-grid">
         <div class="stat-box"><h4 id="dash-total-orders">0</h4><span>Orders</span></div>
         <div class="stat-box"><h4 id="dash-total-earnings">₹0</h4><span>Value</span></div>
@@ -192,9 +193,9 @@
       </div>
       <h4 style="margin-bottom:6px;">Support Messages</h4>
       <div id="admin-support-list"></div>
-      <h4 style="margin:10px 0 6px;">Commission Gate Status</h4>
+      <h4 style="margin:10px 0 6px;">Shop Hide / Release & Commission Control (Admin Only)</h4>
       <div id="admin-tailor-breakdown"></div>
-      <h4 style="margin:10px 0 6px;">Orders</h4>
+      <h4 style="margin:10px 0 6px;">Orders & Commission Paid Control (Admin Only)</h4>
       <div id="admin-orders-list"></div>
       <h4 style="margin:10px 0 6px;">Tailors</h4>
       <div id="admin-tailors-list"></div>
@@ -328,7 +329,7 @@
       { key:'pant', col:'pant_price', label:"Men's Pant", color:'#334155', on:false }
     ];
 
-    let tailorsCache = [], ordersCache = [], activeCat = 'all', loggedTailor = null, revealPhones = false;
+    let tailorsCache = [], ordersCache = [], activeCat = 'all', loggedTailor = null, revealPhones = false, isAdminAuthed = false;
 
     const norm = v => { const d = String(v||'').replace(/\D/g,''); return d.length>10 ? d.slice(-10) : d; };
     const maskPhone = (v, force=false) => { const d = norm(v); return !d ? 'Hidden' : (force ? d : 'XXXXXX'+d.slice(-4)); };
@@ -408,18 +409,22 @@
       if (o.status === 'Order Done' || o.payment_status === 'Order Done') return 'Order Done (Commission Pending)';
       return 'Pending';
     }
-    function isCleared(phone, orders) {
-      const p = norm(phone), code = 'SC-' + p.slice(-3).padStart(3,'0');
-      return !orders.some(o => {
+
+    function isShopVisible(tailor, orders) {
+      if (tailor.admin_hidden === true) return false;
+      const p = norm(tailor.phone), code = shopCode(tailor);
+      const hasUnpaid = orders.some(o => {
         const match = norm(o.tailor_phone)===p || o.tailor_phone===code;
         if (!match) return false;
         const paid = o.commission_paid===true || o.status==='Commission Paid';
         const due = (Number(o.commission_amount)||0)>0 || o.status==='Order Done';
         return due && !paid;
       });
+      return !hasUnpaid;
     }
 
     function showSection(sec) {
+      if (sec === 'admin' && !isAdminAuthed) return openModal('adminPinModal');
       ['section-all','section-express','section-join','section-my-orders','section-dashboard','section-admin'].forEach(id=>document.getElementById(id).classList.add('hidden'));
       document.getElementById('tab-customers').classList.toggle('active', sec==='all'||sec==='express');
       document.getElementById('tab-join').classList.toggle('active', sec==='join');
@@ -441,7 +446,8 @@
         shop_address:document.getElementById('shop_address').value.trim(),
         pickup_options:pickups, enabled_items:enabled.join(','),
         offer_text:document.getElementById('reg_offer_text').value.trim(),
-        express_delivery:document.getElementById('express_delivery').checked, rating:4.9
+        express_delivery:document.getElementById('express_delivery').checked,
+        rating:4.9, admin_hidden:false
       };
       GARMENTS.forEach(g => { payload[g.col] = enabled.includes(g.key) ? document.getElementById(`reg_p_${g.key}`).value.trim() : ''; });
       const {error} = await safeInsert('tailors', payload);
@@ -454,7 +460,7 @@
       const [{data:tData,error},{data:oData}] = await Promise.all([db.from('tailors').select('*'), db.from('orders').select('*')]);
       if (error) return;
       ordersCache = oData || [];
-      tailorsCache = (tData||[]).filter(t => isCleared(t.phone, ordersCache));
+      tailorsCache = (tData||[]).filter(t => isShopVisible(t, ordersCache));
       document.getElementById('stat-total-tailors').innerText = tailorsCache.length;
       document.getElementById('stat-express-tailors').innerText = tailorsCache.filter(t=>t.express_delivery).length;
       const list = onlyExpress ? tailorsCache.filter(t=>t.express_delivery) : tailorsCache;
@@ -564,7 +570,7 @@
       document.getElementById('dash-shop-name').innerText = `${t.shop_name} (${shopCode(t)})`;
       const {data:oData} = await db.from('orders').select('*');
       const list = (oData||[]).filter(o=>norm(o.tailor_phone)===p || o.tailor_phone===shopCode(t));
-      document.getElementById('dash-hold-banner').classList.toggle('hidden', isCleared(p, list));
+      document.getElementById('dash-hold-banner').classList.toggle('hidden', isShopVisible(t, list));
       document.getElementById('dash-total-orders').innerText = list.length;
       document.getElementById('dash-total-earnings').innerText = '₹'+list.reduce((s,o)=>s+(Number(o.final_rate)||0),0);
       document.getElementById('dash-orders-list').innerHTML = list.map(o => {
@@ -574,7 +580,7 @@
           <div class="price-card-top"><b>${o.order_code||'Order'}</b><span class="badge ${cls}">${lbl}</span></div>
           <div style="font-size:12.5px;">${o.customer_name} (${maskPhone(o.customer_phone)}) • ${o.service_type}</div>
           <div style="font-size:12.5px;margin-top:4px;">Price: <b>₹${o.final_rate||0}</b> • 10% Comm: <b>₹${o.commission_amount||0}</b></div>
-          <div class="row-actions"><input type="number" id="r_${o.id}" value="${o.final_rate||''}" placeholder="₹" style="width:110px;"/><button class="btn-done" onclick="saveRate('${o.id}')">Save Price</button><button class="btn-done" style="background:#0284c7;" onclick="markDone('${o.id}')">Order Done</button><button class="btn-paid" onclick="markPaid('${o.id}')">Commission Paid</button></div>
+          <div class="row-actions"><input type="number" id="r_${o.id}" value="${o.final_rate||''}" placeholder="₹" style="width:110px;"/><button class="btn-done" onclick="saveRate('${o.id}')">Save Price</button><button class="btn-done" style="background:#0284c7;" onclick="markDone('${o.id}')">Order Done</button></div>
         </div>`;
       }).join('');
       showSection('dashboard');
@@ -588,10 +594,6 @@
       const {data} = await db.from('orders').select('final_rate,commission_amount').eq('id',id).single();
       const rate = Number(data?.final_rate)||0, comm = Number(data?.commission_amount)||Math.round(rate*0.10);
       await safeUpdate('orders', id, { final_rate:rate, commission_amount:comm, payment_status:'Order Done', status:'Order Done' });
-      loginTailor(); loadTailors(false);
-    }
-    async function markPaid(id) {
-      await safeUpdate('orders', id, { payment_status:'Order Done', commission_paid:true, status:'Commission Paid' });
       loginTailor(); loadTailors(false);
     }
     function logoutTailor() { loggedTailor=null; showSection('all'); }
@@ -638,28 +640,66 @@
     async function verifyAdminPin() {
       const pin = localStorage.getItem('sc_admin_pin')||'1234';
       if (document.getElementById('admin_pin_input').value.trim()!==pin) return notice('Denied','Wrong PIN.');
+      isAdminAuthed = true;
       closeModal('adminPinModal'); showSection('admin'); refreshAdmin();
     }
-    function openAdminSettings() { document.getElementById('owner_wa_phone').value=getRelayWa(); openModal('adminSettingsModal'); }
+    function openAdminSettings() { if (!isAdminAuthed) return; document.getElementById('owner_wa_phone').value=getRelayWa(); openModal('adminSettingsModal'); }
     function saveRelayWa() { localStorage.setItem('stitchcall_relay_wa', norm(document.getElementById('owner_wa_phone').value)); closeModal('adminSettingsModal'); notice('Saved','Relay WhatsApp updated.'); }
-    function toggleReveal() { revealPhones=!revealPhones; document.getElementById('revealPhonesBtn').innerText=revealPhones?'Hide Phones':'Reveal Phones'; refreshAdmin(); }
+    function toggleReveal() { if (!isAdminAuthed) return; revealPhones=!revealPhones; document.getElementById('revealPhonesBtn').innerText=revealPhones?'Hide Phones':'Reveal Phones'; refreshAdmin(); }
 
     async function refreshAdmin() {
+      if (!isAdminAuthed) return;
       const [{data:tData},{data:oData},{data:sData}] = await Promise.all([db.from('tailors').select('*'), db.from('orders').select('*'), db.from('support_messages').select('*')]);
       const tailors=tData||[], orders=oData||[], msgs=sData||[];
       document.getElementById('admin-stat-orders').innerText = orders.length;
       document.getElementById('admin-stat-revenue').innerText = '₹'+orders.reduce((s,o)=>s+(Number(o.final_rate)||0),0);
       document.getElementById('admin-stat-commission').innerText = '₹'+orders.reduce((s,o)=>s+(Number(o.commission_amount)||0),0);
+
       document.getElementById('admin-support-list').innerHTML = msgs.map(m=>`<div class="price-card"><b>${m.customer_name}</b> (${maskPhone(m.customer_phone,revealPhones)}): ${m.message}<div class="row-actions"><input id="rep_${m.id}" value="${m.admin_reply||''}" style="flex:1;"/><button class="btn-paid" onclick="replySup('${m.id}')">Reply</button></div></div>`).join('');
+
       document.getElementById('admin-tailor-breakdown').innerHTML = tailors.map(t=>{
-        const ok = isCleared(t.phone, orders);
-        return `<div class="price-card"><div class="price-card-top"><b>${t.shop_name} (${shopCode(t)})</b><span class="badge ${ok?'b-paid':'b-hold'}">${ok?'Visible':'Hidden'}</span></div></div>`;
+        const ok = isShopVisible(t, orders);
+        const hiddenByAdmin = t.admin_hidden === true;
+        return `<div class="price-card">
+          <div class="price-card-top"><b>${t.shop_name} (${shopCode(t)})</b><span class="badge ${ok?'b-paid':'b-hold'}">${ok?'Visible':'Hidden'}</span></div>
+          <div class="row-actions">
+            <button class="${hiddenByAdmin?'btn-paid':'btn-warn'}" onclick="setShopHidden('${t.id}',${!hiddenByAdmin})">${hiddenByAdmin?'Release Shop':'Hide Shop'}</button>
+          </div>
+        </div>`;
       }).join('');
-      document.getElementById('admin-orders-list').innerHTML = orders.map(o=>`<div class="price-card"><b>${o.order_code||'Order'}</b> • ${o.tailor_name} ← ${o.customer_name} (${maskPhone(o.customer_phone,revealPhones)}) • ${orderLabel(o)}</div>`).join('');
+
+      document.getElementById('admin-orders-list').innerHTML = orders.map(o=>{
+        const paid = o.commission_paid===true || o.status==='Commission Paid';
+        return `<div class="price-card">
+          <div class="price-card-top"><b>${o.order_code||'Order'}</b><span class="badge ${paid?'b-paid':'b-pending'}">${orderLabel(o)}</span></div>
+          <div style="font-size:12.5px;">${o.tailor_name} ← ${o.customer_name} (${maskPhone(o.customer_phone,revealPhones)}) • ₹${o.final_rate||0} • 10% Comm: ₹${o.commission_amount||0}</div>
+          <div class="row-actions">
+            ${!paid ? `<button class="btn-paid" onclick="adminMarkCommissionPaid('${o.id}','${o.tailor_phone}')">Mark Commission Paid & Release</button>` : ''}
+          </div>
+        </div>`;
+      }).join('');
+
       document.getElementById('admin-tailors-list').innerHTML = tailors.map(t=>`<div class="price-card"><div class="price-card-top"><b>${t.shop_name}</b><button class="btn-paid" style="background:#dc2626;" onclick="delTailor('${t.id}')">Delete</button></div></div>`).join('');
     }
-    async function replySup(id) { await db.from('support_messages').update({admin_reply:document.getElementById(`rep_${id}`).value.trim(),status:'Resolved'}).eq('id',id); refreshAdmin(); }
-    async function delTailor(id) { await db.from('tailors').delete().eq('id',id); refreshAdmin(); loadTailors(false); }
+
+    async function setShopHidden(id, hideFlag) {
+      if (!isAdminAuthed) return;
+      await safeUpdate('tailors', id, { admin_hidden: hideFlag });
+      refreshAdmin(); loadTailors(false);
+    }
+
+    async function adminMarkCommissionPaid(orderId, tailorPhone) {
+      if (!isAdminAuthed) return;
+      await safeUpdate('orders', orderId, { payment_status:'Order Done', commission_paid:true, status:'Commission Paid' });
+      const p = norm(tailorPhone);
+      const {data:tData} = await db.from('tailors').select('id,phone');
+      const matchTailor = (tData||[]).find(t => norm(t.phone)===p || shopCode(t)===tailorPhone);
+      if (matchTailor) await safeUpdate('tailors', matchTailor.id, { admin_hidden:false });
+      refreshAdmin(); loadTailors(false);
+    }
+
+    async function replySup(id) { if (!isAdminAuthed) return; await db.from('support_messages').update({admin_reply:document.getElementById(`rep_${id}`).value.trim(),status:'Resolved'}).eq('id',id); refreshAdmin(); }
+    async function delTailor(id) { if (!isAdminAuthed) return; await db.from('tailors').delete().eq('id',id); refreshAdmin(); loadTailors(false); }
 
     loadTailors(false);
   </script>
