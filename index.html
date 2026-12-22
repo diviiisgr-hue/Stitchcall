@@ -12,7 +12,7 @@
     header { background:linear-gradient(135deg,#6d28d9 0%,#db2777 65%,#f43f5e 100%); color:#fff; padding:12px 14px; position:sticky; top:0; z-index:100; border-bottom:3px solid var(--accent); }
     .header-top { max-width:560px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:8px; }
     .brand { display:flex; align-items:center; gap:10px; cursor:pointer; }
-    .logo-badge { width:44px; height:44px; background:#fff; border-radius:12px; display:flex; align-items:center; justify-content:center; border:2px solid var(--accent); font-weight:900; color:#6d28d9; font-size:20px; }
+    .logo-badge { width:46px; height:46px; background:#fff; border-radius:13px; display:flex; align-items:center; justify-content:center; border:2.5px solid var(--accent); box-shadow:0 4px 12px rgba(0,0,0,0.2); flex-shrink:0; }
     .brand-text h1 { font-size:19px; font-weight:900; line-height:1.1; }
     .brand-text h1 span { color:#fde047; }
     .brand-text p { font-size:10.5px; color:#fdf2f8; }
@@ -60,16 +60,23 @@
     .b-done { background:#dbeafe; color:#1d4ed8; }
     .b-paid { background:#dcfce7; color:#166534; }
     .b-hold { background:#ffe4e6; color:#9f1239; }
-    .row-actions { display:flex; gap:7px; flex-wrap:wrap; margin-top:8px; }
-    .btn-done { background:#2563eb; color:#fff; border:none; padding:7px 11px; border-radius:8px; font-size:12px; font-weight:800; cursor:pointer; }
-    .btn-paid { background:#059669; color:#fff; border:none; padding:7px 11px; border-radius:8px; font-size:12px; font-weight:800; cursor:pointer; }
-    .btn-warn { background:#d97706; color:#fff; border:none; padding:7px 11px; border-radius:8px; font-size:12px; font-weight:800; cursor:pointer; }
+
+    /* Distinct stage buttons that turn GREEN once marked */
+    .row-actions { display:flex; gap:7px; flex-wrap:wrap; margin-top:8px; align-items:center; }
+    .step-btn { border:none; padding:7px 11px; border-radius:8px; font-size:12px; font-weight:800; cursor:pointer; color:#fff; }
+    .step-accept { background:#2563eb; }
+    .step-process { background:#d97706; }
+    .step-done { background:#7c3aed; }
+    .step-comm { background:#db2777; }
+    .step-completed { background:#16a34a; color:#fff; }
+    .btn-warn { background:#ea580c; color:#fff; border:none; padding:7px 11px; border-radius:8px; font-size:12px; font-weight:800; cursor:pointer; }
     .btn-wa { width:100%; background:#16a34a; color:#fff; border:none; padding:10px; border-radius:10px; font-weight:800; cursor:pointer; margin-top:8px; }
     .hold-banner { background:#fff1f2; border:1.5px solid #fda4af; color:#9f1239; padding:10px 12px; border-radius:10px; font-size:12px; font-weight:700; margin-bottom:10px; }
     .privacy-note { background:#f0fdf4; border:1px solid #86efac; color:#166534; padding:8px 11px; border-radius:10px; font-size:12px; margin-bottom:10px; }
     .stat-grid,.stat-grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(90px,1fr)); gap:8px; margin-bottom:12px; }
     .stat-box { background:#f5f3ff; padding:10px; border-radius:10px; text-align:center; }
     .stat-box h4 { font-size:18px; color:var(--secondary); }
+    .report-box { background:#ffffff; border:1.5px solid #e9d5ff; border-radius:12px; padding:12px; margin-bottom:12px; }
     .drawer-overlay,.modal-overlay { position:fixed; inset:0; background:rgba(30,27,75,0.6); display:none; z-index:950; }
     .drawer-overlay { justify-content:flex-end; }
     .drawer-panel { width:82%; max-width:300px; height:100%; background:#fff; padding:18px; }
@@ -85,7 +92,16 @@
   <header>
     <div class="header-top">
       <div class="brand" onclick="showSection('all')">
-        <div class="logo-badge">S</div>
+        <div class="logo-badge">
+          <svg width="34" height="34" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 14C14 14 11 18 11 23C11 35 21 47 31 50C35 51 39 48 40 44L35 39C33 41 31 41 28 39C23 36 19 30 18 25C18 22 19 20 21 19L18 14Z" fill="#ec4899" stroke="#6d28d9" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M46 15C41 11 31 12 29 19C27 26 45 29 45 38C45 45 36 49 29 46" stroke="#ff1e7a" stroke-width="6.5" stroke-linecap="round"/>
+            <path d="M46 15C41 11 31 12 29 19C27 26 45 29 45 38C45 45 36 49 29 46" stroke="#facc15" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="3 3"/>
+            <line x1="22" y1="45" x2="49" y2="11" stroke="#d97706" stroke-width="4" stroke-linecap="round"/>
+            <line x1="22" y1="45" x2="49" y2="11" stroke="#fde047" stroke-width="2" stroke-linecap="round"/>
+            <ellipse cx="47.5" cy="13" rx="2" ry="4" transform="rotate(38 47.5 13)" fill="#fffbeb" stroke="#b45309" stroke-width="1.5"/>
+          </svg>
+        </div>
         <div class="brand-text"><h1>STITCH<span>CALL</span></h1><p>Coimbatore Tailoring</p></div>
       </div>
       <div class="header-actions">
@@ -158,7 +174,7 @@
       <h3>My Orders & History</h3>
       <div class="row-actions" style="margin-bottom:10px;">
         <input type="tel" id="custLookupPhone" placeholder="10-digit mobile number" style="flex:1;" />
-        <button class="btn-paid" onclick="loadCustomerOrders()">Check</button>
+        <button class="step-btn step-completed" onclick="loadCustomerOrders()">Check</button>
       </div>
       <div id="customer-orders-list"></div>
     </div>
@@ -167,8 +183,8 @@
       <div class="price-card-top" style="margin-bottom:10px;">
         <h3 id="dash-shop-name" style="margin:0;">Dashboard</h3>
         <div class="row-actions" style="margin:0;">
-          <button class="btn-done" onclick="openTailorSettings()">Shop Settings</button>
-          <button class="btn-paid" style="background:#dc2626;" onclick="logoutTailor()">Logout</button>
+          <button class="step-btn step-accept" onclick="openTailorSettings()">Shop Settings</button>
+          <button class="step-btn" style="background:#dc2626;" onclick="logoutTailor()">Logout</button>
         </div>
       </div>
       <div id="dash-hold-banner" class="hold-banner hidden">Shop currently hidden from customer list. Admin will release after Commission Paid (10%).</div>
@@ -184,19 +200,39 @@
         <h3 style="margin:0;">Founder Admin</h3>
         <div class="row-actions" style="margin:0;">
           <button class="chip" id="revealPhonesBtn" onclick="toggleReveal()">Reveal Phones</button>
-          <button class="btn-done" onclick="openAdminSettings()">Settings</button>
-          <button class="btn-paid" style="background:#dc2626;" onclick="showSection('all')">Close</button>
+          <button class="step-btn step-accept" onclick="openAdminSettings()">Settings</button>
+          <button class="step-btn" style="background:#dc2626;" onclick="showSection('all')">Close</button>
         </div>
       </div>
-      <div class="stat-grid-3">
-        <div class="stat-box"><h4 id="admin-stat-orders">0</h4><span>Orders</span></div>
-        <div class="stat-box"><h4 id="admin-stat-revenue">₹0</h4><span>Work</span></div>
-        <div class="stat-box"><h4 id="admin-stat-commission">₹0</h4><span>10% Fee</span></div>
+
+      <div class="filter-chips">
+        <button class="chip active" id="rep-eod" onclick="setReportMode('eod',this)">End of Day</button>
+        <button class="chip" id="rep-weekly" onclick="setReportMode('weekly',this)">Weekly</button>
+        <button class="chip" id="rep-monthly" onclick="setReportMode('monthly',this)">Monthly</button>
+        <button class="chip" id="rep-all" onclick="setReportMode('all',this)">All Time</button>
       </div>
-      <h4 style="margin-bottom:6px;">Tailor Activity & Order Pipeline (Admin Only)</h4>
+
+      <div class="report-box">
+        <b id="report-title">End of Day Smart Report</b>
+        <div class="stat-grid-3" style="margin-top:8px; margin-bottom:0;">
+          <div class="stat-box"><h4 id="admin-stat-orders">0</h4><span>Orders</span></div>
+          <div class="stat-box"><h4 id="admin-stat-revenue">₹0</h4><span>Work</span></div>
+          <div class="stat-box"><h4 id="admin-stat-commission">₹0</h4><span>10% Fee</span></div>
+        </div>
+      </div>
+
+      <h4 style="margin-bottom:6px;">Shop-Wise Smart Report & Hide/Release</h4>
       <div id="admin-tailor-breakdown"></div>
-      <h4 style="margin:10px 0 6px;">Orders — Accept / Process / Done / Commission Paid</h4>
+
+      <h4 style="margin:10px 0 6px;">Order-Wise Smart Report (One by One)</h4>
+      <div class="row-actions" style="margin-bottom:8px;">
+        <button class="chip" onclick="stepOrderReport(-1)">← Prev Order</button>
+        <span id="order-step-counter" style="font-size:12px; font-weight:800;">0 / 0</span>
+        <button class="chip" onclick="stepOrderReport(1)">Next Order →</button>
+        <button class="chip active" onclick="toggleShowAllOrders()">Show All</button>
+      </div>
       <div id="admin-orders-list"></div>
+
       <h4 style="margin:10px 0 6px;">Support Messages</h4>
       <div id="admin-support-list"></div>
       <h4 style="margin:10px 0 6px;">Tailors</h4>
@@ -270,7 +306,7 @@
       <div class="form-group"><label>Mobile</label><input type="tel" id="sup_phone" /></div>
       <div class="form-group"><label>Message</label><textarea id="sup_message" rows="2"></textarea></div>
       <button class="submit-btn" onclick="sendSupportMessage()">Send</button>
-      <div class="row-actions"><input type="tel" id="sup_lookup_phone" placeholder="Check mobile" style="flex:1;" /><button class="btn-paid" onclick="loadSupportReplies()">Check</button></div>
+      <div class="row-actions"><input type="tel" id="sup_lookup_phone" placeholder="Check mobile" style="flex:1;" /><button class="step-btn step-completed" onclick="loadSupportReplies()">Check</button></div>
       <div id="customer-support-replies" style="margin-top:8px;"></div>
       <button class="btn-wa" style="background:#e2e8f0; color:#1e1b4b;" onclick="closeModal('supportModal')">Close</button>
     </div>
@@ -331,7 +367,8 @@
       { key:'pant', col:'pant_price', label:"Men's Pant", color:'#334155', on:false }
     ];
 
-    let tailorsCache = [], ordersCache = [], activeCat = 'all', loggedTailor = null, revealPhones = false, isAdminAuthed = false;
+    let tailorsCache = [], ordersCache = [], msgsCache = [], activeCat = 'all', loggedTailor = null;
+    let revealPhones = false, isAdminAuthed = false, reportMode = 'eod', orderStepIdx = 0, showAllOrders = true;
 
     const norm = v => { const d = String(v||'').replace(/\D/g,''); return d.length>10 ? d.slice(-10) : d; };
     const maskPhone = (v, force=false) => { const d = norm(v); return !d ? 'Hidden' : (force ? d : 'XXXXXX'+d.slice(-4)); };
@@ -406,17 +443,26 @@
       return `SC-${Date.now()}`;
     }
 
+    function stageFlags(o) {
+      const accepted = ['Accepted','In Process','Order Done','Commission Paid'].includes(o.status);
+      const processing = ['In Process','Order Done','Commission Paid'].includes(o.status);
+      const done = o.status === 'Order Done' || o.payment_status === 'Order Done' || o.commission_paid === true || o.status === 'Commission Paid';
+      const paid = o.commission_paid === true || o.status === 'Commission Paid';
+      return { accepted, processing, done, paid };
+    }
+
     function orderLabel(o) {
-      if (o.commission_paid === true || o.status === 'Commission Paid') return 'Commission Paid';
-      if (o.status === 'Order Done' || o.payment_status === 'Order Done') return 'Order Done (Commission Pending)';
-      if (o.status === 'In Process') return 'In Process';
-      if (o.status === 'Accepted') return 'Accepted';
+      const f = stageFlags(o);
+      if (f.paid) return 'Commission Paid';
+      if (f.done) return 'Order Done';
+      if (f.processing) return 'In Process';
+      if (f.accepted) return 'Accepted';
       return 'Pending';
     }
 
     function orderBadgeClass(lbl) {
       if (lbl === 'Commission Paid') return 'b-paid';
-      if (lbl.startsWith('Order Done')) return 'b-done';
+      if (lbl === 'Order Done') return 'b-done';
       if (lbl === 'In Process') return 'b-process';
       if (lbl === 'Accepted') return 'b-accepted';
       return 'b-pending';
@@ -425,14 +471,12 @@
     function isShopVisible(tailor, orders) {
       if (tailor.admin_hidden === true) return false;
       const p = norm(tailor.phone), code = shopCode(tailor);
-      const hasUnpaid = orders.some(o => {
+      return !orders.some(o => {
         const match = norm(o.tailor_phone)===p || o.tailor_phone===code;
         if (!match) return false;
-        const paid = o.commission_paid===true || o.status==='Commission Paid';
-        const due = (Number(o.commission_amount)||0)>0 || o.status==='Order Done';
-        return due && !paid;
+        const f = stageFlags(o);
+        return (Number(o.commission_amount)||0)>0 && !f.paid;
       });
-      return !hasUnpaid;
     }
 
     function showSection(sec) {
@@ -579,6 +623,22 @@
       }).join('') : '<p style="font-size:13px;color:#64748b;">No orders found.</p>';
     }
 
+    function renderStageButtons(o, isAdmin) {
+      const f = stageFlags(o);
+      const onClickA = isAdmin ? `adminSetStage('${o.id}','Accepted')` : `tailorSetStage('${o.id}','Accepted')`;
+      const onClickP = isAdmin ? `adminSetStage('${o.id}','In Process')` : `tailorSetStage('${o.id}','In Process')`;
+      const onClickD = isAdmin ? `adminSetStage('${o.id}','Order Done')` : `tailorSetStage('${o.id}','Order Done')`;
+      const commBtn = isAdmin
+        ? `<button class="step-btn ${f.paid?'step-completed':'step-comm'}" onclick="adminMarkCommissionPaid('${o.id}','${o.tailor_phone}')">${f.paid?'Commission Paid ✓':'Commission Paid'}</button>`
+        : `<span class="badge ${f.paid?'b-paid':'b-pending'}">${f.paid?'Commission Paid ✓':'Commission: Admin Only'}</span>`;
+      return `
+        <button class="step-btn ${f.accepted?'step-completed':'step-accept'}" onclick="${onClickA}">${f.accepted?'Accepted ✓':'Accept'}</button>
+        <button class="step-btn ${f.processing?'step-completed':'step-process'}" onclick="${onClickP}">${f.processing?'In Process ✓':'In Process'}</button>
+        <button class="step-btn ${f.done?'step-completed':'step-done'}" onclick="${onClickD}">${f.done?'Done ✓':'Done'}</button>
+        ${commBtn}
+      `;
+    }
+
     async function loginTailor() {
       const p = norm(document.getElementById('login_phone').value);
       const {data} = await db.from('tailors').select('*');
@@ -587,7 +647,8 @@
       loggedTailor = t; closeModal('loginModal');
       document.getElementById('dash-shop-name').innerText = `${t.shop_name} (${shopCode(t)})`;
       const {data:oData} = await db.from('orders').select('*');
-      const list = (oData||[]).filter(o=>norm(o.tailor_phone)===p || o.tailor_phone===shopCode(t));
+      ordersCache = oData || [];
+      const list = ordersCache.filter(o=>norm(o.tailor_phone)===p || o.tailor_phone===shopCode(t));
       document.getElementById('dash-hold-banner').classList.toggle('hidden', isShopVisible(t, list));
       document.getElementById('dash-total-orders').innerText = list.length;
       document.getElementById('dash-total-earnings').innerText = '₹'+list.reduce((s,o)=>s+(Number(o.final_rate)||0),0);
@@ -597,24 +658,32 @@
           <div class="price-card-top"><b>${o.order_code||'Order'}</b><span class="badge ${orderBadgeClass(lbl)}">${lbl}</span></div>
           <div style="font-size:12.5px;">${o.customer_name} (${maskPhone(o.customer_phone)}) • ${o.service_type}</div>
           <div style="font-size:12.5px;margin-top:4px;">Price: <b>₹${o.final_rate||0}</b> • 10% Comm: <b>₹${o.commission_amount||0}</b></div>
-          <div class="row-actions"><input type="number" id="r_${o.id}" value="${o.final_rate||''}" placeholder="₹" style="width:110px;"/><button class="btn-done" onclick="saveRate('${o.id}')">Save Price</button><button class="btn-done" style="background:#0284c7;" onclick="markDone('${o.id}')">Order Done</button></div>
+          <div class="row-actions"><input type="number" id="r_${o.id}" value="${o.final_rate||''}" placeholder="₹" style="width:110px;"/><button class="step-btn step-accept" onclick="saveRate('${o.id}')">Save Price</button></div>
+          <div class="row-actions">${renderStageButtons(o, false)}</div>
         </div>`;
       }).join('');
       showSection('dashboard');
     }
+
     async function saveRate(id) {
       const rate = parseFloat(document.getElementById(`r_${id}`).value)||0;
-      const {data} = await db.from('orders').select('status').eq('id',id).single();
-      const curStatus = (data?.status === 'Accepted' || data?.status === 'In Process') ? data.status : 'Pending';
-      await safeUpdate('orders', id, { final_rate:rate, commission_amount:Math.round(rate*0.10), commission_paid:false, status:curStatus });
+      const cur = ordersCache.find(o=>o.id===id);
+      const nextStatus = cur?.status === 'Pending' || !cur?.status ? 'Pending' : cur.status;
+      await safeUpdate('orders', id, { final_rate:rate, commission_amount:Math.round(rate*0.10), status:nextStatus });
       loginTailor();
     }
-    async function markDone(id) {
-      const {data} = await db.from('orders').select('final_rate,commission_amount').eq('id',id).single();
-      const rate = Number(data?.final_rate)||0, comm = Number(data?.commission_amount)||Math.round(rate*0.10);
-      await safeUpdate('orders', id, { final_rate:rate, commission_amount:comm, payment_status:'Order Done', status:'Order Done' });
-      loginTailor(); loadTailors(false);
+
+    async function tailorSetStage(id, stage) {
+      const cur = ordersCache.find(o=>o.id===id);
+      const rate = Number(cur?.final_rate)||0;
+      const comm = Number(cur?.commission_amount)||Math.round(rate*0.10);
+      const patch = stage === 'Order Done'
+        ? { final_rate:rate, commission_amount:comm, payment_status:'Order Done', status:'Order Done' }
+        : { status:stage };
+      await safeUpdate('orders', id, patch);
+      loginTailor();
     }
+
     function logoutTailor() { loggedTailor=null; showSection('all'); }
 
     function openTailorSettings() {
@@ -666,56 +735,86 @@
     function saveRelayWa() { localStorage.setItem('stitchcall_relay_wa', norm(document.getElementById('owner_wa_phone').value)); closeModal('adminSettingsModal'); notice('Saved','Relay WhatsApp updated.'); }
     function toggleReveal() { if (!isAdminAuthed) return; revealPhones=!revealPhones; document.getElementById('revealPhonesBtn').innerText=revealPhones?'Hide Phones':'Reveal Phones'; refreshAdmin(); }
 
+    function setReportMode(mode, btn) {
+      reportMode = mode; orderStepIdx = 0;
+      document.querySelectorAll('#section-admin .filter-chips .chip').forEach(c=>c.classList.remove('active'));
+      btn.classList.add('active');
+      renderAdminReports();
+    }
+
+    function filterOrdersByReportMode(orders) {
+      const now = new Date();
+      if (reportMode === 'eod') {
+        const ymd = now.toISOString().slice(0,10);
+        return orders.filter(o => (o.created_at||'').slice(0,10) === ymd);
+      }
+      if (reportMode === 'weekly') return orders.filter(o => (now - new Date(o.created_at)) / 86400000 <= 7);
+      if (reportMode === 'monthly') return orders.filter(o => (now - new Date(o.created_at)) / 86400000 <= 30);
+      return orders;
+    }
+
+    function stepOrderReport(delta) {
+      const list = filterOrdersByReportMode(ordersCache);
+      if (!list.length) return;
+      showAllOrders = false;
+      orderStepIdx = (orderStepIdx + delta + list.length) % list.length;
+      renderAdminReports();
+    }
+    function toggleShowAllOrders() { showAllOrders = !showAllOrders; renderAdminReports(); }
+
     async function refreshAdmin() {
       if (!isAdminAuthed) return;
-      const [{data:tData},{data:oData},{data:sData}] = await Promise.all([db.from('tailors').select('*'), db.from('orders').select('*'), db.from('support_messages').select('*')]);
-      const tailors=tData||[], orders=oData||[], msgs=sData||[];
-      document.getElementById('admin-stat-orders').innerText = orders.length;
-      document.getElementById('admin-stat-revenue').innerText = '₹'+orders.reduce((s,o)=>s+(Number(o.final_rate)||0),0);
-      document.getElementById('admin-stat-commission').innerText = '₹'+orders.reduce((s,o)=>s+(Number(o.commission_amount)||0),0);
+      const [{data:tData},{data:oData},{data:sData}] = await Promise.all([db.from('tailors').select('*'), db.from('orders').select('*').order('created_at',{ascending:false}), db.from('support_messages').select('*')]);
+      tailorsCache = tData||[]; ordersCache = oData||[]; msgsCache = sData||[];
+      renderAdminReports();
+    }
 
-      document.getElementById('admin-tailor-breakdown').innerHTML = tailors.map(t=>{
+    function renderAdminReports() {
+      const titleMap = { eod:'End of Day Report', weekly:'Weekly Smart Report (7 Days)', monthly:'Monthly Smart Report (30 Days)', all:'All Time Report' };
+      document.getElementById('report-title').innerText = titleMap[reportMode] || 'Smart Report';
+
+      const scopedOrders = filterOrdersByReportMode(ordersCache);
+      document.getElementById('admin-stat-orders').innerText = scopedOrders.length;
+      document.getElementById('admin-stat-revenue').innerText = '₹'+scopedOrders.reduce((s,o)=>s+(Number(o.final_rate)||0),0);
+      document.getElementById('admin-stat-commission').innerText = '₹'+scopedOrders.reduce((s,o)=>s+(Number(o.commission_amount)||0),0);
+
+      document.getElementById('admin-tailor-breakdown').innerHTML = tailorsCache.map(t=>{
         const p = norm(t.phone), code = shopCode(t);
-        const shopOrders = orders.filter(o => norm(o.tailor_phone)===p || o.tailor_phone===code);
-        const pendingCnt = shopOrders.filter(o => o.status === 'Pending' || !o.status).length;
-        const acceptedCnt = shopOrders.filter(o => o.status === 'Accepted').length;
-        const processCnt = shopOrders.filter(o => o.status === 'In Process').length;
-        const doneCnt = shopOrders.filter(o => o.status === 'Order Done' || o.payment_status === 'Order Done').length;
-        const paidCnt = shopOrders.filter(o => o.commission_paid===true || o.status==='Commission Paid').length;
-        const ok = isShopVisible(t, orders);
+        const shopOrders = scopedOrders.filter(o => norm(o.tailor_phone)===p || o.tailor_phone===code);
+        const work = shopOrders.reduce((s,o)=>s+(Number(o.final_rate)||0),0);
+        const comm = shopOrders.reduce((s,o)=>s+(Number(o.commission_amount)||0),0);
+        const ok = isShopVisible(t, ordersCache);
         const hiddenByAdmin = t.admin_hidden === true;
         return `<div class="price-card">
           <div class="price-card-top"><b>${t.shop_name} (${code})</b><span class="badge ${ok?'b-paid':'b-hold'}">${ok?'Visible':'Hidden'}</span></div>
-          <div style="font-size:12px;color:#334155;">Total: <b>${shopOrders.length}</b> • Pending: <b>${pendingCnt}</b> • Accepted: <b>${acceptedCnt}</b> • Process: <b>${processCnt}</b> • Done: <b>${doneCnt}</b> • Paid: <b>${paidCnt}</b></div>
-          <div class="row-actions">
-            <button class="${hiddenByAdmin?'btn-paid':'btn-warn'}" onclick="setShopHidden('${t.id}',${!hiddenByAdmin})">${hiddenByAdmin?'Release Shop':'Hide Shop'}</button>
-          </div>
+          <div style="font-size:12px;">Orders: <b>${shopOrders.length}</b> • Work: <b>₹${work}</b> • 10% Comm: <b>₹${comm}</b></div>
+          <div class="row-actions"><button class="${hiddenByAdmin?'step-btn step-completed':'btn-warn'}" onclick="setShopHidden('${t.id}',${!hiddenByAdmin})">${hiddenByAdmin?'Release Shop':'Hide Shop'}</button></div>
         </div>`;
       }).join('');
 
-      document.getElementById('admin-orders-list').innerHTML = orders.map(o=>{
-        const paid = o.commission_paid===true || o.status==='Commission Paid';
+      const orderViewList = showAllOrders ? scopedOrders : (scopedOrders.length ? [scopedOrders[orderStepIdx % scopedOrders.length]] : []);
+      document.getElementById('order-step-counter').innerText = scopedOrders.length ? `${(orderStepIdx % scopedOrders.length) + 1} / ${scopedOrders.length}` : '0 / 0';
+
+      document.getElementById('admin-orders-list').innerHTML = orderViewList.length ? orderViewList.map(o=>{
         const lbl = orderLabel(o);
         return `<div class="price-card">
           <div class="price-card-top"><b>${o.order_code||'Order'}</b><span class="badge ${orderBadgeClass(lbl)}">${lbl}</span></div>
           <div style="font-size:12.5px;">${o.tailor_name} ← ${o.customer_name} (${maskPhone(o.customer_phone,revealPhones)}) • ₹${o.final_rate||0} • 10% Comm: ₹${o.commission_amount||0}</div>
           <div style="font-size:11.5px;color:#475569;margin-top:2px;">${o.service_type||''}</div>
-          <div class="row-actions">
-            <button class="btn-done" style="background:#4f46e5;" onclick="adminSetOrderStatus('${o.id}','Accepted')">Accept</button>
-            <button class="btn-done" style="background:#9333ea;" onclick="adminSetOrderStatus('${o.id}','In Process')">In Process</button>
-            <button class="btn-done" onclick="adminSetOrderStatus('${o.id}','Order Done')">Done</button>
-            ${!paid ? `<button class="btn-paid" onclick="adminMarkCommissionPaid('${o.id}','${o.tailor_phone}')">Commission Paid & Release</button>` : ''}
-          </div>
+          <div class="row-actions">${renderStageButtons(o, true)}</div>
         </div>`;
-      }).join('');
+      }).join('') : '<p style="font-size:13px;color:#64748b;">No orders for this period.</p>';
 
-      document.getElementById('admin-support-list').innerHTML = msgs.map(m=>`<div class="price-card"><b>${m.customer_name}</b> (${maskPhone(m.customer_phone,revealPhones)}): ${m.message}<div class="row-actions"><input id="rep_${m.id}" value="${m.admin_reply||''}" style="flex:1;"/><button class="btn-paid" onclick="replySup('${m.id}')">Reply</button></div></div>`).join('');
-      document.getElementById('admin-tailors-list').innerHTML = tailors.map(t=>`<div class="price-card"><div class="price-card-top"><b>${t.shop_name}</b><button class="btn-paid" style="background:#dc2626;" onclick="delTailor('${t.id}')">Delete</button></div></div>`).join('');
+      document.getElementById('admin-support-list').innerHTML = msgsCache.map(m=>`<div class="price-card"><b>${m.customer_name}</b> (${maskPhone(m.customer_phone,revealPhones)}): ${m.message}<div class="row-actions"><input id="rep_${m.id}" value="${m.admin_reply||''}" style="flex:1;"/><button class="step-btn step-completed" onclick="replySup('${m.id}')">Reply</button></div></div>`).join('');
+      document.getElementById('admin-tailors-list').innerHTML = tailorsCache.map(t=>`<div class="price-card"><div class="price-card-top"><b>${t.shop_name}</b><button class="step-btn" style="background:#dc2626;" onclick="delTailor('${t.id}')">Delete</button></div></div>`).join('');
     }
 
-    async function adminSetOrderStatus(orderId, status) {
+    async function adminSetStage(orderId, stage) {
       if (!isAdminAuthed) return;
-      const patch = status === 'Order Done' ? { status:'Order Done', payment_status:'Order Done' } : { status };
+      const cur = ordersCache.find(o=>o.id===orderId);
+      const rate = Number(cur?.final_rate)||0;
+      const comm = Number(cur?.commission_amount)||Math.round(rate*0.10);
+      const patch = stage === 'Order Done' ? { final_rate:rate, commission_amount:comm, payment_status:'Order Done', status:'Order Done' } : { status:stage };
       await safeUpdate('orders', orderId, patch);
       refreshAdmin(); loadTailors(false);
     }
@@ -730,8 +829,7 @@
       if (!isAdminAuthed) return;
       await safeUpdate('orders', orderId, { payment_status:'Order Done', commission_paid:true, status:'Commission Paid' });
       const p = norm(tailorPhone);
-      const {data:tData} = await db.from('tailors').select('id,phone');
-      const matchTailor = (tData||[]).find(t => norm(t.phone)===p || shopCode(t)===tailorPhone);
+      const matchTailor = tailorsCache.find(t => norm(t.phone)===p || shopCode(t)===tailorPhone);
       if (matchTailor) await safeUpdate('tailors', matchTailor.id, { admin_hidden:false });
       refreshAdmin(); loadTailors(false);
     }
